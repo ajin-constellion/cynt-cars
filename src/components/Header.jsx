@@ -382,7 +382,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
               </AnimatePresence>
             </div>
 
-            {/* Login pill — white on blue, like cars24 */}
+            {/* Login pill — white on blue */}
             <button
               type="button"
               onClick={onOpenLogin}
