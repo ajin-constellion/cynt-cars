@@ -160,11 +160,6 @@ function BuyCarSection() {
                   className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
                   imgClassName="object-cover object-center"
                 />
-                {/* Soft #F4F6FA wash behind the top-left title for crisp contrast */}
-                <span
-                  className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(118deg,#F4F6FA_0%,rgba(244,246,250,0.88)_22%,rgba(244,246,250,0)_48%)]"
-                  aria-hidden="true"
-                />
                 <span className="absolute left-5 top-4 z-20 block max-w-[60%] text-[16px] font-bold leading-tight text-slate-900 sm:text-[17px]">
                   {item.title}
                 </span>
@@ -207,11 +202,7 @@ function SellCarSection() {
                   className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
                   imgClassName={item.imgClassName ?? 'object-cover object-center'}
                 />
-                <span
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#F4F6FA] via-[#F4F6FA]/80 to-transparent"
-                  aria-hidden="true"
-                />
-                <span className="relative z-20 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                <span className="relative z-20 block rounded-md bg-white/85 px-2 py-0.5 text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
                   {item.title}
                 </span>
               </button>
@@ -279,10 +270,6 @@ function LoansSection({ onOpenEmi }) {
                   className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
                   imgClassName="object-cover object-[55%_40%]"
                 />
-                <span
-                  className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(118deg,#F4F6FA_0%,rgba(244,246,250,0.9)_26%,rgba(244,246,250,0)_56%)]"
-                  aria-hidden="true"
-                />
                 <span className="absolute left-4 top-4 z-20 block max-w-[68%] text-[14.5px] font-bold leading-tight text-slate-900 sm:left-5 sm:top-4 sm:text-[16px]">
                   {item.title}
                 </span>
@@ -323,11 +310,7 @@ function CarCheckSection() {
                   className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
                   imgClassName="object-cover object-center"
                 />
-                <span
-                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#F4F6FA] via-[#F4F6FA]/80 to-transparent"
-                  aria-hidden="true"
-                />
-                <span className="relative z-20 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                <span className="relative z-20 block rounded-md bg-white/85 px-2 py-0.5 text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
                   {item.title}
                 </span>
               </button>

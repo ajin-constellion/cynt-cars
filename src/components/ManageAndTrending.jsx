@@ -170,12 +170,6 @@ export function TrendingNewCarsSection({ onOpenCar }) {
                       />
                     </span>
                   )}
-
-                  {/* Soft top fade so the model name and rank stay crisp */}
-                  <span
-                    className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[46%] bg-gradient-to-b from-[#F4F6FA] via-[#F4F6FA]/75 to-transparent"
-                    aria-hidden="true"
-                  />
                 </button>
               </Reveal>
             );

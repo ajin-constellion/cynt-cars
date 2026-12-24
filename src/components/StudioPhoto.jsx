@@ -33,11 +33,6 @@ export default function StudioPhoto({
           loaded ? 'opacity-100' : 'opacity-0'
         } ${imgClassName}`}
       />
-      {/* Feathers the photo's outer edge into the #F4F6FA card surface */}
-      <span
-        className="pointer-events-none absolute inset-0 shadow-[inset_0_0_22px_10px_#F4F6FA]"
-        aria-hidden="true"
-      />
     </span>
   );
 }
