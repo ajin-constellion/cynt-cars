@@ -14,7 +14,9 @@ import {
 } from 'lucide-react';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
-import { ServiceBadge, StudioCar } from './StudioArt';
+import StudioPhoto from './StudioPhoto';
+import { ServiceBadge } from './StudioArt';
+import { HOME_STUDIO_IMAGES } from '../data/cyntCarsData';
 
 const CARD_BASE =
   'snap-start-item studio-card group relative shrink-0 overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1';
@@ -26,42 +28,50 @@ const BUY_CATEGORIES = [
     id: 'all-used',
     title: 'All used cars',
     to: '/buy-used-car',
-    body: 'sedan',
-    palette: 'blue',
+    image: HOME_STUDIO_IMAGES.buyAll,
+    alt: 'Silver 5-door hatchback in a studio',
   },
   {
     id: 'budget-used',
     title: 'Budget used cars',
     to: '/buy-used-car?budget=1-7',
-    body: 'hatch',
-    palette: 'orange',
+    image: HOME_STUDIO_IMAGES.buyBudget,
+    alt: 'Red compact hatchback in a studio',
   },
   {
     id: 'premium-used',
     title: 'Premium used cars',
     to: '/buy-used-car?budget=15-50',
-    body: 'coupe',
-    palette: 'dark',
+    image: HOME_STUDIO_IMAGES.buyPremium,
+    alt: 'Dark metallic luxury SUV in a studio',
     isNew: true,
   },
   {
     id: 'new-cars',
     title: 'New cars',
     to: '/new-cars',
-    body: 'suv',
-    palette: 'teal',
+    image: HOME_STUDIO_IMAGES.buyNew,
+    alt: 'Pearl white SUV with a pink satin bow in a studio',
   },
   {
     id: 'new-bikes',
     title: 'New bikes',
     to: '/new-cars',
-    body: 'bike',
-    palette: 'red',
+    image: HOME_STUDIO_IMAGES.buyBikes,
+    alt: 'Black and blue sports commuter motorcycle in a studio',
   },
 ];
 
 const SELL_CARDS = [
-  { id: 'sell', title: 'Sell your car', to: '/sell-used-cars', icon: Tag, theme: 'blue' },
+  {
+    id: 'sell',
+    title: 'Sell your car',
+    to: '/sell-used-cars',
+    icon: Tag,
+    theme: 'blue',
+    image: HOME_STUDIO_IMAGES.sellCar,
+    alt: 'Smiling young man holding car keys beside a blue sedan',
+  },
   { id: 'valuation', title: 'Check car valuation', to: '/used-car-valuation', icon: Gauge, theme: 'emerald' },
   { id: 'scrap', title: 'Scrap your car', to: '/scrap-cars', icon: Recycle, theme: 'amber' },
   { id: 'exchange', title: 'Exchange car', to: '/sell-used-cars', icon: ArrowLeftRight, theme: 'violet' },
@@ -108,24 +118,25 @@ function BuyCarSection() {
                 onClick={() => navigate(item.to)}
                 className={`${CARD_BASE} ${WIDE_CARD_WIDTH} aspect-[3/2]`}
               >
+                <StudioPhoto
+                  src={item.image}
+                  alt={item.alt}
+                  className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                  imgClassName="object-cover object-center"
+                />
+                {/* Soft #F4F6FA wash behind the top-left title for crisp contrast */}
                 <span
-                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_95%_at_82%_8%,#ffffff_0%,rgba(255,255,255,0)_58%)]"
+                  className="pointer-events-none absolute inset-0 z-10 bg-[linear-gradient(118deg,#F4F6FA_0%,rgba(244,246,250,0.88)_22%,rgba(244,246,250,0)_48%)]"
                   aria-hidden="true"
                 />
-                <span className="absolute left-5 top-4 z-10 block max-w-[60%] text-[16px] font-bold leading-tight text-slate-900 sm:text-[17px]">
+                <span className="absolute left-5 top-4 z-20 block max-w-[60%] text-[16px] font-bold leading-tight text-slate-900 sm:text-[17px]">
                   {item.title}
                 </span>
                 {item.isNew && (
-                  <span className="absolute right-4 top-4 z-10 rounded-full bg-red-500 px-2.5 py-1 text-[10.5px] font-bold leading-none text-white">
+                  <span className="absolute right-4 top-4 z-20 rounded-full bg-red-500 px-2.5 py-1 text-[10.5px] font-bold leading-none text-white">
                     New
                   </span>
                 )}
-                <span
-                  className="pointer-events-none absolute bottom-1 -right-2 z-0 aspect-[2/1] w-[78%] max-w-[240px] transition-transform duration-500 group-hover:scale-105"
-                  aria-hidden="true"
-                >
-                  <StudioCar body={item.body} palette={item.palette} label={`${item.title} studio illustration`} className="h-full w-full" />
-                </span>
               </button>
             ))}
           </SnapCarousel>
@@ -149,6 +160,30 @@ function SellCarSection() {
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
             {SELL_CARDS.map((item) => {
               const Icon = item.icon;
+              if (item.image) {
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigate(item.to)}
+                    className="studio-card group relative flex min-h-[136px] flex-col items-center justify-end overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1 sm:aspect-[1.73/1] sm:min-h-0"
+                  >
+                    <StudioPhoto
+                      src={item.image}
+                      alt={item.alt}
+                      className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                      imgClassName="object-cover object-[58%_42%]"
+                    />
+                    <span
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#F4F6FA] via-[#F4F6FA]/80 to-transparent"
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-20 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                      {item.title}
+                    </span>
+                  </button>
+                );
+              }
               return (
                 <button
                   key={item.id}
@@ -193,6 +228,8 @@ function LoansSection({ onOpenEmi }) {
       title: 'Used car loan',
       icon: Car,
       theme: 'blue',
+      image: HOME_STUDIO_IMAGES.loanUsed,
+      alt: 'Smiling young woman with a tablet and car keys beside a silver sedan',
       onClick: () => navigate('/loans?tab=used'),
     },
     {
@@ -233,14 +270,29 @@ function LoansSection({ onOpenEmi }) {
                   onClick={item.onClick}
                   className="studio-card group relative aspect-[1.1/1] overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1 sm:aspect-[3/2]"
                 >
-                  <span
-                    className="pointer-events-none absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-white/70"
-                    aria-hidden="true"
-                  />
-                  <span className="absolute left-4 top-4 z-10 block max-w-[68%] text-[14.5px] font-bold leading-tight text-slate-900 sm:left-5 sm:top-4 sm:text-[16px]">
+                  {item.image ? (
+                    <>
+                      <StudioPhoto
+                        src={item.image}
+                        alt={item.alt}
+                        className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                        imgClassName="object-cover object-[55%_40%]"
+                      />
+                      <span
+                        className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(118deg,#F4F6FA_0%,rgba(244,246,250,0.9)_26%,rgba(244,246,250,0)_56%)]"
+                        aria-hidden="true"
+                      />
+                    </>
+                  ) : (
+                    <span
+                      className="pointer-events-none absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-white/70"
+                      aria-hidden="true"
+                    />
+                  )}
+                  <span className="absolute left-4 top-4 z-20 block max-w-[68%] text-[14.5px] font-bold leading-tight text-slate-900 sm:left-5 sm:top-4 sm:text-[16px]">
                     {item.title}
                   </span>
-                  <span className="absolute bottom-3 right-4 z-10 origin-bottom-right scale-[0.8] transition-transform duration-300 group-hover:scale-[0.85] sm:bottom-3.5 sm:right-5 sm:scale-100 sm:group-hover:scale-105">
+                  <span className="absolute bottom-3 right-4 z-20 origin-bottom-right scale-[0.8] transition-transform duration-300 group-hover:scale-[0.85] sm:bottom-3.5 sm:right-5 sm:scale-100 sm:group-hover:scale-105">
                     <ServiceBadge icon={Icon} theme={item.theme} size="lg" />
                   </span>
                 </button>

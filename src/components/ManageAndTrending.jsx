@@ -10,6 +10,7 @@ import {
   Wrench,
 } from 'lucide-react';
 import Reveal from './Reveal';
+import StudioPhoto from './StudioPhoto';
 import { StudioCar } from './StudioArt';
 import { TRENDING_NEW_CARS } from '../data/cyntCarsData';
 
@@ -176,14 +177,28 @@ export function TrendingNewCarsSection({ onOpenCar }) {
                     <span className="mt-1 block text-[11px] font-semibold text-slate-500">{car.price}</span>
                   </span>
 
-                  <span
-                    className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center transition-transform duration-500 group-hover:scale-105"
-                    aria-hidden="true"
-                  >
-                    <span className="aspect-[2/1] w-[132%] max-w-none">
-                      <StudioCar body={art.body} palette={art.palette} label={`${car.name} studio illustration`} className="h-full w-full" />
+                  {car.image?.startsWith('/images/') ? (
+                    <span
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[66%] transition-transform duration-500 group-hover:scale-105"
+                      aria-hidden="true"
+                    >
+                      <StudioPhoto
+                        src={car.image}
+                        alt={`${car.name} studio photo`}
+                        className="h-full w-full"
+                        imgClassName="object-cover object-[50%_68%]"
+                      />
                     </span>
-                  </span>
+                  ) : (
+                    <span
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center transition-transform duration-500 group-hover:scale-105"
+                      aria-hidden="true"
+                    >
+                      <span className="aspect-[2/1] w-[132%] max-w-none">
+                        <StudioCar body={art.body} palette={art.palette} label={`${car.name} studio illustration`} className="h-full w-full" />
+                      </span>
+                    </span>
+                  )}
                 </button>
               </Reveal>
             );

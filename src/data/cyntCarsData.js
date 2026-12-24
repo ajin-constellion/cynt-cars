@@ -5,6 +5,19 @@
 const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
+// Local photorealistic studio & lifestyle assets in public/images/
+export const HOME_STUDIO_IMAGES = {
+  hero: '/images/hero-cabin.jpg',
+  buyAll: '/images/buy-all.jpg',
+  buyBudget: '/images/buy-budget.jpg',
+  buyPremium: '/images/buy-premium.jpg',
+  buyNew: '/images/buy-new.jpg',
+  buyBikes: '/images/buy-bikes.jpg',
+  sellCar: '/images/sell-car.jpg',
+  loanUsed: '/images/loan-used.jpg',
+  trendCurvv: '/images/trend-curvv.jpg',
+};
+
 // ---------------------------------------------------------------------------
 // Cities
 // ---------------------------------------------------------------------------
@@ -401,7 +414,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹10.00 lakh',
     meta: 'SUV Coupe · Petrol / Diesel / EV',
     badge: 'Just launched',
-    image: U('photo-1617469767053-d3b523a0b982', 640),
+    image: HOME_STUDIO_IMAGES.trendCurvv,
   },
   {
     id: 'sierra',
@@ -410,7 +423,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹11.00 lakh',
     meta: 'Lifestyle SUV · 2026',
     badge: 'Most awaited',
-    image: U('photo-1484976063837-eab657a7aca7', 640),
+    image: HOME_STUDIO_IMAGES.buyNew,
   },
   {
     id: 'defender',
@@ -428,7 +441,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹15.49 lakh',
     meta: 'SUV · Petrol / Diesel',
     badge: 'Best seller',
-    image: U('photo-1533473359331-0135ef1b58bf', 640),
+    image: HOME_STUDIO_IMAGES.buyPremium,
   },
   {
     id: 'range-rover',

@@ -10,9 +10,9 @@ import {
   Wallet,
 } from 'lucide-react';
 import SafeImage from './SafeImage';
+import { HOME_STUDIO_IMAGES } from '../data/cyntCarsData';
 
-const HERO_PHOTO =
-  'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1600&q=80';
+const HERO_PHOTO = HOME_STUDIO_IMAGES.hero;
 
 const DOCK_TABS = [
   {
@@ -84,7 +84,7 @@ export default function HeroSection() {
         <div className="absolute inset-y-0 right-0 w-[60%] overflow-hidden sm:w-[56%]">
           <SafeImage
             src={HERO_PHOTO}
-            alt="Driver enjoying a smooth drive in a modern car cabin"
+            alt="Two friends enjoying a drive in a modern car cabin"
             eager
             className="h-full w-full"
             imgClassName="object-cover object-center"
