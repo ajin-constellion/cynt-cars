@@ -459,7 +459,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹21.90 lakh',
     meta: 'Electric SUV · 650 km range',
     badge: 'Trending EV',
-    image: U('photo-1771284848859-12f150fa1637', 640),
+    image: U('photo-1571987502227-9231b837d92a', 640),
   },
 ];
 

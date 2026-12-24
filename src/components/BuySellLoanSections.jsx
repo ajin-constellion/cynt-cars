@@ -1,22 +1,11 @@
 import { useNavigate } from 'react-router-dom';
-import {
-  ArrowLeftRight,
-  Car,
-  ClipboardCheck,
-  FileCheck,
-  Gauge,
-  History,
-  IndianRupee,
-  Landmark,
-  Recycle,
-  ShieldCheck,
-  Tag,
-} from 'lucide-react';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
 import StudioPhoto from './StudioPhoto';
-import { ServiceBadge } from './StudioArt';
 import { HOME_STUDIO_IMAGES } from '../data/cyntCarsData';
+
+const U = (id, w = 800) =>
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
 const CARD_BASE =
   'snap-start-item studio-card group relative shrink-0 overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1';
@@ -67,22 +56,69 @@ const SELL_CARDS = [
     id: 'sell',
     title: 'Sell your car',
     to: '/sell-used-cars',
-    icon: Tag,
-    theme: 'blue',
     image: HOME_STUDIO_IMAGES.sellCar,
     alt: 'Smiling young man holding car keys beside a blue sedan',
+    imgClassName: 'object-cover object-[58%_42%]',
   },
-  { id: 'valuation', title: 'Check car valuation', to: '/used-car-valuation', icon: Gauge, theme: 'emerald' },
-  { id: 'scrap', title: 'Scrap your car', to: '/scrap-cars', icon: Recycle, theme: 'amber' },
-  { id: 'exchange', title: 'Exchange car', to: '/sell-used-cars', icon: ArrowLeftRight, theme: 'violet' },
+  {
+    id: 'valuation',
+    title: 'Check car valuation',
+    to: '/used-car-valuation',
+    image: U('photo-1607860108855-64acf2078ed9', 640),
+    alt: 'Inspector examining a black car before valuation',
+  },
+  {
+    id: 'scrap',
+    title: 'Scrap your car',
+    to: '/scrap-cars',
+    image: U('photo-1532996122724-e3c354a0b15b', 640),
+    alt: 'Row of colour-coded recycling bins for eco-friendly disposal',
+  },
+  {
+    id: 'exchange',
+    title: 'Exchange car',
+    to: '/sell-used-cars',
+    image: U('photo-1771284848859-12f150fa1637', 640),
+    alt: 'Modern cars lined up in a bright showroom',
+  },
 ];
 
 const CHECK_CARDS = [
-  { id: 'pdi', title: 'Pre-delivery inspection', to: '/car-check?tab=pdi', icon: ClipboardCheck, theme: 'blue' },
-  { id: 'history', title: 'Vehicle history', to: '/car-check?tab=history', icon: History, theme: 'violet' },
-  { id: 'rto', title: 'RTO check', to: '/car-check?tab=rto', icon: FileCheck, theme: 'cyan' },
-  { id: 'odometer', title: 'Odometer tampering', to: '/car-check?tab=odometer', icon: Gauge, theme: 'amber' },
-  { id: 'insurance', title: 'Check car insurance', to: '/vehicle-insurance', icon: ShieldCheck, theme: 'emerald' },
+  {
+    id: 'pdi',
+    title: 'Pre-delivery inspection',
+    to: '/car-check?tab=pdi',
+    image: U('photo-1558618666-fcd25c85cd64', 640),
+    alt: 'Certified technician inspecting a car component',
+  },
+  {
+    id: 'history',
+    title: 'Vehicle history',
+    to: '/car-check?tab=history',
+    image: U('photo-1450101499163-c8848c66ca85', 640),
+    alt: 'Owner signing vehicle service records',
+  },
+  {
+    id: 'rto',
+    title: 'RTO check',
+    to: '/car-check?tab=rto',
+    image: U('photo-1554224155-6726b3ff858f', 640),
+    alt: 'Registration paperwork with calculator on a desk',
+  },
+  {
+    id: 'odometer',
+    title: 'Odometer tampering',
+    to: '/car-check?tab=odometer',
+    image: U('photo-1611760357505-922600d8ffa6', 640),
+    alt: 'Close-up of a car speedometer and odometer display',
+  },
+  {
+    id: 'insurance',
+    title: 'Check car insurance',
+    to: '/vehicle-insurance',
+    image: U('photo-1796854591325-fe58956cf2b2', 640),
+    alt: 'Car protected under a fitted silver cover',
+  },
 ];
 
 const WIDE_CARD_WIDTH =
@@ -158,57 +194,28 @@ function SellCarSection() {
         <Reveal>
           <h2 className={SECTION_HEADING}>Sell your car</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {SELL_CARDS.map((item) => {
-              const Icon = item.icon;
-              if (item.image) {
-                return (
-                  <button
-                    key={item.id}
-                    type="button"
-                    onClick={() => navigate(item.to)}
-                    className="studio-card group relative flex min-h-[136px] flex-col items-center justify-end overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1 sm:aspect-[1.73/1] sm:min-h-0"
-                  >
-                    <StudioPhoto
-                      src={item.image}
-                      alt={item.alt}
-                      className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
-                      imgClassName="object-cover object-[58%_42%]"
-                    />
-                    <span
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#F4F6FA] via-[#F4F6FA]/80 to-transparent"
-                      aria-hidden="true"
-                    />
-                    <span className="relative z-20 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
-                      {item.title}
-                    </span>
-                  </button>
-                );
-              }
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigate(item.to)}
-                  className="studio-card group flex min-h-[136px] flex-col items-center overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1 sm:aspect-[1.73/1] sm:min-h-0"
-                >
-                  <span className="relative flex min-h-0 w-full flex-1 items-center justify-center">
-                    <span
-                      className="pointer-events-none absolute h-14 w-24 rounded-full bg-white/80 blur-lg"
-                      aria-hidden="true"
-                    />
-                    <ServiceBadge
-                      icon={Icon}
-                      theme={item.theme}
-                      size="md"
-                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
-                    />
-                  </span>
-                  <span className="mt-2 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
-                    {item.title}
-                  </span>
-                </button>
-              );
-            })}
+            {SELL_CARDS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(item.to)}
+                className="studio-card group relative flex min-h-[136px] flex-col items-center justify-end overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1 sm:aspect-[1.73/1] sm:min-h-0"
+              >
+                <StudioPhoto
+                  src={item.image}
+                  alt={item.alt}
+                  className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                  imgClassName={item.imgClassName ?? 'object-cover object-center'}
+                />
+                <span
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#F4F6FA] via-[#F4F6FA]/80 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="relative z-20 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                  {item.title}
+                </span>
+              </button>
+            ))}
           </div>
         </Reveal>
       </div>
@@ -226,8 +233,6 @@ function LoansSection({ onOpenEmi }) {
     {
       id: 'used',
       title: 'Used car loan',
-      icon: Car,
-      theme: 'blue',
       image: HOME_STUDIO_IMAGES.loanUsed,
       alt: 'Smiling young woman with a tablet and car keys beside a silver sedan',
       onClick: () => navigate('/loans?tab=used'),
@@ -235,22 +240,22 @@ function LoansSection({ onOpenEmi }) {
     {
       id: 'against',
       title: 'Loan against car',
-      icon: Landmark,
-      theme: 'violet',
+      image: U('photo-1541899481282-d53bffe3c35d', 640),
+      alt: 'Blue SUV parked on a street with keys ready for a loan against car',
       onClick: () => navigate('/loans?tab=against'),
     },
     {
       id: 'personal',
       title: 'Personal loan',
-      icon: IndianRupee,
-      theme: 'emerald',
+      image: U('photo-1563013544-824ae1b704d3', 640),
+      alt: 'Person using a credit card and laptop for mobile banking',
       onClick: () => onOpenEmi?.({ amount: 500000, rate: 11.5, years: 5, loanTitle: 'Personal loan' }),
     },
     {
       id: 'credit',
       title: 'Check credit score',
-      icon: Gauge,
-      theme: 'amber',
+      image: U('photo-1551288049-bebda4e38f71', 640),
+      alt: 'Analytics dashboard showing credit score graphs and gauges',
       onClick: () => navigate('/loans#eligibility'),
     },
   ];
@@ -261,43 +266,28 @@ function LoansSection({ onOpenEmi }) {
         <Reveal>
           <h2 className={SECTION_HEADING}>Get loans</h2>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-            {loanCards.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={item.onClick}
-                  className="studio-card group relative aspect-[1.1/1] overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1 sm:aspect-[3/2]"
-                >
-                  {item.image ? (
-                    <>
-                      <StudioPhoto
-                        src={item.image}
-                        alt={item.alt}
-                        className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
-                        imgClassName="object-cover object-[55%_40%]"
-                      />
-                      <span
-                        className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(118deg,#F4F6FA_0%,rgba(244,246,250,0.9)_26%,rgba(244,246,250,0)_56%)]"
-                        aria-hidden="true"
-                      />
-                    </>
-                  ) : (
-                    <span
-                      className="pointer-events-none absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-white/70"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="absolute left-4 top-4 z-20 block max-w-[68%] text-[14.5px] font-bold leading-tight text-slate-900 sm:left-5 sm:top-4 sm:text-[16px]">
-                    {item.title}
-                  </span>
-                  <span className="absolute bottom-3 right-4 z-20 origin-bottom-right scale-[0.8] transition-transform duration-300 group-hover:scale-[0.85] sm:bottom-3.5 sm:right-5 sm:scale-100 sm:group-hover:scale-105">
-                    <ServiceBadge icon={Icon} theme={item.theme} size="lg" />
-                  </span>
-                </button>
-              );
-            })}
+            {loanCards.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={item.onClick}
+                className="studio-card group relative aspect-[1.1/1] overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1 sm:aspect-[3/2]"
+              >
+                <StudioPhoto
+                  src={item.image}
+                  alt={item.alt}
+                  className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                  imgClassName="object-cover object-[55%_40%]"
+                />
+                <span
+                  className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(118deg,#F4F6FA_0%,rgba(244,246,250,0.9)_26%,rgba(244,246,250,0)_56%)]"
+                  aria-hidden="true"
+                />
+                <span className="absolute left-4 top-4 z-20 block max-w-[68%] text-[14.5px] font-bold leading-tight text-slate-900 sm:left-5 sm:top-4 sm:text-[16px]">
+                  {item.title}
+                </span>
+              </button>
+            ))}
           </div>
         </Reveal>
       </div>
@@ -320,33 +310,28 @@ function CarCheckSection() {
             trackClassName="!gap-6"
             header={<h2 className={SECTION_HEADING}>Car check services</h2>}
           >
-            {CHECK_CARDS.map((item) => {
-              const Icon = item.icon;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => navigate(item.to)}
-                  className={`snap-start-item studio-card group relative flex aspect-[1.73/1] ${WIDE_CARD_WIDTH} shrink-0 flex-col items-center overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1`}
-                >
-                  <span className="relative flex min-h-0 w-full flex-1 items-center justify-center">
-                    <span
-                      className="pointer-events-none absolute h-14 w-24 rounded-full bg-white/80 blur-lg"
-                      aria-hidden="true"
-                    />
-                    <ServiceBadge
-                      icon={Icon}
-                      theme={item.theme}
-                      size="md"
-                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
-                    />
-                  </span>
-                  <span className="mt-2 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
-                    {item.title}
-                  </span>
-                </button>
-              );
-            })}
+            {CHECK_CARDS.map((item) => (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => navigate(item.to)}
+                className={`snap-start-item studio-card group relative flex aspect-[1.73/1] ${WIDE_CARD_WIDTH} shrink-0 flex-col items-center justify-end overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1`}
+              >
+                <StudioPhoto
+                  src={item.image}
+                  alt={item.alt}
+                  className="absolute inset-0 z-0 transition-transform duration-500 group-hover:scale-105"
+                  imgClassName="object-cover object-center"
+                />
+                <span
+                  className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/2 bg-gradient-to-t from-[#F4F6FA] via-[#F4F6FA]/80 to-transparent"
+                  aria-hidden="true"
+                />
+                <span className="relative z-20 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                  {item.title}
+                </span>
+              </button>
+            ))}
           </SnapCarousel>
         </Reveal>
       </div>

@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import Reveal from './Reveal';
 import StudioPhoto from './StudioPhoto';
-import { StudioCar } from './StudioArt';
 import { TRENDING_NEW_CARS } from '../data/cyntCarsData';
 
 const SECTION_HEADING = 'font-sans text-[22px] font-bold tracking-tight text-slate-900 sm:text-[26px]';
@@ -59,24 +58,6 @@ const MANAGE_CARDS = [
     badge: 'bg-cyan-100 text-cyan-600',
     to: '/used-car-valuation',
   },
-];
-
-const TRENDING_ART = {
-  curvv: { body: 'coupe', palette: 'blue' },
-  sierra: { body: 'suv', palette: 'white' },
-  defender: { body: 'suv', palette: 'orange' },
-  harrier: { body: 'suv', palette: 'dark' },
-  'range-rover': { body: 'suv', palette: 'silver' },
-  'xev-9s': { body: 'coupe', palette: 'teal' },
-};
-
-const FALLBACK_ART = [
-  { body: 'sedan', palette: 'blue' },
-  { body: 'hatch', palette: 'orange' },
-  { body: 'suv', palette: 'teal' },
-  { body: 'coupe', palette: 'violet' },
-  { body: 'suv', palette: 'dark' },
-  { body: 'sedan', palette: 'red' },
 ];
 
 /* -------------------------------------------------------------------------- */
@@ -153,7 +134,6 @@ export function TrendingNewCarsSection({ onOpenCar }) {
 
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-4">
           {TRENDING_NEW_CARS.slice(0, 6).map((car, i) => {
-            const art = TRENDING_ART[car.id] ?? FALLBACK_ART[i % FALLBACK_ART.length];
             return (
               <Reveal key={car.id} delay={(i % 6) * 0.05} className="h-full">
                 <button
@@ -170,35 +150,32 @@ export function TrendingNewCarsSection({ onOpenCar }) {
                     {car.rank}
                   </span>
 
-                  <span className="relative z-20 block w-full p-4 pb-0 text-left">
+                  <span className="relative z-30 block w-full p-4 pb-0 text-left">
                     <span className="block max-w-[82%] text-[14.5px] font-bold leading-tight text-slate-900 sm:text-[15.5px]">
                       {car.name}
                     </span>
                     <span className="mt-1 block text-[11px] font-semibold text-slate-500">{car.price}</span>
                   </span>
 
-                  {car.image?.startsWith('/images/') ? (
+                  {car.image && (
                     <span
                       className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-[66%] transition-transform duration-500 group-hover:scale-105"
                       aria-hidden="true"
                     >
                       <StudioPhoto
                         src={car.image}
-                        alt={`${car.name} studio photo`}
+                        alt={`${car.name} photograph`}
                         className="h-full w-full"
                         imgClassName="object-cover object-[50%_68%]"
                       />
                     </span>
-                  ) : (
-                    <span
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center transition-transform duration-500 group-hover:scale-105"
-                      aria-hidden="true"
-                    >
-                      <span className="aspect-[2/1] w-[132%] max-w-none">
-                        <StudioCar body={art.body} palette={art.palette} label={`${car.name} studio illustration`} className="h-full w-full" />
-                      </span>
-                    </span>
                   )}
+
+                  {/* Soft top fade so the model name and rank stay crisp */}
+                  <span
+                    className="pointer-events-none absolute inset-x-0 top-0 z-20 h-[46%] bg-gradient-to-b from-[#F4F6FA] via-[#F4F6FA]/75 to-transparent"
+                    aria-hidden="true"
+                  />
                 </button>
               </Reveal>
             );
