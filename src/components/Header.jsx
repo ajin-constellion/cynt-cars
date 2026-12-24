@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  ChevronDown,
   ChevronRight,
   Globe,
   MapPin,
@@ -417,11 +418,13 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-12 max-w-[1180px] items-center justify-center gap-7 px-6"
+          className="mx-auto flex h-12 max-w-[1180px] items-center justify-start gap-6 px-6"
         >
           {desktopNav.map((item) => {
             const isActive = activeNav === item.id;
             const isLit = underlineId === item.id;
+            const hasDropdown = Boolean(item.columns?.length);
+            const isDropdownOpen = hasDropdown && activeMenu?.id === item.id;
             return (
               <button
                 key={item.id}
@@ -429,20 +432,27 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 onMouseEnter={() => setHoveredNav(item.id)}
                 onFocus={() => setHoveredNav(item.id)}
                 onClick={() => handleNavClick(item)}
-                aria-expanded={item.columns?.length ? activeMenu?.id === item.id : undefined}
-                aria-haspopup={item.columns?.length ? 'true' : undefined}
+                aria-expanded={hasDropdown ? isDropdownOpen : undefined}
+                aria-haspopup={hasDropdown ? 'true' : undefined}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex h-12 items-center gap-1 whitespace-nowrap px-0.5 text-[14px] font-medium transition-colors duration-200 ${
+                className={`relative flex h-12 items-center gap-1 whitespace-nowrap px-0.5 text-[14.5px] font-semibold transition-colors duration-200 ${
                   scrolled
                     ? isLit
                       ? 'text-brand-300'
-                      : 'text-slate-700 hover:text-brand-300'
+                      : 'text-slate-800 hover:text-brand-300'
                     : isLit
                       ? 'text-white'
-                      : 'text-white/85 hover:text-white'
+                      : 'text-white/95 hover:text-white'
                 }`}
               >
                 {item.label}
+                {hasDropdown && (
+                  <ChevronDown
+                    className={`h-3.5 w-3.5 transition-transform duration-200 ${
+                      isDropdownOpen ? 'rotate-180' : ''
+                    }`}
+                  />
+                )}
                 {item.id === 'crashfree' && (
                   <span className="ml-0.5 rounded-full bg-lime px-1.5 py-px text-[9px] font-bold uppercase tracking-wide text-brand-900">
                     CSR
@@ -451,7 +461,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 {isLit && (
                   <motion.span
                     layoutId="nav-underline"
-                    className={`absolute inset-x-0 bottom-0 h-[3px] rounded-t-full ${
+                    className={`absolute inset-x-0 bottom-0 h-1 rounded-t-full ${
                       scrolled ? 'bg-brand-300' : 'bg-white'
                     }`}
                     transition={{ type: 'spring', stiffness: 520, damping: 38 }}

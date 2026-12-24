@@ -124,11 +124,11 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Bottom floating tab dock */}
-        <div className="absolute inset-x-0 bottom-0 z-30 flex translate-y-1/2 justify-center px-3 sm:px-6">
+        {/* Bottom docked tab bar — flush with the white page below like cars24.com */}
+        <div className="absolute inset-x-0 bottom-0 z-30 flex justify-center px-3 sm:px-6">
           <nav
             aria-label="Quick shortcuts"
-            className="w-full max-w-[860px] rounded-2xl border border-slate-100 bg-white px-1.5 py-2 shadow-[0_16px_40px_-12px_rgba(13,10,58,0.35)] sm:px-3 sm:py-2.5"
+            className="w-full max-w-[820px] rounded-t-2xl bg-white px-2 pt-2.5 pb-1.5 shadow-[0_-8px_30px_-10px_rgba(13,10,58,0.22)] sm:px-4 sm:pt-3 sm:pb-2"
           >
             <div className="flex items-stretch justify-between gap-0.5">
               {DOCK_TABS.map((tab) => {
