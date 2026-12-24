@@ -2,12 +2,12 @@ import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowLeft, BadgeCheck, CheckCircle2, Lock, Phone, ShieldCheck, User } from 'lucide-react';
 import Modal from './Modal';
-import CyntLogo from './CyntLogo';
+import MyntLogo from './MyntLogo';
 
 const PERKS = [
   'Track your car orders and service bookings live',
   'Save cars, searches and EMI plans to your account',
-  'Members-only price drops and Cynt Rewards points',
+  'Members-only price drops and Mynt Rewards points',
 ];
 
 export default function LoginModal({ open, onClose }) {
@@ -72,7 +72,7 @@ export default function LoginModal({ open, onClose }) {
             aria-hidden="true"
           />
           <div className="relative">
-            <CyntLogo variant="white" />
+            <MyntLogo variant="white" />
           </div>
           <div className="relative">
             <p className="font-display text-[40px] font-bold leading-[0.95]">
@@ -121,7 +121,7 @@ export default function LoginModal({ open, onClose }) {
           {step === 'phone' && (
             <form onSubmit={sendOtp} noValidate>
               <h3 id="login-modal-title" className="font-display text-[34px] font-bold leading-none text-brand-900">
-                {mode === 'login' ? 'Welcome back to Cynt' : 'Create your Cynt account'}
+                {mode === 'login' ? 'Welcome back to Mynt' : 'Create your Mynt account'}
               </h3>
               <p className="mt-2 text-[13px] leading-relaxed text-slate-500">
                 {mode === 'login'
@@ -174,7 +174,7 @@ export default function LoginModal({ open, onClose }) {
 
               <p className="mt-4 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400">
                 <Lock className="mt-px h-3 w-3 shrink-0" />
-                By continuing you agree to Cynt Cars’ Terms of Use and Privacy Policy.
+                By continuing you agree to Mynt Cars’ Terms of Use and Privacy Policy.
               </p>
             </form>
           )}
@@ -243,10 +243,10 @@ export default function LoginModal({ open, onClose }) {
                 <CheckCircle2 className="relative h-10 w-10 text-brand-900" />
               </span>
               <h3 id="login-modal-title" className="font-display text-[36px] font-bold leading-none text-brand-900">
-                {mode === 'signup' ? `Welcome to Cynt, ${name.trim().split(' ')[0] || 'friend'}!` : 'You’re logged in!'}
+                {mode === 'signup' ? `Welcome to Mynt, ${name.trim().split(' ')[0] || 'friend'}!` : 'You’re logged in!'}
               </h3>
               <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-slate-500">
-                Your Cynt account is ready. Saved cars, orders and member-only price drops are now just a tap away.
+                Your Mynt account is ready. Saved cars, orders and member-only price drops are now just a tap away.
               </p>
               <button type="button" onClick={onClose} className="btn-primary mt-6">
                 Start exploring cars

@@ -1,7 +1,7 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import SafeImage from './SafeImage';
-import { HOME_STUDIO_IMAGES } from '../data/cyntCarsData';
+import { HOME_STUDIO_IMAGES } from '../data/myntCarsData';
 
 const HERO_PHOTO = HOME_STUDIO_IMAGES.hero;
 

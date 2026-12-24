@@ -118,7 +118,7 @@ export default function InsurancePage() {
   };
 
   const handleBuy = () => {
-    const policyNo = `CYNT-INS-2026-${Math.floor(10000 + Math.random() * 89999)}`;
+    const policyNo = `MYNT-INS-2026-${Math.floor(10000 + Math.random() * 89999)}`;
     setPurchase({
       policyNo,
       reg: quotedReg,
@@ -143,7 +143,7 @@ export default function InsurancePage() {
   return (
     <>
       <PageHero
-        eyebrow={renew ? 'Cynt Insure · Renewal offer' : 'Cynt Insure'}
+        eyebrow={renew ? 'Mynt Insure · Renewal offer' : 'Mynt Insure'}
         title="Car insurance"
         highlight="without the fine print"
         description={
@@ -155,7 +155,7 @@ export default function InsurancePage() {
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lime">
-              <BadgeCheck className="h-3.5 w-3.5" /> Why Cynt Insure
+              <BadgeCheck className="h-3.5 w-3.5" /> Why Mynt Insure
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
@@ -332,7 +332,7 @@ export default function InsurancePage() {
                         ['Add-ons', purchase.addons.length ? purchase.addons.map((a) => a.label).join(', ') : 'None'],
                         ['Premium paid', formatINR(purchase.pricing.total)],
                         ['Valid till', purchase.validTill],
-                        ['Insurer', 'Cynt Insure partner network'],
+                        ['Insurer', 'Mynt Insure partner network'],
                       ].map(([label, value]) => (
                         <div key={label} className="flex items-start justify-between gap-3">
                           <dt className="text-white/60">{label}</dt>
@@ -562,7 +562,7 @@ export default function InsurancePage() {
                           </button>
                           <p className="mt-2.5 flex items-start gap-1.5 text-[11px] leading-relaxed text-slate-400">
                             <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-300" />
-                            Policy issued instantly by Cynt Insure and its IRDAI-registered insurer partners. 15-day free
+                            Policy issued instantly by Mynt Insure and its IRDAI-registered insurer partners. 15-day free
                             look-in period.
                           </p>
                         </div>

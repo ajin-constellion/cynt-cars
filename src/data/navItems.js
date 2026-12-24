@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Cynt Cars — header navigation + mega menus (routed)
+// Mynt Cars — header navigation + mega menus (routed)
 // ---------------------------------------------------------------------------
 const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -50,7 +50,7 @@ export const NAV_ITEMS = [
       },
     ],
     featured: {
-      badge: 'Cynt Assured',
+      badge: 'Mynt Assured',
       title: 'Buy with a 12-month warranty',
       text: '200+ point inspection, 5-day money-back and free RC transfer on every assured car.',
       cta: 'Explore assured cars',
@@ -70,7 +70,7 @@ export const NAV_ITEMS = [
         links: [
           { label: 'Get instant price', meta: '2 min', to: '/used-car-valuation' },
           { label: 'Doorstep inspection', meta: 'Free', to: '/sell-used-cars' },
-          { label: 'Sell at Cynt hub', meta: 'Same day', to: '/contact' },
+          { label: 'Sell at Mynt hub', meta: 'Same day', to: '/contact' },
           { label: 'Scrap your car', meta: 'Best value', to: '/scrap-cars' },
         ],
       },
@@ -85,7 +85,7 @@ export const NAV_ITEMS = [
         ],
       },
       {
-        title: 'Why Cynt',
+        title: 'Why Mynt',
         links: [
           { label: 'Free RC transfer', meta: 'Handled end-to-end', to: '/rc-transfer' },
           { label: 'Instant payment', meta: 'Within 24 hrs', to: '/sell-used-cars' },
@@ -131,7 +131,7 @@ export const NAV_ITEMS = [
       {
         title: 'Partners',
         links: [
-          { label: 'Cynt Capital', meta: 'In-house NBFC', to: '/loans' },
+          { label: 'Mynt Capital', meta: 'In-house NBFC', to: '/loans' },
           { label: '40+ lender partners', meta: 'Best rates', to: '/loans' },
           { label: 'Pre-approved offers', meta: 'Instant', to: '/loans#apply' },
         ],
@@ -248,7 +248,7 @@ export const NAV_ITEMS = [
       },
     ],
     featured: {
-      badge: 'Cynt Insure',
+      badge: 'Mynt Insure',
       title: 'Car insurance without the fine print',
       text: 'Compare comprehensive and third-party plans, add the covers you need and get the policy instantly.',
       cta: 'Get instant quotes',
@@ -295,38 +295,38 @@ export const NAV_ITEMS = [
     },
   },
   {
-    id: 'cyntverse',
-    label: 'CyntVerse',
+    id: 'myntverse',
+    label: 'MyntVerse',
     highlight: 'Guides & stories',
-    to: '/cyntverse',
+    to: '/myntverse',
     columns: [
       {
         title: 'Browse by topic',
         links: [
-          { label: 'All articles', meta: 'Guides & stories', to: '/cyntverse' },
-          { label: 'Buying Guides', meta: 'Buy smarter', to: '/cyntverse?category=Buying%20Guides' },
-          { label: 'EVs', meta: 'Electric life', to: '/cyntverse?category=EVs' },
-          { label: 'Maintenance', meta: 'Care & repair', to: '/cyntverse?category=Maintenance' },
-          { label: 'Road Safety', meta: 'Drive safe', to: '/cyntverse?category=Road%20Safety' },
+          { label: 'All articles', meta: 'Guides & stories', to: '/myntverse' },
+          { label: 'Buying Guides', meta: 'Buy smarter', to: '/myntverse?category=Buying%20Guides' },
+          { label: 'EVs', meta: 'Electric life', to: '/myntverse?category=EVs' },
+          { label: 'Maintenance', meta: 'Care & repair', to: '/myntverse?category=Maintenance' },
+          { label: 'Road Safety', meta: 'Drive safe', to: '/myntverse?category=Road%20Safety' },
         ],
       },
       {
-        title: 'From Cynt',
+        title: 'From Mynt',
         links: [
           { label: 'CrashFree India', meta: 'CSR mission', to: '/about#crashfree' },
-          { label: 'About Cynt Cars', meta: 'Our story', to: '/about' },
+          { label: 'About Mynt Cars', meta: 'Our story', to: '/about' },
           { label: 'Car check services', meta: '200-point PDI', to: '/car-check' },
-          { label: 'Find a Cynt hub', meta: '140+ hubs', to: '/contact' },
+          { label: 'Find a Mynt hub', meta: '140+ hubs', to: '/contact' },
           { label: 'Help centre', meta: 'FAQs', to: '/faqs' },
         ],
       },
     ],
     featured: {
-      badge: 'CyntVerse',
+      badge: 'MyntVerse',
       title: 'Guides for smarter car ownership',
-      text: 'Buying tips, EV explainers, maintenance checklists and road-safety lessons from Cynt experts.',
+      text: 'Buying tips, EV explainers, maintenance checklists and road-safety lessons from Mynt experts.',
       cta: 'Read the latest',
-      to: '/cyntverse',
+      to: '/myntverse',
       image: U('photo-1487754180451-c456f719a1fc', 520),
       tint: 'from-[#0D0A3A] to-[#3a4a0a]',
     },
@@ -334,15 +334,15 @@ export const NAV_ITEMS = [
   {
     id: 'more',
     label: 'More',
-    highlight: 'Cynt Rewards',
+    highlight: 'Mynt Rewards',
     to: '/about',
     columns: [
       {
         title: 'Company',
         links: [
-          { label: 'About Cynt Cars', meta: 'Our story', to: '/about' },
+          { label: 'About Mynt Cars', meta: 'Our story', to: '/about' },
           { label: 'Careers', meta: 'We are hiring', action: 'careers' },
-          { label: 'Cynt Rewards', meta: 'Loyalty club', action: 'rewards' },
+          { label: 'Mynt Rewards', meta: 'Loyalty club', action: 'rewards' },
           { label: 'Press & media', meta: 'Newsroom', action: 'press' },
           { label: 'Partner with us', meta: 'Dealers & NBFCs', action: 'partner' },
         ],
@@ -350,7 +350,7 @@ export const NAV_ITEMS = [
       {
         title: 'Resources',
         links: [
-          { label: 'Cynt blog', meta: 'CyntVerse', to: '/cyntverse' },
+          { label: 'Mynt blog', meta: 'MyntVerse', to: '/myntverse' },
           { label: 'Help centre', meta: 'FAQs', to: '/faqs' },
           { label: 'Contact us', meta: '24×7 support', to: '/contact' },
           { label: 'RC transfer status', meta: 'Track live', to: '/rc-transfer' },
@@ -360,10 +360,10 @@ export const NAV_ITEMS = [
       },
     ],
     featured: {
-      badge: 'Cynt Rewards',
+      badge: 'Mynt Rewards',
       title: 'Earn on every car moment',
       text: 'Referrals, service cashback and early access to price drops — all in one club.',
-      cta: 'Join Cynt Rewards',
+      cta: 'Join Mynt Rewards',
       to: '/about',
       image: U('photo-1568605117036-5fe5e7bab0b7', 520),
       tint: 'from-brand-300 to-[#0D0A3A]',

@@ -79,7 +79,7 @@ function EnquiryModal({ enquiry, onClose, city, notify }) {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const bookingRef = `CYNT-${mode === 'drive' ? 'TD' : 'OR'}-${String(car.id).replace(/[^a-z0-9]/gi, '').slice(0, 4).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
+    const bookingRef = `MYNT-${mode === 'drive' ? 'TD' : 'OR'}-${String(car.id).replace(/[^a-z0-9]/gi, '').slice(0, 4).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
     setRef(bookingRef);
     setSubmitted(true);
     notify?.(
@@ -111,8 +111,8 @@ function EnquiryModal({ enquiry, onClose, city, notify }) {
           </h4>
           <p className="mx-auto mt-2 max-w-sm text-[13px] leading-relaxed text-slate-500">
             {mode === 'drive'
-              ? `We’ve blocked a ${car.name} test drive slot in ${form.city}. A Cynt expert will call ${form.phone} within 10 minutes to confirm.`
-              : `We’ve shared the detailed on-road breakup for ${form.city} on WhatsApp and SMS. A Cynt advisor will call ${form.phone} shortly.`}
+              ? `We’ve blocked a ${car.name} test drive slot in ${form.city}. A Mynt expert will call ${form.phone} within 10 minutes to confirm.`
+              : `We’ve shared the detailed on-road breakup for ${form.city} on WhatsApp and SMS. A Mynt advisor will call ${form.phone} shortly.`}
           </p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full bg-brand-25 px-4 py-2 text-[12.5px] font-bold text-brand-400">
             Reference <span className="text-brand-900">{ref}</span>
@@ -220,7 +220,7 @@ function EnquiryModal({ enquiry, onClose, city, notify }) {
             <ArrowRight className="h-4 w-4" />
           </button>
           <p className="mt-2.5 text-center text-[11px] text-slate-400">
-            No spam. A Cynt expert calls once to confirm your slot and share offers.
+            No spam. A Mynt expert calls once to confirm your slot and share offers.
           </p>
         </form>
       )}

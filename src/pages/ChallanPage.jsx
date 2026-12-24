@@ -208,7 +208,7 @@ export default function ChallanPage() {
               ))}
             </div>
             <p className="mt-4 text-[12px] leading-relaxed text-white/70">
-              Verified against the Cynt demo challan database. No registration or RTO login needed.
+              Verified against the Mynt demo challan database. No registration or RTO login needed.
             </p>
           </div>
         }
@@ -555,7 +555,7 @@ export default function ChallanPage() {
                       <div className="flex items-center justify-between bg-brand-900 px-5 py-4 text-white">
                         <div>
                           <p className="text-[10.5px] font-bold uppercase tracking-[0.16em] text-lime">Payment receipt</p>
-                          <p className="mt-0.5 font-display text-[24px] font-bold leading-none">Cynt Challan Pay</p>
+                          <p className="mt-0.5 font-display text-[24px] font-bold leading-none">Mynt Challan Pay</p>
                         </div>
                         <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-lime text-brand-900">
                           <CheckCircle2 className="h-5 w-5" />

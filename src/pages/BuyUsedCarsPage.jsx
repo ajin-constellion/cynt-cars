@@ -89,7 +89,7 @@ export default function BuyUsedCarsPage() {
     fuel && { key: 'fuel', label: `Fuel: ${fuel}` },
     transmission && { key: 'transmission', label: `Transmission: ${transmission}` },
     q && { key: 'q', label: `Search: “${q}”` },
-    assured && { key: 'assured', label: 'Cynt Assured only' },
+    assured && { key: 'assured', label: 'Mynt Assured only' },
   ].filter(Boolean);
 
   const filteredCars = useMemo(() => {
@@ -110,7 +110,7 @@ export default function BuyUsedCarsPage() {
         if (Number.isFinite(min) && car.price < min) return false;
         if (Number.isFinite(max) && car.price > max) return false;
       }
-      if (assured && car.badge !== 'Cynt Assured') return false;
+      if (assured && car.badge !== 'Mynt Assured') return false;
       if (q) {
         const haystack = `${car.name} ${car.brand} ${car.fuel} ${car.body} ${car.city}`.toLowerCase();
         if (!haystack.includes(q.trim().toLowerCase())) return false;
@@ -145,12 +145,12 @@ export default function BuyUsedCarsPage() {
         eyebrow="Pre-owned marketplace"
         title="Buy used cars"
         highlight="you can trust"
-        description="Hand-picked, refurbished and warranty-backed cars from 40+ brands. Every Cynt Assured car clears 200+ quality checks and comes with a 12-month warranty and 5-day money-back promise."
+        description="Hand-picked, refurbished and warranty-backed cars from 40+ brands. Every Mynt Assured car clears 200+ quality checks and comes with a 12-month warranty and 5-day money-back promise."
         breadcrumb={[{ label: 'Buy used car' }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lime">
-              <Sparkles className="h-3.5 w-3.5" /> Every Cynt Assured car
+              <Sparkles className="h-3.5 w-3.5" /> Every Mynt Assured car
             </p>
             <div className="mt-4 grid grid-cols-3 gap-3 text-center">
               {[
@@ -375,7 +375,7 @@ export default function BuyUsedCarsPage() {
             </div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-[12px] font-semibold text-brand-400 shadow-sm ring-1 ring-brand-100">
               <BadgeCheck className="h-4 w-4" />
-              Cynt Assured
+              Mynt Assured
             </span>
           </div>
 
@@ -388,7 +388,7 @@ export default function BuyUsedCarsPage() {
               <p className="mx-auto mt-2 max-w-md text-[13.5px] leading-relaxed text-slate-500">
                 {showShortlist && shortlist.length === 0
                   ? 'Tap the heart on any car to add it to your shortlist, then come back here to compare.'
-                  : 'Try widening your budget or clearing a filter or two — new cars are added to the Cynt catalog every day.'}
+                  : 'Try widening your budget or clearing a filter or two — new cars are added to the Mynt catalog every day.'}
               </p>
               <button type="button" onClick={clearFilters} className="btn-primary mt-5 !px-6">
                 <RotateCcw className="h-4 w-4" />
@@ -552,7 +552,7 @@ export default function BuyUsedCarsPage() {
           <div className="mt-12 grid gap-4 rounded-3xl bg-brand-900 p-6 text-white sm:grid-cols-3 sm:p-8">
             {[
               [ShieldCheck, '200+ quality checks', 'Engine, frame, paint, electricals and paperwork verified before listing.'],
-              [CheckCircle2, '12-month warranty', 'Free repairs on covered components at any Cynt hub or partner garage.'],
+              [CheckCircle2, '12-month warranty', 'Free repairs on covered components at any Mynt hub or partner garage.'],
               [Sparkles, '5-day money-back', 'Not in love with it? Return the car within 5 days and 300 km for a full refund.'],
             ].map(([Icon, title, text]) => (
               <div key={title} className="flex items-start gap-3">

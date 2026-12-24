@@ -170,7 +170,7 @@ export default function EmiModal({
         </div>
         <div className="rounded-2xl bg-[#F3FCE4] px-4 py-3">
           <p className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-            <TrendingDown className="h-3.5 w-3.5 text-lime-600" /> You save with Cynt Capital
+            <TrendingDown className="h-3.5 w-3.5 text-lime-600" /> You save with Mynt Capital
           </p>
           <p className="mt-0.5 font-display text-[24px] font-bold leading-none text-brand-900">
             ₹{inr.format(Math.round(emi * years * 12 * 0.04))}
@@ -182,7 +182,7 @@ export default function EmiModal({
         <div className="mt-5 flex items-start gap-3 rounded-2xl border border-lime-500/40 bg-[#F3FCE4] px-4 py-3.5">
           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-lime-600" />
           <p className="text-[12.5px] leading-relaxed text-brand-900">
-            <span className="font-semibold">You’re pre-eligible!</span> A Cynt Capital loan expert will call you within
+            <span className="font-semibold">You’re pre-eligible!</span> A Mynt Capital loan expert will call you within
             10 minutes to complete your paperless approval.
           </p>
         </div>

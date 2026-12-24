@@ -25,7 +25,7 @@ const CATEGORY_TONES = {
   'Road Safety': 'bg-red-50 text-red-600',
 };
 
-export default function CyntVersePage() {
+export default function MyntVersePage() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [activeArticle, setActiveArticle] = useState(null);
   const [email, setEmail] = useState('');
@@ -63,15 +63,15 @@ export default function CyntVersePage() {
   return (
     <>
       <PageHero
-        eyebrow="CyntVerse · Automotive blog & guides"
+        eyebrow="MyntVerse · Automotive blog & guides"
         title="Smarter car"
         highlight="stories & guides"
-        description="Buying tips, EV explainers, maintenance checklists and road-safety lessons from Cynt engineers, detailers and driving experts — written for Indian roads and real budgets."
-        breadcrumb={[{ label: 'CyntVerse' }]}
+        description="Buying tips, EV explainers, maintenance checklists and road-safety lessons from Mynt engineers, detailers and driving experts — written for Indian roads and real budgets."
+        breadcrumb={[{ label: 'MyntVerse' }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lime">
-              <BookOpen className="h-3.5 w-3.5" /> Inside CyntVerse
+              <BookOpen className="h-3.5 w-3.5" /> Inside MyntVerse
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
@@ -95,7 +95,7 @@ export default function CyntVersePage() {
         </span>
         <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-inset ring-white/20">
           <CheckCircle2 className="h-4 w-4 text-lime" />
-          Written by Cynt experts
+          Written by Mynt experts
         </span>
       </PageHero>
 
@@ -195,7 +195,7 @@ export default function CyntVersePage() {
                     </span>
                     <div className="text-[12px] leading-tight">
                       <p className="font-bold text-brand-900">{featured.author}</p>
-                      <p className="mt-0.5 font-medium text-slate-400">CyntVerse editorial</p>
+                      <p className="mt-0.5 font-medium text-slate-400">MyntVerse editorial</p>
                     </div>
                   </div>
 
@@ -290,7 +290,7 @@ export default function CyntVersePage() {
               <div className="relative grid items-center gap-6 lg:grid-cols-[1.1fr_0.9fr]">
                 <div>
                   <span className="inline-flex items-center gap-2 rounded-full bg-lime/15 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-lime ring-1 ring-inset ring-lime/30">
-                    <Mail className="h-3.5 w-3.5" /> The CyntVerse weekly
+                    <Mail className="h-3.5 w-3.5" /> The MyntVerse weekly
                   </span>
                   <h2 className="mt-3 font-display text-[36px] font-bold leading-[0.95] sm:text-[44px]">
                     One useful car story, every Sunday.
@@ -306,7 +306,7 @@ export default function CyntVersePage() {
                         <CheckCircle2 className="h-6 w-6" /> You’re on the list!
                       </p>
                       <p className="mt-2 text-[12.5px] font-medium leading-relaxed">
-                        We’ll send the next CyntVerse digest to <span className="font-bold">{email}</span>.
+                        We’ll send the next MyntVerse digest to <span className="font-bold">{email}</span>.
                       </p>
                     </div>
                   ) : (
@@ -341,7 +341,7 @@ export default function CyntVersePage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-[12.5px] font-medium text-slate-500">
             <span>Ready to put these tips to use?</span>
             <Link to="/buy-used-car" className="font-bold text-brand-400 hover:text-brand-300">
-              Browse Cynt Assured cars
+              Browse Mynt Assured cars
             </Link>
             <span className="text-slate-300">·</span>
             <Link to="/car-check" className="font-bold text-brand-400 hover:text-brand-300">
@@ -420,10 +420,10 @@ export default function CyntVersePage() {
 
             <div className="mt-5 flex flex-col gap-2.5 sm:flex-row">
               <Link to="/buy-used-car" onClick={() => setActiveArticle(null)} className="btn-primary flex-1 !py-3.5">
-                Explore Cynt Assured cars <ArrowRight className="h-4 w-4" />
+                Explore Mynt Assured cars <ArrowRight className="h-4 w-4" />
               </Link>
               <button type="button" onClick={() => setActiveArticle(null)} className="btn-ghost flex-1 !py-3.5">
-                Back to CyntVerse
+                Back to MyntVerse
               </button>
             </div>
           </article>

@@ -103,23 +103,23 @@ export default function LoansPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const ref = `CYNT-LN-${Math.floor(10000 + Math.random() * 89999)}`;
+    const ref = `MYNT-LN-${Math.floor(10000 + Math.random() * 89999)}`;
     setAppRef(ref);
-    notify?.(`Application ${ref} received — a Cynt Capital advisor will call you within 10 minutes.`);
+    notify?.(`Application ${ref} received — a Mynt Capital advisor will call you within 10 minutes.`);
   };
 
   return (
     <>
       <PageHero
-        eyebrow="Cynt Finance · Cynt Capital"
+        eyebrow="Mynt Finance · Mynt Capital"
         title="Car loans that"
         highlight="fit your budget"
-        description="Used car loans, loans against your car and personal loans — transparent rates, zero hidden charges and paperless approval in 60 seconds. Whatever your car dream looks like, there’s a Cynt loan built for it."
+        description="Used car loans, loans against your car and personal loans — transparent rates, zero hidden charges and paperless approval in 60 seconds. Whatever your car dream looks like, there’s a Mynt loan built for it."
         breadcrumb={[{ label: 'Car loans' }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lime">
-              <BadgeCheck className="h-3.5 w-3.5" /> Why Cynt Capital
+              <BadgeCheck className="h-3.5 w-3.5" /> Why Mynt Capital
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
@@ -404,7 +404,7 @@ export default function LoansPage() {
 
                     <p className="mt-4 flex items-start gap-2 text-[11.5px] leading-relaxed text-slate-500">
                       <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
-                      All charges are disclosed before disbursal. Cynt Capital is an in-house NBFC and works with 40+ lender
+                      All charges are disclosed before disbursal. Mynt Capital is an in-house NBFC and works with 40+ lender
                       partners to get you the best rate.
                     </p>
                     <a href="#apply" className="btn-primary mt-5 w-full !py-3">
@@ -495,7 +495,7 @@ export default function LoansPage() {
                           Application received!
                         </h2>
                         <p className="mx-auto mt-3 max-w-md text-[13.5px] leading-relaxed text-slate-500">
-                          Your reference is <span className="font-bold text-brand-900">{appRef}</span>. A Cynt Capital advisor
+                          Your reference is <span className="font-bold text-brand-900">{appRef}</span>. A Mynt Capital advisor
                           will call <span className="font-semibold text-brand-900">{form.phone}</span> within 10 minutes with
                           your personalised {product.title.toLowerCase()} offer for {formatLakh(form.amount)}.
                         </p>
@@ -639,7 +639,7 @@ export default function LoansPage() {
                             className="mt-0.5 h-4 w-4 rounded border-slate-300 accent-brand-300"
                           />
                           <span>
-                            I authorise Cynt Capital and its lending partners to contact me and check my credit bureau
+                            I authorise Mynt Capital and its lending partners to contact me and check my credit bureau
                             report for this application.
                           </span>
                         </label>

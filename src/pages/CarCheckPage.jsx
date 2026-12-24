@@ -146,7 +146,7 @@ function SampleReport({ tabId }) {
           ))}
         </dl>
         <p className="mt-3 rounded-2xl bg-brand-25/70 px-4 py-3 text-[11.5px] leading-relaxed text-slate-600">
-          RC is active with a clean RTO record. Hypothecation with Cynt Capital can be removed within 7 working days of loan
+          RC is active with a clean RTO record. Hypothecation with Mynt Capital can be removed within 7 working days of loan
           closure.
         </p>
       </div>
@@ -232,7 +232,7 @@ export default function CarCheckPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const ref = `CYNT-CHK-${Math.floor(10000 + Math.random() * 89999)}`;
+    const ref = `MYNT-CHK-${Math.floor(10000 + Math.random() * 89999)}`;
     setBooking({ ref, service: selectedService, reg: form.reg.toUpperCase(), name: form.name, city: form.city });
     notify?.(`${selectedService.label} requested for ${form.reg.toUpperCase()} — reference ${ref}.`);
   };
@@ -254,7 +254,7 @@ export default function CarCheckPage() {
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lime">
-              <BadgeCheck className="h-3.5 w-3.5" /> Every Cynt check includes
+              <BadgeCheck className="h-3.5 w-3.5" /> Every Mynt check includes
             </p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
@@ -398,7 +398,7 @@ export default function CarCheckPage() {
                     <h3 className="mt-4 font-display text-[34px] font-bold leading-none text-brand-900">You’re booked!</h3>
                     <p className="mx-auto mt-2 max-w-xs text-[13px] leading-relaxed text-slate-500">
                       {booking.service.label} for <span className="font-bold text-brand-900">{booking.reg}</span> in{' '}
-                      {booking.city}. Reference <span className="font-bold text-brand-900">{booking.ref}</span>. A Cynt expert
+                      {booking.city}. Reference <span className="font-bold text-brand-900">{booking.ref}</span>. A Mynt expert
                       will call {form.phone} within 15 minutes.
                     </p>
                     <div className="mt-4 rounded-2xl bg-brand-25 px-4 py-3 text-[12px] font-semibold text-brand-400">

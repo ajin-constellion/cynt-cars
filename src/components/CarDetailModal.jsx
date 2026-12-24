@@ -44,7 +44,7 @@ export default function CarDetailModal({ detail, onClose, onOpenEmi, onNotify })
   const isNew = kind === 'new';
   const priceInLakh = parseLakhPrice(car.price);
   const amount = Math.round(priceInLakh * 100000);
-  const bookingRef = `CYNT-${car.id.replace(/[^a-z0-9]/gi, '').slice(0, 4).toUpperCase()}-${String(
+  const bookingRef = `MYNT-${car.id.replace(/[^a-z0-9]/gi, '').slice(0, 4).toUpperCase()}-${String(
     Math.round(priceInLakh * 100),
   ).padStart(5, '0')}`;
 
@@ -205,7 +205,7 @@ export default function CarDetailModal({ detail, onClose, onOpenEmi, onNotify })
                   {isNew ? 'Best offer requested!' : 'Car reserved for you!'}
                 </p>
                 <p className="mt-1 text-[12.5px] leading-relaxed text-brand-900/75">
-                  Booking reference <span className="font-bold">{bookingRef}</span>. A Cynt expert will call you on{' '}
+                  Booking reference <span className="font-bold">{bookingRef}</span>. A Mynt expert will call you on{' '}
                   <span className="inline-flex items-center gap-1 font-semibold">
                     <Phone className="h-3 w-3" /> your registered number
                   </span>{' '}

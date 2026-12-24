@@ -15,7 +15,7 @@ import {
 import SafeImage from './SafeImage';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
-import { PROMO_BANNERS, TESTIMONIALS } from '../data/cyntCarsData';
+import { PROMO_BANNERS, TESTIMONIALS } from '../data/myntCarsData';
 
 /* -------------------------------------------------------------------------- */
 /* Promo carousel — 3-slide centered peek with active scale + arrows + dots    */
@@ -91,7 +91,7 @@ export function PromoCarousel({ onOpenAction }) {
           <div>
             <span className="eyebrow">Offers &amp; highlights</span>
             <h2 className="mt-2 font-sans text-[22px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[26px]">
-              More reasons to <span className="text-brand-300">choose Cynt</span>
+              More reasons to <span className="text-brand-300">choose Mynt</span>
             </h2>
           </div>
           <p className="max-w-[340px] text-[13px] leading-relaxed text-slate-500">
@@ -206,7 +206,7 @@ export function PromoCarousel({ onOpenAction }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* CrashFree India by Cynt Cars — rounded banner                               */
+/* CrashFree India by Mynt Cars — rounded banner                               */
 /* -------------------------------------------------------------------------- */
 const CRASHFREE_STATS = [
   { value: '200', label: 'Free car health camps every month' },
@@ -238,10 +238,10 @@ export function CrashFreeBanner({ onOpenAction }) {
                   CSR initiative
                 </span>
                 <h2 className="mt-3 font-sans text-[24px] font-bold leading-[1.08] tracking-tight sm:text-[30px]">
-                  CrashFree India by Cynt Cars
+                  CrashFree India by Mynt Cars
                 </h2>
                 <p className="mt-3 max-w-xl text-[13.5px] leading-relaxed text-white/80">
-                  CrashFree India is Cynt Cars’ promise to make every journey safer — free car health camps, safe-driver
+                  CrashFree India is Mynt Cars’ promise to make every journey safer — free car health camps, safe-driver
                   training and first-responder kits for highway communities.
                 </p>
                 <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -351,7 +351,7 @@ export function Testimonials() {
 
                 <div className="mt-4 flex items-center gap-1.5 border-t border-slate-100 pt-3.5 text-[11px] font-semibold text-slate-400">
                   <BadgeCheck className="h-3.5 w-3.5 text-brand-300" />
-                  {t.tag} · Verified Cynt customer
+                  {t.tag} · Verified Mynt customer
                 </div>
               </article>
             ))}
@@ -399,7 +399,7 @@ function Laurel({ flip = false }) {
 
 const TRUST_STATS = [
   { value: '1.2 Lakh+', label: 'Cars sold' },
-  { value: '140+', label: 'Cynt hubs' },
+  { value: '140+', label: 'Mynt hubs' },
   { value: '38', label: 'Cities' },
 ];
 
@@ -452,7 +452,7 @@ export function TrustBanner() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Download Cynt Cars app — light #F5F6FF card, blue road curve + QR + phone   */
+/* Download Mynt Cars app — light #F5F6FF card, blue road curve + QR + phone   */
 /* -------------------------------------------------------------------------- */
 const QR_SIZE = 21;
 const QR_CELLS = (() => {
@@ -496,7 +496,7 @@ const QR_CELLS = (() => {
 
 function QrArt({ className = '' }) {
   return (
-    <svg viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} className={className} role="img" aria-label="QR code to download the Cynt Cars app">
+    <svg viewBox={`0 0 ${QR_SIZE} ${QR_SIZE}`} className={className} role="img" aria-label="QR code to download the Mynt Cars app">
       <rect width={QR_SIZE} height={QR_SIZE} fill="#fff" />
       {QR_CELLS.map(([r, c]) => (
         <rect key={`${r}-${c}`} x={c} y={r} width="1" height="1" fill="#0D0A3A" />
@@ -547,10 +547,10 @@ export function AppDownloadBanner({ onNotify }) {
               <div>
                 <span className="inline-flex items-center gap-2 rounded-full bg-brand-300 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                   <Smartphone className="h-3.5 w-3.5" />
-                  Cynt Cars app
+                  Mynt Cars app
                 </span>
                 <h2 className="mt-3 font-sans text-[26px] font-bold leading-[1.05] tracking-tight text-slate-900 sm:text-[32px] lg:text-[36px]">
-                  Download Cynt Cars app now
+                  Download Mynt Cars app now
                 </h2>
                 <p className="mt-3 max-w-[460px] text-[14px] leading-relaxed text-slate-600">
                   Track your order live, unlock app-only price drops, pay challans and book doorstep service — all from
@@ -561,7 +561,7 @@ export function AppDownloadBanner({ onNotify }) {
                   <button
                     type="button"
                     onClick={() =>
-                      onNotify?.('Google Play link is ready — scan the QR code or visit cyntcars.com/app to download.')
+                      onNotify?.('Google Play link is ready — scan the QR code or visit myntcars.com/app to download.')
                     }
                     className="inline-flex items-center gap-2.5 rounded-2xl bg-slate-900 px-5 py-3 text-white transition hover:bg-brand-300"
                   >
@@ -576,7 +576,7 @@ export function AppDownloadBanner({ onNotify }) {
                   <button
                     type="button"
                     onClick={() =>
-                      onNotify?.('App Store link is ready — scan the QR code or visit cyntcars.com/app to download.')
+                      onNotify?.('App Store link is ready — scan the QR code or visit myntcars.com/app to download.')
                     }
                     className="inline-flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-slate-900 transition hover:border-brand-300 hover:text-brand-300"
                   >
@@ -615,7 +615,7 @@ export function AppDownloadBanner({ onNotify }) {
                     <QrCode className="h-3.5 w-3.5 text-brand-300" />
                     Scan to download
                   </p>
-                  <p className="mt-0.5 text-center text-[10px] font-medium text-slate-400">cyntcars.com/app</p>
+                  <p className="mt-0.5 text-center text-[10px] font-medium text-slate-400">myntcars.com/app</p>
                 </div>
 
                 <div className="relative z-10 w-[196px] shrink-0 rounded-[2.5rem] border-[7px] border-slate-900 bg-slate-900 shadow-[0_30px_60px_-24px_rgba(13,10,58,0.5)] sm:w-[212px]">
@@ -625,7 +625,7 @@ export function AppDownloadBanner({ onNotify }) {
                     <div className="bg-brand-300 px-3.5 pb-4 pt-7 text-white">
                       <div className="flex items-center justify-between">
                         <span className="font-display text-[19px] font-bold leading-none">
-                          Cynt<span className="ml-0.5 font-medium opacity-90">Cars</span>
+                          Mynt<span className="ml-0.5 font-medium opacity-90">Cars</span>
                         </span>
                         <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-white/15 text-[10px] font-bold">
                           AS
@@ -648,7 +648,7 @@ export function AppDownloadBanner({ onNotify }) {
                       <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-sm">
                         <SafeImage
                           src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=420&q=80"
-                          alt="Maruti Suzuki Swift on the Cynt Cars app"
+                          alt="Maruti Suzuki Swift on the Mynt Cars app"
                           className="h-[78px] w-full rounded-xl"
                           fallback="linear-gradient(135deg, #4736FE, #2417B0)"
                         />

@@ -1,9 +1,9 @@
 {
-  "name": "cynt-cars",
+  "name": "mynt-cars",
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Cynt Cars — buy, sell, finance and service cars in one trusted marketplace.",
+  "description": "Mynt Cars — buy, sell, finance and service cars in one trusted marketplace.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

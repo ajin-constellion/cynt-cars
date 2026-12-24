@@ -13,13 +13,13 @@ import {
   User,
   X,
 } from 'lucide-react';
-import CyntLogo from './CyntLogo';
+import MyntLogo from './MyntLogo';
 import SafeImage from './SafeImage';
 import {
   NAV_ITEMS,
   SEARCH_TRENDING,
   buildSearchIndex,
-} from '../data/cyntCarsData';
+} from '../data/myntCarsData';
 
 const SEARCH_INDEX = buildSearchIndex();
 
@@ -34,7 +34,7 @@ function navIdForPath(pathname) {
   if (pathname.startsWith('/car-check')) return 'check';
   if (pathname.startsWith('/vehicle-insurance')) return 'insurance';
   if (pathname.startsWith('/new-cars')) return 'new';
-  if (pathname.startsWith('/cyntverse')) return 'cyntverse';
+  if (pathname.startsWith('/myntverse')) return 'myntverse';
   if (['/about', '/faqs', '/rc-transfer', '/contact', '/privacy-policy', '/terms'].some((p) => pathname.startsWith(p))) {
     return 'more';
   }
@@ -209,7 +209,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
             </button>
             <span className="hidden h-3 w-px bg-white/25 sm:block" />
             <Link to="/contact" className="hidden items-center gap-1 text-white/70 transition hover:text-lime sm:inline-flex">
-              Find a Cynt hub
+              Find a Mynt hub
               <ChevronRight className="h-3 w-3" />
             </Link>
           </div>
@@ -224,9 +224,9 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
           <Link
             to="/"
             className="shrink-0 transition-transform duration-300 hover:scale-[1.02]"
-            aria-label="Cynt Cars home"
+            aria-label="Mynt Cars home"
           >
-            <CyntLogo variant="white" />
+            <MyntLogo variant="white" />
           </Link>
 
           {/* Search */}

@@ -10,7 +10,7 @@ import LoginModal from './components/LoginModal';
 import EmiModal from './components/EmiModal';
 import CarDetailModal from './components/CarDetailModal';
 import ActionModal from './components/ActionModal';
-import { BUY_CARS, MORE_NEW_CARS, TRENDING_NEW_CARS } from './data/cyntCarsData';
+import { BUY_CARS, MORE_NEW_CARS, TRENDING_NEW_CARS } from './data/myntCarsData';
 import { SERVICE_ACTIONS } from './data/serviceActions';
 
 import HomePage from './pages/HomePage';
@@ -21,7 +21,7 @@ import LoansPage from './pages/LoansPage';
 import ChallanPage from './pages/ChallanPage';
 import CarCheckPage from './pages/CarCheckPage';
 import InsurancePage from './pages/InsurancePage';
-import CyntVersePage from './pages/CyntVersePage';
+import MyntVersePage from './pages/MyntVersePage';
 import AboutPage from './pages/AboutPage';
 import SupportPage from './pages/SupportPage';
 import LegalPage from './pages/LegalPage';
@@ -194,7 +194,7 @@ function AppShell() {
             <Route path="/vehicle-challan" element={<ChallanPage />} />
             <Route path="/car-check" element={<CarCheckPage />} />
             <Route path="/vehicle-insurance" element={<InsurancePage />} />
-            <Route path="/cyntverse" element={<CyntVersePage />} />
+            <Route path="/myntverse" element={<MyntVersePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/faqs" element={<SupportPage />} />
             <Route path="/rc-transfer" element={<SupportPage />} />

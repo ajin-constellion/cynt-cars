@@ -42,7 +42,7 @@ const PAGE_META = {
     title: 'Questions?',
     highlight: 'We have answers.',
     description:
-      'Everything you need to know about buying, selling, financing and caring for your car with Cynt — searchable in seconds, written in plain language.',
+      'Everything you need to know about buying, selling, financing and caring for your car with Mynt — searchable in seconds, written in plain language.',
     crumb: 'FAQs',
     asideTitle: 'Still need a hand?',
     asideText: 'Our support team is available 24×7 on phone and email — average response time under 5 minutes.',
@@ -52,10 +52,10 @@ const PAGE_META = {
     title: 'Track your',
     highlight: 'RC transfer',
     description:
-      'Follow your car’s registration transfer live — from document verification to RTO submission and smart-card RC dispatch. Enter your registration number or Cynt order ID to begin.',
+      'Follow your car’s registration transfer live — from document verification to RTO submission and smart-card RC dispatch. Enter your registration number or Mynt order ID to begin.',
     crumb: 'RC transfer status',
     asideTitle: 'Free RC transfer',
-    asideText: 'Every car bought or sold with Cynt includes end-to-end RC transfer handled by our RTO desk.',
+    asideText: 'Every car bought or sold with Mynt includes end-to-end RC transfer handled by our RTO desk.',
   },
   contact: {
     eyebrow: 'Contact us',
@@ -65,7 +65,7 @@ const PAGE_META = {
       'Call, email or write to us about a booking, a car check report, an EMI application or a service appointment. Real people, quick answers, no phone trees.',
     crumb: 'Contact us',
     asideTitle: 'Grievance redressal',
-    asideText: 'Email grievances@cyntcars.com with your order reference. We respond within 48 hours, and unresolved matters can be escalated to nodal@cyntcars.com.',
+    asideText: 'Email grievances@myntcars.com with your order reference. We respond within 48 hours, and unresolved matters can be escalated to nodal@myntcars.com.',
   },
 };
 
@@ -243,8 +243,8 @@ function FaqView() {
                   <a href="tel:18002671111" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
                     <Phone className="h-4 w-4 text-lime" /> 1800-267-1111
                   </a>
-                  <a href="mailto:hello@cyntcars.com" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
-                    <Mail className="h-4 w-4 text-lime" /> hello@cyntcars.com
+                  <a href="mailto:hello@myntcars.com" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
+                    <Mail className="h-4 w-4 text-lime" /> hello@myntcars.com
                   </a>
                 </div>
                 <Link to="/contact" className="btn-lime mt-5 w-full !py-3">
@@ -284,7 +284,7 @@ function FaqView() {
 /* RC Transfer tracker                                                         */
 /* -------------------------------------------------------------------------- */
 const RC_DEMO_COUNTS = {
-  'CYNT-RC-2026-0142': 4,
+  'MYNT-RC-2026-0142': 4,
   'MH 02 AB 1234': 6,
   'KL 07 CX 2026': 2,
 };
@@ -313,7 +313,7 @@ function RcTransferView() {
     if (e) e.preventDefault();
     const clean = value.toUpperCase().replace(/\s+/g, ' ').trim();
     if (clean.length < 6) {
-      setError('Enter a registration number or Cynt order ID, e.g. CYNT-RC-2026-0142.');
+      setError('Enter a registration number or Mynt order ID, e.g. MYNT-RC-2026-0142.');
       return;
     }
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -330,10 +330,10 @@ function RcTransferView() {
         completed,
         submittedDaysAgo,
         etaLabel,
-        isOrder: clean.startsWith('CYNT-'),
+        isOrder: clean.startsWith('MYNT-'),
       });
       setPhase('result');
-      if (!clean.startsWith('CYNT-')) setValue(clean);
+      if (!clean.startsWith('MYNT-')) setValue(clean);
     }, 650);
   };
 
@@ -359,14 +359,14 @@ function RcTransferView() {
                   <div>
                     <h2 className="font-display text-[32px] font-bold leading-none text-brand-900">Track RC transfer status</h2>
                     <p className="mt-1 text-[12.5px] font-medium text-slate-500">
-                      Enter your registration number or Cynt order ID to see a live timeline.
+                      Enter your registration number or Mynt order ID to see a live timeline.
                     </p>
                   </div>
                 </div>
 
                 <form onSubmit={track} noValidate className="mt-5">
                   <label htmlFor="rc-query" className={LABEL_CLASS}>
-                    Registration number or Cynt order ID
+                    Registration number or Mynt order ID
                   </label>
                   <div className="flex flex-col gap-2.5 sm:flex-row">
                     <div className="relative flex-1">
@@ -379,7 +379,7 @@ function RcTransferView() {
                           setValue(e.target.value.toUpperCase());
                           setError('');
                         }}
-                        placeholder="e.g. CYNT-RC-2026-0142 or MH 02 AB 1234"
+                        placeholder="e.g. MYNT-RC-2026-0142 or MH 02 AB 1234"
                         className={`${INPUT_CLASS} !h-12 !pl-10 tracking-[0.04em]`}
                       />
                     </div>
@@ -445,7 +445,7 @@ function RcTransferView() {
                   <span className="eyebrow">Transfer status</span>
                   <h2 className="mt-3 font-display text-[34px] font-bold leading-none text-brand-900">{result.query}</h2>
                   <p className="mt-1.5 text-[12.5px] font-medium text-slate-500">
-                    {result.isOrder ? 'Cynt order ID' : 'Vehicle registration number'} · Submitted {result.submittedDaysAgo} days ago
+                    {result.isOrder ? 'Mynt order ID' : 'Vehicle registration number'} · Submitted {result.submittedDaysAgo} days ago
                   </p>
                 </div>
                 <span
@@ -552,7 +552,7 @@ function RcTransferView() {
                   </div>
                   <div className="flex items-center justify-between gap-3">
                     <dt className="text-white/60">RC transfer fee</dt>
-                    <dd className="font-bold text-white">₹0 · included with Cynt</dd>
+                    <dd className="font-bold text-white">₹0 · included with Mynt</dd>
                   </div>
                 </dl>
               </div>
@@ -617,7 +617,7 @@ function ContactView() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const id = `CYNT-SUP-${Math.floor(10000 + Math.random() * 89999)}`;
+    const id = `MYNT-SUP-${Math.floor(10000 + Math.random() * 89999)}`;
     setTicket({ id, name: form.name, topic: form.topic, email: form.email });
     notify?.(`Message received — ticket ${id}. We’ll reply to ${form.email} within one business day.`);
   };
@@ -728,7 +728,7 @@ function ContactView() {
                         type="text"
                         value={form.orderId}
                         onChange={(e) => setField('orderId', e.target.value)}
-                        placeholder="e.g. CYNT-1234 or CYNT-RC-2026-0142"
+                        placeholder="e.g. MYNT-1234 or MYNT-RC-2026-0142"
                         className={INPUT_CLASS}
                       />
                     </div>
@@ -775,12 +775,12 @@ function ContactView() {
                   <p className="mt-1 text-[15px] font-bold text-brand-900">1800-267-1111</p>
                   <p className="mt-1 text-[11.5px] font-medium text-slate-500">Toll-free · average wait under 2 min</p>
                 </a>
-                <a href="mailto:hello@cyntcars.com" className="card-lift block rounded-3xl border border-brand-100 bg-white p-5 shadow-sm">
+                <a href="mailto:hello@myntcars.com" className="card-lift block rounded-3xl border border-brand-100 bg-white p-5 shadow-sm">
                   <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-25 text-brand-400">
                     <Mail className="h-5 w-5" />
                   </span>
                   <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Email us</p>
-                  <p className="mt-1 text-[15px] font-bold text-brand-900">hello@cyntcars.com</p>
+                  <p className="mt-1 text-[15px] font-bold text-brand-900">hello@myntcars.com</p>
                   <p className="mt-1 text-[11.5px] font-medium text-slate-500">Replies within one business day</p>
                 </a>
               </div>
@@ -792,14 +792,14 @@ function ContactView() {
                   </span>
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Visit our HQ</p>
-                    <p className="mt-1 text-[14px] font-bold text-brand-900">Cynt Cars Services Private Limited</p>
+                    <p className="mt-1 text-[14px] font-bold text-brand-900">Mynt Cars Services Private Limited</p>
                     <p className="mt-1 text-[12.5px] leading-relaxed text-slate-500">
-                      Cynt Tower, 4th Floor, Andheri East,
+                      Mynt Tower, 4th Floor, Andheri East,
                       <br />
                       Mumbai, Maharashtra 400069
                     </p>
                     <p className="mt-2 inline-flex items-center gap-1.5 rounded-full bg-brand-25 px-3 py-1 text-[11px] font-semibold text-brand-400">
-                      <BadgeCheck className="h-3.5 w-3.5" /> 140+ Cynt hubs across 38 cities
+                      <BadgeCheck className="h-3.5 w-3.5" /> 140+ Mynt hubs across 38 cities
                     </p>
                   </div>
                 </div>
@@ -815,11 +815,11 @@ function ContactView() {
                   escalated to our Nodal Officer.
                 </p>
                 <div className="mt-4 space-y-2 text-[12.5px]">
-                  <a href="mailto:grievances@cyntcars.com" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
-                    <Mail className="h-4 w-4 text-lime" /> grievances@cyntcars.com
+                  <a href="mailto:grievances@myntcars.com" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
+                    <Mail className="h-4 w-4 text-lime" /> grievances@myntcars.com
                   </a>
-                  <a href="mailto:nodal@cyntcars.com" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
-                    <Mail className="h-4 w-4 text-lime" /> nodal@cyntcars.com
+                  <a href="mailto:nodal@myntcars.com" className="flex items-center gap-2 font-semibold text-white transition hover:text-lime">
+                    <Mail className="h-4 w-4 text-lime" /> nodal@myntcars.com
                   </a>
                 </div>
               </div>
@@ -858,8 +858,8 @@ export default function SupportPage() {
                 <p className="font-display text-[26px] font-bold leading-none text-lime">1800-267-1111</p>
                 <p className="mt-1 text-[10.5px] font-medium text-white/75">Toll-free · 24×7</p>
               </a>
-              <a href="mailto:hello@cyntcars.com" className="rounded-2xl bg-white/10 px-3 py-3 transition hover:bg-white/20">
-                <p className="font-display text-[22px] font-bold leading-none text-lime">hello@cyntcars.com</p>
+              <a href="mailto:hello@myntcars.com" className="rounded-2xl bg-white/10 px-3 py-3 transition hover:bg-white/20">
+                <p className="font-display text-[22px] font-bold leading-none text-lime">hello@myntcars.com</p>
                 <p className="mt-1 text-[10.5px] font-medium text-white/75">Replies in 1 business day</p>
               </a>
             </div>

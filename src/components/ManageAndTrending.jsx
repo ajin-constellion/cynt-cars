@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import Reveal from './Reveal';
 import StudioPhoto from './StudioPhoto';
-import { TRENDING_NEW_CARS } from '../data/cyntCarsData';
+import { TRENDING_NEW_CARS } from '../data/myntCarsData';
 
 const SECTION_HEADING = 'font-sans text-[22px] font-bold tracking-tight text-slate-900 sm:text-[26px]';
 

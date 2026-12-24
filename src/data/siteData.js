@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
-// Cynt Cars — page-level mock data (catalog, new cars, content, FAQs, etc.)
+// Mynt Cars — page-level mock data (catalog, new cars, content, FAQs, etc.)
 // ---------------------------------------------------------------------------
-import { BUY_CARS, CITIES } from './cyntCarsData';
+import { BUY_CARS, CITIES } from './myntCarsData';
 
 const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -33,7 +33,7 @@ const EXTRA_USED = [
     price: 2.65,
     oldPrice: 3.05,
     emi: '₹5,090',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Great price',
     savings: '₹32,000 below market',
@@ -54,7 +54,7 @@ const EXTRA_USED = [
     price: 2.45,
     oldPrice: 2.85,
     emi: '₹4,720',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Budget pick',
     savings: '₹28,000 below market',
@@ -75,7 +75,7 @@ const EXTRA_USED = [
     price: 4.25,
     oldPrice: 4.8,
     emi: '₹8,170',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'CNG savings',
     savings: '₹40,000 below market',
@@ -96,7 +96,7 @@ const EXTRA_USED = [
     price: 4.65,
     oldPrice: 5.2,
     emi: '₹8,950',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Single owner',
     savings: '₹45,000 below market',
@@ -117,7 +117,7 @@ const EXTRA_USED = [
     price: 5.35,
     oldPrice: 5.95,
     emi: '₹10,290',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Low mileage',
     savings: '₹48,000 below market',
@@ -138,7 +138,7 @@ const EXTRA_USED = [
     price: 6.4,
     oldPrice: 7.0,
     emi: '₹12,310',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Well maintained',
     savings: '₹50,000 below market',
@@ -159,7 +159,7 @@ const EXTRA_USED = [
     price: 5.5,
     oldPrice: 6.1,
     emi: '₹10,580',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Top rated',
     savings: '₹52,000 below market',
@@ -180,7 +180,7 @@ const EXTRA_USED = [
     price: 7.35,
     oldPrice: 8.1,
     emi: '₹14,130',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'EV favourite',
     savings: '₹65,000 below market',
@@ -201,7 +201,7 @@ const EXTRA_USED = [
     price: 6.75,
     oldPrice: 7.45,
     emi: '₹12,980',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Family favourite',
     savings: '₹55,000 below market',
@@ -222,7 +222,7 @@ const EXTRA_USED = [
     price: 5.95,
     oldPrice: 6.55,
     emi: '₹11,440',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'CNG savings',
     savings: '₹50,000 below market',
@@ -243,7 +243,7 @@ const EXTRA_USED = [
     price: 5.25,
     oldPrice: 5.8,
     emi: '₹10,100',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Great price',
     savings: '₹42,000 below market',
@@ -264,7 +264,7 @@ const EXTRA_USED = [
     price: 7.25,
     oldPrice: 7.9,
     emi: '₹13,940',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Spacious sedan',
     savings: '₹58,000 below market',
@@ -285,7 +285,7 @@ const EXTRA_USED = [
     price: 10.6,
     oldPrice: 11.4,
     emi: '₹20,390',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Low mileage',
     savings: '₹70,000 below market',
@@ -306,7 +306,7 @@ const EXTRA_USED = [
     price: 6.35,
     oldPrice: 6.95,
     emi: '₹12,210',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Just arrived',
     savings: '₹50,000 below market',
@@ -327,7 +327,7 @@ const EXTRA_USED = [
     price: 9.35,
     oldPrice: 10.05,
     emi: '₹17,980',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Single owner',
     savings: '₹62,000 below market',
@@ -348,7 +348,7 @@ const EXTRA_USED = [
     price: 8.45,
     oldPrice: 9.1,
     emi: '₹16,250',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Low mileage',
     savings: '₹58,000 below market',
@@ -369,7 +369,7 @@ const EXTRA_USED = [
     price: 11.9,
     oldPrice: 12.7,
     emi: '₹22,890',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Off-road ready',
     savings: '₹68,000 below market',
@@ -390,7 +390,7 @@ const EXTRA_USED = [
     price: 16.4,
     oldPrice: 17.3,
     emi: '₹31,550',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Top rated',
     savings: '₹80,000 below market',
@@ -411,7 +411,7 @@ const EXTRA_USED = [
     price: 14.2,
     oldPrice: 15.1,
     emi: '₹27,310',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Well maintained',
     savings: '₹72,000 below market',
@@ -432,7 +432,7 @@ const EXTRA_USED = [
     price: 10.95,
     oldPrice: 11.8,
     emi: '₹21,060',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'EV favourite',
     savings: '₹75,000 below market',
@@ -453,7 +453,7 @@ const EXTRA_USED = [
     price: 11.25,
     oldPrice: 12.0,
     emi: '₹21,640',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Family favourite',
     savings: '₹68,000 below market',
@@ -474,7 +474,7 @@ const EXTRA_USED = [
     price: 8.6,
     oldPrice: 9.3,
     emi: '₹16,540',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'CNG savings',
     savings: '₹60,000 below market',
@@ -495,7 +495,7 @@ const EXTRA_USED = [
     price: 28.9,
     oldPrice: 32.4,
     emi: '₹55,580',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Luxury pick',
     savings: '₹1,80,000 below market',
@@ -516,7 +516,7 @@ const EXTRA_USED = [
     price: 34.5,
     oldPrice: 39.0,
     emi: '₹66,350',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Luxury pick',
     savings: '₹2,10,000 below market',
@@ -537,7 +537,7 @@ const EXTRA_USED = [
     price: 78.5,
     oldPrice: 86.0,
     emi: '₹1,50,970',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Rare find',
     savings: '₹4,50,000 below market',
@@ -1037,7 +1037,7 @@ export const LOAN_PRODUCTS = [
     rateLabel: '10.99% p.a. onwards',
     amount: { min: 1, max: 50, default: 7 },
     tenure: { min: 1, max: 7, default: 5 },
-    tagline: 'Drive home a Cynt Assured car with up to 100% on-road funding.',
+    tagline: 'Drive home a Mynt Assured car with up to 100% on-road funding.',
     highlights: [
       'Up to 100% on-road funding',
       'Approval in 60 seconds, paperless',
@@ -1090,7 +1090,7 @@ export const LOAN_PRODUCTS = [
       'Loans from ₹50,000 to ₹10 lakh',
       'No end-use restriction or collateral',
       'Disbursal in as little as 2 hours',
-      'Pre-approved offers for existing Cynt customers',
+      'Pre-approved offers for existing Mynt customers',
     ],
     charges: [
       ['Interest rate', '12.99% – 18.50% p.a.'],
@@ -1106,7 +1106,7 @@ export const LOAN_PRODUCTS = [
 export const LOAN_ELIGIBILITY = [
   { id: 'age', label: 'I am between 21 and 65 years of age' },
   { id: 'income', label: 'I earn at least ₹20,000 per month (salaried or self-employed)' },
-  { id: 'city', label: 'I live in a pin code served by Cynt (10,000+ pin codes across India)' },
+  { id: 'city', label: 'I live in a pin code served by Mynt (10,000+ pin codes across India)' },
   { id: 'credit', label: 'My credit score is 650 or above (or I have no prior default)' },
   { id: 'kyc', label: 'I have a valid PAN, Aadhaar and a bank account in my name' },
   { id: 'car', label: 'For a car loan, the car is under 10 years old at loan maturity' },
@@ -1246,7 +1246,7 @@ export const RTO_SAMPLE = [
   ['Registration date', '14 Aug 2020'],
   ['RTO', 'Mumbai RTO (MH-02)'],
   ['Fuel type', 'Petrol'],
-  ['Hypothecation', 'Financed with Cynt Capital'],
+  ['Hypothecation', 'Financed with Mynt Capital'],
   ['Insurance valid till', '13 Aug 2027'],
   ['PUC valid till', '04 Feb 2027'],
 ];
@@ -1256,7 +1256,7 @@ export const ODOMETER_SAMPLE = [
   { date: 'Mar 2021', km: '8,420 km', source: 'First service', tone: 'ok' },
   { date: 'Sep 2022', km: '21,600 km', source: 'Insurance renewal', tone: 'ok' },
   { date: 'Jan 2024', km: '33,900 km', source: 'Service record', tone: 'ok' },
-  { date: 'Nov 2025', km: '41,200 km', source: 'Cynt inspection', tone: 'ok' },
+  { date: 'Nov 2025', km: '41,200 km', source: 'Mynt inspection', tone: 'ok' },
   { date: 'Today', km: '41,230 km', source: 'Live reading', tone: 'ok' },
 ];
 
@@ -1293,7 +1293,7 @@ export const INSURANCE_PLANS = [
 ];
 
 /* -------------------------------------------------------------------------- */
-/* CyntVerse blog                                                              */
+/* MyntVerse blog                                                              */
 /* -------------------------------------------------------------------------- */
 export const BLOG_CATEGORIES = ['All', 'Buying Guides', 'EVs', 'Maintenance', 'Road Safety'];
 
@@ -1322,19 +1322,19 @@ export const ARTICLES = [
   },
   {
     id: '200-point-check',
-    title: '200-point inspection: what Cynt engineers actually check',
+    title: '200-point inspection: what Mynt engineers actually check',
     category: 'Buying Guides',
-    excerpt: 'From paint thickness to suspension bushes — a look inside the checklist that certifies every Cynt Assured car.',
+    excerpt: 'From paint thickness to suspension bushes — a look inside the checklist that certifies every Mynt Assured car.',
     readTime: '5 min read',
     date: '12 Dec 2026',
     author: 'Rohit Kulkarni',
     image: U('photo-1487754180451-c456f719a1fc', 900),
     body: [
-      'Every Cynt Assured car goes through a 200-point inspection before it is listed. The checklist is grouped into six systems so that nothing important hides behind a shiny paint job.',
+      'Every Mynt Assured car goes through a 200-point inspection before it is listed. The checklist is grouped into six systems so that nothing important hides behind a shiny paint job.',
       'Engine and transmission checks include cold starts, oil leaks, belt condition, clutch travel, gear shifts and a scan for stored error codes. Our engineers also take the car on a 5 km test drive on mixed roads.',
       'The body inspection uses a paint thickness gauge on every panel. A reading that is significantly higher than the factory range tells us a panel was repainted — which we disclose to you instead of hiding it.',
       'Brakes, tyres, suspension and steering are measured rather than judged by feel. Tyre tread depth, brake pad life and shock absorber leakage are recorded so you know exactly what you will need to replace and when.',
-      'The final section is paperwork: RC status, hypothecation, insurance validity, PUC, pending challans and ownership history. Only cars that clear the threshold become Cynt Assured, backed by a 12-month warranty.',
+      'The final section is paperwork: RC status, hypothecation, insurance validity, PUC, pending challans and ownership history. Only cars that clear the threshold become Mynt Assured, backed by a 12-month warranty.',
     ],
     tips: [
       'Ask for the paint thickness readings on every panel.',
@@ -1507,14 +1507,14 @@ export const FAQ_DATA = [
   {
     id: 'faq-1',
     category: 'Buying',
-    q: 'How do I know a Cynt Assured car is in good condition?',
-    a: 'Every Cynt Assured car clears a 200-point inspection covering engine, frame, paint, electricals, brakes, tyres and paperwork. You get the full digital report, a 12-month warranty and a 5-day money-back promise.',
+    q: 'How do I know a Mynt Assured car is in good condition?',
+    a: 'Every Mynt Assured car clears a 200-point inspection covering engine, frame, paint, electricals, brakes, tyres and paperwork. You get the full digital report, a 12-month warranty and a 5-day money-back promise.',
   },
   {
     id: 'faq-2',
     category: 'Buying',
     q: 'Can I test drive a car before booking it?',
-    a: 'Yes. Free doorstep test drives are available in all 38 cities where Cynt operates. Pick a slot from the car detail page or call 1800-267-1111 and we will bring the car to you.',
+    a: 'Yes. Free doorstep test drives are available in all 38 cities where Mynt operates. Pick a slot from the car detail page or call 1800-267-1111 and we will bring the car to you.',
   },
   {
     id: 'faq-3',
@@ -1525,14 +1525,14 @@ export const FAQ_DATA = [
   {
     id: 'faq-4',
     category: 'Selling',
-    q: 'How long does it take to sell my car with Cynt?',
+    q: 'How long does it take to sell my car with Mynt?',
     a: 'Most sellers get an instant online quote in 2 minutes, a free doorstep inspection within 24 hours and payment within 24 hours of accepting the final offer. We handle the RC transfer end-to-end.',
   },
   {
     id: 'faq-5',
     category: 'Selling',
     q: 'Can I sell a car that still has an active loan?',
-    a: 'Absolutely. Cynt settles the outstanding loan directly with your lender and pays you the remaining amount. Our team collects the foreclosure letter and NOC on your behalf.',
+    a: 'Absolutely. Mynt settles the outstanding loan directly with your lender and pays you the remaining amount. Our team collects the foreclosure letter and NOC on your behalf.',
   },
   {
     id: 'faq-6',
@@ -1580,7 +1580,7 @@ export const FAQ_DATA = [
     id: 'faq-13',
     category: 'Services',
     q: 'How do I track my RC transfer status?',
-    a: 'Visit the RC Transfer Status page and enter your registration number or Cynt order ID. You will see a live timeline from document verification to RTO submission and RC dispatch.',
+    a: 'Visit the RC Transfer Status page and enter your registration number or Mynt order ID. You will see a live timeline from document verification to RTO submission and RC dispatch.',
   },
   {
     id: 'faq-14',
@@ -1591,8 +1591,8 @@ export const FAQ_DATA = [
   {
     id: 'faq-15',
     category: 'Services',
-    q: 'How can I contact Cynt Cars customer support?',
-    a: 'Call us 24×7 on 1800-267-1111 (toll-free), email hello@cyntcars.com or write to us through the Contact page. Our team responds to emails within one business day and to grievances within 48 hours.',
+    q: 'How can I contact Mynt Cars customer support?',
+    a: 'Call us 24×7 on 1800-267-1111 (toll-free), email hello@myntcars.com or write to us through the Contact page. Our team responds to emails within one business day and to grievances within 48 hours.',
   },
 ];
 
@@ -1600,7 +1600,7 @@ export const FAQ_DATA = [
 /* RC transfer tracker + contact                                                      */
 /* -------------------------------------------------------------------------- */
 export const RC_STEPS = [
-  { id: 'request', label: 'Request received', desc: 'Your transfer request is logged in the Cynt system.' },
+  { id: 'request', label: 'Request received', desc: 'Your transfer request is logged in the Mynt system.' },
   { id: 'docs', label: 'Documents verified', desc: 'RC, insurance, PUC, ID proof and NOC checked by our team.' },
   { id: 'submit', label: 'Submitted to RTO', desc: 'Transfer application filed at the jurisdictional RTO.' },
   { id: 'process', label: 'RTO processing', desc: 'RTO verifies ownership and updates the registration record.' },
@@ -1609,7 +1609,7 @@ export const RC_STEPS = [
 ];
 
 export const RC_DEMOS = [
-  { id: 'CYNT-RC-2026-0142', hint: 'In progress · 4 of 6 steps' },
+  { id: 'MYNT-RC-2026-0142', hint: 'In progress · 4 of 6 steps' },
   { id: 'MH 02 AB 1234', hint: 'Completed · 6 of 6 steps' },
   { id: 'KL 07 CX 2026', hint: 'Documents verified · 2 of 6 steps' },
 ];
@@ -1618,10 +1618,10 @@ export const RC_DEMOS = [
 /* About milestones                                                            */
 /* -------------------------------------------------------------------------- */
 export const MILESTONES = [
-  { year: '2019', title: 'Cynt Cars is founded', text: 'Started in Mumbai with one promise: fair prices and zero haggling for pre-owned cars.' },
+  { year: '2019', title: 'Mynt Cars is founded', text: 'Started in Mumbai with one promise: fair prices and zero haggling for pre-owned cars.' },
   { year: '2021', title: 'CrashFree India launches', text: 'Our CSR mission begins with free car health camps and road-safety pledges across 12 cities.' },
-  { year: '2022', title: 'Cynt Capital goes live', text: 'In-house vehicle financing makes used car loans paperless, transparent and approved in 60 seconds.' },
-  { year: '2024', title: '140+ Cynt hubs, 38 cities', text: 'Cynt Assured crosses 1 lakh happy car owners with a 12-month warranty on every certified car.' },
-  { year: '2025', title: 'CyntVerse & owner hub', text: 'Guides, challan payments, insurance renewal and doorstep service all come together in one place.' },
+  { year: '2022', title: 'Mynt Capital goes live', text: 'In-house vehicle financing makes used car loans paperless, transparent and approved in 60 seconds.' },
+  { year: '2024', title: '140+ Mynt hubs, 38 cities', text: 'Mynt Assured crosses 1 lakh happy car owners with a 12-month warranty on every certified car.' },
+  { year: '2025', title: 'MyntVerse & owner hub', text: 'Guides, challan payments, insurance renewal and doorstep service all come together in one place.' },
   { year: '2026', title: '10,000+ pin codes served', text: 'Doorstep inspection, service and RC transfer now reach more than 10,000 pin codes across India.' },
 ];

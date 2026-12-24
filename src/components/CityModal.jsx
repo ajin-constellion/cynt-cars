@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, LocateFixed, MapPin, Search, TrendingUp } from 'lucide-react';
 import Modal from './Modal';
-import { CITIES } from '../data/cyntCarsData';
+import { CITIES } from '../data/myntCarsData';
 
 export default function CityModal({ open, onClose, currentCity, onSelect }) {
   const [query, setQuery] = useState('');
@@ -41,7 +41,7 @@ export default function CityModal({ open, onClose, currentCity, onSelect }) {
   const detectLocation = () => {
     if (locating) return;
     setLocating(true);
-    // Demo detection: resolves to the nearest Cynt hub city.
+    // Demo detection: resolves to the nearest Mynt hub city.
     timerRef.current = window.setTimeout(() => {
       setLocating(false);
       pick({ name: 'Mumbai' });
@@ -150,7 +150,7 @@ export default function CityModal({ open, onClose, currentCity, onSelect }) {
         <div className="mt-6 rounded-2xl bg-brand-25 px-4 py-6 text-center">
           <p className="text-sm font-semibold text-brand-900">We’re not in “{query}” yet</p>
           <p className="mt-1 text-xs text-slate-500">
-            Cynt Cars currently operates in 38 cities. Pick the nearest one above and we’ll take care of doorstep delivery.
+            Mynt Cars currently operates in 38 cities. Pick the nearest one above and we’ll take care of doorstep delivery.
           </p>
         </div>
       )}

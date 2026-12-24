@@ -12,8 +12,8 @@ import {
   Twitter,
   Youtube,
 } from 'lucide-react';
-import CyntLogo from './CyntLogo';
-import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../data/cyntCarsData';
+import MyntLogo from './MyntLogo';
+import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../data/myntCarsData';
 import { FOOTER_ACTION_MAP, FOOTER_LEGAL_LINKS } from '../data/serviceActions';
 
 const SOCIAL_ICONS = {
@@ -45,8 +45,8 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
         <div className="grid gap-8 lg:grid-cols-[1.5fr_repeat(3,0.8fr)]">
           {/* Brand + corporate */}
           <div>
-            <Link to="/" aria-label="Cynt Cars home" className="inline-block">
-              <CyntLogo variant="brand" />
+            <Link to="/" aria-label="Mynt Cars home" className="inline-block">
+              <MyntLogo variant="brand" />
             </Link>
 
             <p className="mt-4 max-w-[390px] font-sans text-[28px] font-bold leading-[1.04] tracking-[-0.035em] text-slate-900 sm:text-[32px]">
@@ -58,9 +58,9 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
                 <span>
-                  <span className="font-semibold text-slate-800">Cynt Cars Services Private Limited</span>
+                  <span className="font-semibold text-slate-800">Mynt Cars Services Private Limited</span>
                   <br />
-                  Cynt Tower, 4th Floor, Andheri East, Mumbai, Maharashtra 400069
+                  Mynt Tower, 4th Floor, Andheri East, Mumbai, Maharashtra 400069
                 </span>
               </p>
               <p className="flex items-center gap-2">
@@ -71,8 +71,8 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
               </p>
               <p className="flex items-center gap-2">
                 <Mail className="h-4 w-4 shrink-0 text-brand-300" />
-                <a href="mailto:hello@cyntcars.com" className="transition hover:text-brand-400">
-                  hello@cyntcars.com
+                <a href="mailto:hello@myntcars.com" className="transition hover:text-brand-400">
+                  hello@myntcars.com
                 </a>
               </p>
               <p className="text-[11.5px] text-slate-400">
@@ -106,7 +106,7 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
             <div className="mt-5 flex flex-wrap items-center gap-2.5">
               <Link
                 to="/#app"
-                aria-label="Get Cynt Cars on Google Play"
+                aria-label="Get Mynt Cars on Google Play"
                 className="inline-flex items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-2 text-white transition hover:bg-brand-300"
               >
                 <Play className="h-4 w-4 fill-current" />
@@ -119,7 +119,7 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
               </Link>
               <Link
                 to="/#app"
-                aria-label="Download Cynt Cars on the App Store"
+                aria-label="Download Mynt Cars on the App Store"
                 className="inline-flex items-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-900 transition hover:border-brand-300 hover:text-brand-300"
               >
                 <Smartphone className="h-4 w-4" />
@@ -191,9 +191,9 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
           </div>
 
           <div className="mt-5 flex flex-col gap-2 text-[11.5px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-            <p>© 2026 Cynt Cars Services Private Limited. All rights reserved.</p>
+            <p>© 2026 Mynt Cars Services Private Limited. All rights reserved.</p>
             <p>
-              Made with care for Indian roads · <span className="font-semibold text-brand-400">cyntcars.com</span>
+              Made with care for Indian roads · <span className="font-semibold text-brand-400">myntcars.com</span>
             </p>
           </div>
         </div>

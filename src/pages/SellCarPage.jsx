@@ -21,7 +21,7 @@ import {
 import PageHero from '../components/PageHero';
 import Reveal from '../components/Reveal';
 import { useApp } from '../context/AppContext';
-import { CITIES, SELL_BENEFITS, SELL_STEPS } from '../data/cyntCarsData';
+import { CITIES, SELL_BENEFITS, SELL_STEPS } from '../data/myntCarsData';
 import {
   SELL_BRANDS,
   SELL_BRAND_BASE_PRICE,
@@ -49,7 +49,7 @@ const VARIANT_FACTORS = {
 
 const PAGE_COPY = {
   sell: {
-    eyebrow: 'Sell with Cynt',
+    eyebrow: 'Sell with Mynt',
     title: 'Sell your car',
     highlight: 'in 24 hours',
     description:
@@ -217,9 +217,9 @@ export default function SellCarPage() {
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
 
-    const ref = `CYNT-${mode === 'scrap' ? 'SCR' : 'SELL'}-${Math.floor(10000 + Math.random() * 89999)}`;
+    const ref = `MYNT-${mode === 'scrap' ? 'SCR' : 'SELL'}-${Math.floor(10000 + Math.random() * 89999)}`;
     setBookingRef(ref);
-    notify?.(`Inspection booked — reference ${ref}. A Cynt expert will call you within 15 minutes.`);
+    notify?.(`Inspection booked — reference ${ref}. A Mynt expert will call you within 15 minutes.`);
   };
 
   const priceDisplay =
@@ -239,7 +239,7 @@ export default function SellCarPage() {
         breadcrumb={[{ label: copy.crumb }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Why sellers choose Cynt</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Why sellers choose Mynt</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
                 ['₹1,200 Cr+', 'paid to sellers'],
@@ -502,7 +502,7 @@ export default function SellCarPage() {
                                 {mode === 'scrap' ? 'Pickup scheduled!' : 'Inspection booked!'}
                               </h3>
                               <p className="mx-auto mt-2 max-w-md text-[13px] leading-relaxed text-slate-600">
-                                Reference <span className="font-bold text-brand-900">{bookingRef}</span>. A Cynt expert will
+                                Reference <span className="font-bold text-brand-900">{bookingRef}</span>. A Mynt expert will
                                 call <span className="font-semibold text-brand-900">{form.phone}</span> within 15 minutes to
                                 confirm your free {mode === 'scrap' ? 'pickup' : 'doorstep inspection'} at {form.pincode}.
                               </p>
@@ -600,7 +600,7 @@ export default function SellCarPage() {
                                 <ArrowRight className="h-4 w-4" />
                               </button>
                               <p className="mt-2.5 text-center text-[11px] text-slate-400">
-                                By booking you agree to be contacted by Cynt Cars about this inspection.
+                                By booking you agree to be contacted by Mynt Cars about this inspection.
                               </p>
                             </form>
                           )}

@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
 import StudioPhoto from './StudioPhoto';
-import { HOME_STUDIO_IMAGES } from '../data/cyntCarsData';
+import { HOME_STUDIO_IMAGES } from '../data/myntCarsData';
 
 const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;

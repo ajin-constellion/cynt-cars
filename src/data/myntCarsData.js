@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Cynt Cars — centralised mock data
+// Mynt Cars — centralised mock data
 // ---------------------------------------------------------------------------
 
 const U = (id, w = 800) =>
@@ -62,7 +62,7 @@ export const BUY_CARS = [
     price: 5.84,
     oldPrice: 6.26,
     emi: '₹11,240',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Great price',
     savings: '₹42,000 below market',
@@ -81,7 +81,7 @@ export const BUY_CARS = [
     price: 12.95,
     oldPrice: 13.7,
     emi: '₹24,930',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Low mileage',
     savings: '₹75,000 below market',
@@ -100,7 +100,7 @@ export const BUY_CARS = [
     price: 8.67,
     oldPrice: 9.35,
     emi: '₹16,680',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Single owner',
     savings: '₹68,000 below market',
@@ -119,7 +119,7 @@ export const BUY_CARS = [
     price: 8.1,
     oldPrice: 8.75,
     emi: '₹15,600',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Well maintained',
     savings: '₹65,000 below market',
@@ -138,7 +138,7 @@ export const BUY_CARS = [
     price: 13.4,
     oldPrice: 14.2,
     emi: '₹25,790',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Great price',
     savings: '₹80,000 below market',
@@ -157,7 +157,7 @@ export const BUY_CARS = [
     price: 17.25,
     oldPrice: 18.05,
     emi: '₹33,200',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Top rated',
     savings: '₹80,000 below market',
@@ -176,7 +176,7 @@ export const BUY_CARS = [
     price: 13.9,
     oldPrice: 14.6,
     emi: '₹26,750',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: false,
     tag: 'Family favourite',
     savings: '₹70,000 below market',
@@ -195,7 +195,7 @@ export const BUY_CARS = [
     price: 7.45,
     oldPrice: 8.05,
     emi: '₹14,340',
-    badge: 'Cynt Assured',
+    badge: 'Mynt Assured',
     isNew: true,
     tag: 'Low mileage',
     savings: '₹60,000 below market',
@@ -227,7 +227,7 @@ export const SELL_STEPS = [
     id: 'inspection',
     step: '03',
     title: 'Free doorstep inspection',
-    text: 'A Cynt expert verifies your car at your home in 30 minutes. The quote stays locked for 3 days.',
+    text: 'A Mynt expert verifies your car at your home in 30 minutes. The quote stays locked for 3 days.',
     icon: 'search',
   },
   {
@@ -241,7 +241,7 @@ export const SELL_STEPS = [
 
 export const SELL_BENEFITS = [
   'Up to ₹35,000 extra with this week’s offer',
-  'Free RC transfer, fully handled by Cynt',
+  'Free RC transfer, fully handled by Mynt',
   'We settle any existing car loan directly',
   'Zero listing fees, zero haggling, zero surprises',
 ];
@@ -253,7 +253,7 @@ export const LOAN_CARDS = [
   {
     id: 'used-car-loan',
     title: 'Used car loan',
-    tagline: 'Drive home a Cynt Assured car with easy EMIs',
+    tagline: 'Drive home a Mynt Assured car with easy EMIs',
     rate: '10.99%',
     rateLabel: 'p.a. onwards',
     highlight: 'Up to 100% on-road funding',
@@ -527,10 +527,10 @@ export const MORE_NEW_CARS = [
 export const PROMO_BANNERS = [
   {
     id: 'assured',
-    eyebrow: 'Cynt Assured',
+    eyebrow: 'Mynt Assured',
     title: '200+ checks. 12-month warranty. 5-day returns.',
-    text: 'Every Cynt Assured car is refurbished and certified, so you drive away without a second thought.',
-    cta: 'Explore Cynt Assured',
+    text: 'Every Mynt Assured car is refurbished and certified, so you drive away without a second thought.',
+    cta: 'Explore Mynt Assured',
     stat: 'Up to ₹2.5 lakh off',
     theme: 'blue',
     image: U('photo-1494976388531-d1058494cdd8', 900),
@@ -547,7 +547,7 @@ export const PROMO_BANNERS = [
   },
   {
     id: 'loans',
-    eyebrow: 'Cynt Capital',
+    eyebrow: 'Mynt Capital',
     title: 'Car loans that fit your monthly budget.',
     text: 'Used or new, up to 100% on-road funding from 10.99% p.a. with paperless approval in 60 seconds.',
     cta: 'Check my EMI',
@@ -557,7 +557,7 @@ export const PROMO_BANNERS = [
   },
   {
     id: 'service',
-    eyebrow: 'Cynt Care',
+    eyebrow: 'Mynt Care',
     title: 'Doorstep service your car will thank you for.',
     text: 'Periodic servicing, AC tune-ups and detailing at your door, with genuine parts and a 1,000 km warranty.',
     cta: 'Book a service',
@@ -591,7 +591,7 @@ export const TESTIMONIALS = [
     id: 't1',
     name: 'Ananya Sharma',
     city: 'Mumbai',
-    tag: 'Bought a Cynt Assured car',
+    tag: 'Bought a Mynt Assured car',
     rating: 5,
     quote:
       'I was nervous about buying a pre-owned car online, but the 200-point report was spot on. The Swift arrived detailed and the RC transfer was done before I even asked.',
@@ -638,7 +638,7 @@ export const TESTIMONIALS = [
     tag: 'Loan balance transfer',
     rating: 5,
     quote:
-      'Moved my old car loan to Cynt Capital and my EMI dropped by ₹2,300 a month. They handled the foreclosure letter with my old bank too.',
+      'Moved my old car loan to Mynt Capital and my EMI dropped by ₹2,300 a month. They handled the foreclosure letter with my old bank too.',
     avatar: U('photo-1544005313-94ddf0286df2', 160),
     car: 'Kia Seltos',
   },
@@ -649,7 +649,7 @@ export const TESTIMONIALS = [
     tag: 'Sold a car with a loan',
     rating: 5,
     quote:
-      'I still had 14 EMIs left on my XUV700. Cynt settled the loan directly and paid me the difference the same day. Zero stress.',
+      'I still had 14 EMIs left on my XUV700. Mynt settled the loan directly and paid me the difference the same day. Zero stress.',
     avatar: U('photo-1506794778202-cad84cf45f1d', 160),
     car: 'Mahindra XUV700',
   },
@@ -672,7 +672,7 @@ export const TESTIMONIALS = [
 export const FOOTER_COLUMNS = [
   {
     title: 'Company',
-    links: ['About Cynt Cars', 'Careers', 'Cynt Rewards', 'Press & media', 'Investor relations', 'Partner with us'],
+    links: ['About Mynt Cars', 'Careers', 'Mynt Rewards', 'Press & media', 'Investor relations', 'Partner with us'],
   },
   {
     title: 'Discover',
@@ -685,7 +685,7 @@ export const FOOTER_COLUMNS = [
       'Contact us',
       'RC transfer status',
       'EMI calculator',
-      'Find a Cynt hub',
+      'Find a Mynt hub',
       'Privacy policy',
       'Terms & conditions',
     ],
@@ -695,7 +695,7 @@ export const FOOTER_COLUMNS = [
 export const FOOTER_STATS = [
   { value: '1.2 Lakh+', label: 'Cars sold' },
   { value: '4.6★', label: 'Customer rating' },
-  { value: '140+', label: 'Cynt hubs' },
+  { value: '140+', label: 'Mynt hubs' },
   { value: '38', label: 'Cities' },
 ];
 

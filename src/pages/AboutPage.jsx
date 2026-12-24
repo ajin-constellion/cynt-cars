@@ -15,7 +15,7 @@ import PageHero from '../components/PageHero';
 import SafeImage from '../components/SafeImage';
 import Reveal from '../components/Reveal';
 import { useApp } from '../context/AppContext';
-import { CSR_PILLARS, CSR_STATS, FOOTER_STATS } from '../data/cyntCarsData';
+import { CSR_PILLARS, CSR_STATS, FOOTER_STATS } from '../data/myntCarsData';
 import { MILESTONES } from '../data/siteData';
 
 const PILLAR_ICONS = [Wrench, Users, HeartPulse];
@@ -29,7 +29,7 @@ const VALUES = [
   {
     icon: BadgeCheck,
     title: 'Quality without compromise',
-    text: '200+ checks, a 12-month warranty and a 5-day money-back promise stand behind every Cynt Assured car.',
+    text: '200+ checks, a 12-month warranty and a 5-day money-back promise stand behind every Mynt Assured car.',
   },
   {
     icon: Target,
@@ -49,14 +49,14 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
-        eyebrow="About Cynt Cars"
+        eyebrow="About Mynt Cars"
         title="Better drives,"
         highlight="better lives."
-        description="Cynt Cars is building India’s most trusted car marketplace — where buying, selling, financing and caring for a car feels refreshingly simple. Fair prices, 200+ quality checks and free doorstep service, all in one place."
-        breadcrumb={[{ label: 'About Cynt Cars' }]}
+        description="Mynt Cars is building India’s most trusted car marketplace — where buying, selling, financing and caring for a car feels refreshingly simple. Fair prices, 200+ quality checks and free doorstep service, all in one place."
+        breadcrumb={[{ label: 'About Mynt Cars' }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
-            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Cynt at a glance</p>
+            <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Mynt at a glance</p>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {FOOTER_STATS.map((stat) => (
                 <div key={stat.label} className="rounded-2xl bg-white/10 px-3 py-3">
@@ -74,7 +74,7 @@ export default function AboutPage() {
         </span>
         <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-inset ring-white/20">
           <ShieldCheck className="h-4 w-4 text-lime" />
-          Cynt Cars Services Private Limited
+          Mynt Cars Services Private Limited
         </span>
       </PageHero>
 
@@ -90,16 +90,16 @@ export default function AboutPage() {
               <div className="mt-4 space-y-3.5 text-[14.5px] leading-relaxed text-slate-500">
                 <p>
                   Buying a used car in India used to mean endless dealer visits, opaque prices and crossed fingers. We
-                  thought it should feel as easy as ordering a cab — so we built Cynt Cars around three ideas: a fair
+                  thought it should feel as easy as ordering a cab — so we built Mynt Cars around three ideas: a fair
                   price, a car you can trust, and paperwork you never have to chase.
                 </p>
                 <p>
-                  Today, Cynt Cars is a full-stack car marketplace. We buy, refurbish and sell certified pre-owned cars,
-                  finance them through Cynt Capital, insure them with Cynt Insure, and keep them running with doorstep
+                  Today, Mynt Cars is a full-stack car marketplace. We buy, refurbish and sell certified pre-owned cars,
+                  finance them through Mynt Capital, insure them with Mynt Insure, and keep them running with doorstep
                   service, challan payments, RC transfer and insurance renewal — all from one account.
                 </p>
                 <p>
-                  Every Cynt Assured car clears 200+ quality checks, comes with a 12-month warranty and a 5-day
+                  Every Mynt Assured car clears 200+ quality checks, comes with a 12-month warranty and a 5-day
                   money-back promise. And through CrashFree India, our CSR mission, we give back to the roads we drive
                   on — with free car health camps, safe-driver training and first-responder kits in communities across
                   the country.
@@ -109,7 +109,7 @@ export default function AboutPage() {
               <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-4">
                 {[
                   ['1.2 Lakh+', 'cars sold'],
-                  ['140+', 'Cynt hubs'],
+                  ['140+', 'Mynt hubs'],
                   ['38', 'cities'],
                   ['10,000+', 'pin codes served'],
                 ].map(([value, label]) => (
@@ -125,14 +125,14 @@ export default function AboutPage() {
               <div className="relative overflow-hidden rounded-[32px] shadow-[0_30px_60px_-24px_rgba(13,10,58,0.45)]">
                 <SafeImage
                   src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=1100&q=80"
-                  alt="A happy car owner handing over keys at a Cynt Cars hub"
+                  alt="A happy car owner handing over keys at a Mynt Cars hub"
                   className="h-[300px] w-full sm:h-[380px]"
                   fallback="linear-gradient(135deg, #4736FE 0%, #2417B0 60%, #0D0A3A 100%)"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-brand-900/85 via-brand-900/20 to-transparent" />
                 <div className="absolute inset-x-0 bottom-0 p-6 text-white">
                   <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1.5 text-[10.5px] font-bold uppercase tracking-wide text-brand-900">
-                    <MapPin className="h-3.5 w-3.5" /> Cynt Tower · Mumbai
+                    <MapPin className="h-3.5 w-3.5" /> Mynt Tower · Mumbai
                   </span>
                   <p className="mt-3 max-w-sm font-display text-[34px] font-bold leading-[0.95]">
                     “A better drive should always be a safer one.”
@@ -165,7 +165,7 @@ export default function AboutPage() {
           <Reveal className="max-w-2xl">
             <span className="eyebrow bg-white">What we stand for</span>
             <h2 className="section-title mt-3">
-              Four beliefs behind every <span className="text-brand-300">Cynt car</span>
+              Four beliefs behind every <span className="text-brand-300">Mynt car</span>
             </h2>
           </Reveal>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -206,9 +206,9 @@ export default function AboutPage() {
                 in your <span className="text-lime">driveway.</span>
               </h2>
               <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-white/70">
-                CrashFree India is Cynt Cars’ promise to make every journey safer. Since 2021 we have inspected cars for
+                CrashFree India is Mynt Cars’ promise to make every journey safer. Since 2021 we have inspected cars for
                 free, trained drivers and equipped highway communities — because a better drive should always mean a
-                safer one. CrashFree is funded by Cynt Cars as part of its CSR commitment, and every camp is free and open
+                safer one. CrashFree is funded by Mynt Cars as part of its CSR commitment, and every camp is free and open
                 to every car owner.
               </p>
 
@@ -278,7 +278,7 @@ export default function AboutPage() {
                 </div>
                 <p className="relative mt-7 flex items-start gap-2 border-t border-white/10 pt-5 text-[11.5px] leading-relaxed text-white/50">
                   <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
-                  Camps are free and open to every car owner, whatever you drive. Find the next camp near you at a Cynt hub
+                  Camps are free and open to every car owner, whatever you drive. Find the next camp near you at a Mynt hub
                   in your city.
                 </p>
               </div>
@@ -293,7 +293,7 @@ export default function AboutPage() {
           <Reveal className="max-w-2xl">
             <span className="eyebrow">Our journey</span>
             <h2 className="section-title mt-3">
-              Milestones that shaped <span className="text-brand-300">Cynt Cars</span>
+              Milestones that shaped <span className="text-brand-300">Mynt Cars</span>
             </h2>
             <p className="mt-3 text-[14.5px] leading-relaxed text-slate-500">
               From one hub in Mumbai to 140+ hubs serving 10,000+ pin codes — here are the moments that mattered.
@@ -331,7 +331,7 @@ export default function AboutPage() {
         <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-4 rounded-[32px] bg-brand-300 p-7 text-white sm:grid-cols-[1.2fr_0.8fr] sm:items-center sm:p-10">
             <div>
-              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Join the Cynt family</p>
+              <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Join the Mynt family</p>
               <h2 className="mt-2 font-display text-[38px] font-bold leading-[0.95] sm:text-[46px]">
                 Ready to buy, sell or simply love your car more?
               </h2>

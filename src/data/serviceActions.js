@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// Cynt Cars — config-driven quick actions (sell, check, manage, info pages)
+// Mynt Cars — config-driven quick actions (sell, check, manage, info pages)
 // Each action renders inside <ActionModal />.
 // ---------------------------------------------------------------------------
 
@@ -20,14 +20,14 @@ export const SERVICE_ACTIONS = {
   // ---- Sell ---------------------------------------------------------------
   sell: {
     kind: 'form',
-    badge: 'Sell with Cynt',
+    badge: 'Sell with Mynt',
     title: 'Get an instant quote',
     subtitle: 'Tell us a little about your car — takes about 2 minutes and needs no documents yet.',
     fields: sellFields,
     cta: 'Get instant quote',
     successTitle: 'Your quote is locked for 3 days!',
     successText:
-      'A Cynt expert will call you within 15 minutes to schedule your free doorstep inspection. Payment lands within 24 hours of you saying yes.',
+      'A Mynt expert will call you within 15 minutes to schedule your free doorstep inspection. Payment lands within 24 hours of you saying yes.',
     result: 'Estimated price: ₹5.85 L – ₹6.40 L',
   },
 
@@ -53,7 +53,7 @@ export const SERVICE_ACTIONS = {
     cta: 'Book inspection',
     successTitle: 'Inspection requested!',
     successText:
-      'A Cynt engineer will call you within 15 minutes to confirm a slot. Inspection starts from ₹999 and takes about 45 minutes.',
+      'A Mynt engineer will call you within 15 minutes to confirm a slot. Inspection starts from ₹999 and takes about 45 minutes.',
     result: 'Doorstep inspection · From ₹999',
   },
   valuation: {
@@ -100,7 +100,7 @@ export const SERVICE_ACTIONS = {
     cta: 'Get quotes',
     successTitle: '3 insurer quotes are ready',
     successText:
-      'We’ve shortlisted comprehensive plans with up to 15% renewal discount. A Cynt advisor will call you to complete the paperless renewal.',
+      'We’ve shortlisted comprehensive plans with up to 15% renewal discount. A Mynt advisor will call you to complete the paperless renewal.',
     result: 'Up to 15% off · Zero paperwork',
   },
   'manage-service': {
@@ -111,7 +111,7 @@ export const SERVICE_ACTIONS = {
     cta: 'Book service',
     successTitle: 'Service slot available!',
     successText:
-      'A certified Cynt technician can visit you this week. We’ll call within 15 minutes to confirm your slot and pickup time.',
+      'A certified Mynt technician can visit you this week. We’ll call within 15 minutes to confirm your slot and pickup time.',
     result: 'Doorstep service · 1,000 km warranty',
   },
   'manage-rc': {
@@ -150,7 +150,7 @@ export const SERVICE_ACTIONS = {
   hub: {
     kind: 'info',
     badge: 'Owner hub',
-    title: 'Cynt owner hub',
+    title: 'Mynt owner hub',
     paragraphs: [
       'Everything your car needs lives in one place — challans, insurance renewal, doorstep service, RC details, FASTag recharge and live resale value.',
       'Pick any of the six services below and we’ll take it from there. No paperwork chaos, no showroom visits.',
@@ -176,28 +176,28 @@ export const SERVICE_ACTIONS = {
   about: {
     kind: 'info',
     badge: 'Our story',
-    title: 'About Cynt Cars',
+    title: 'About Mynt Cars',
     paragraphs: [
-      'Cynt Cars is building India’s most trusted car marketplace — where buying, selling, financing and caring for a car feels refreshingly simple.',
-      'Every Cynt Assured car clears 200+ quality checks, comes with a 12-month warranty and a 5-day money-back promise. We operate across 38 cities with 140+ Cynt hubs.',
+      'Mynt Cars is building India’s most trusted car marketplace — where buying, selling, financing and caring for a car feels refreshingly simple.',
+      'Every Mynt Assured car clears 200+ quality checks, comes with a 12-month warranty and a 5-day money-back promise. We operate across 38 cities with 140+ Mynt hubs.',
     ],
   },
   careers: {
     kind: 'info',
     badge: 'We are hiring',
-    title: 'Careers at Cynt Cars',
+    title: 'Careers at Mynt Cars',
     paragraphs: [
       'We’re looking for curious engineers, designers, data scientists and operations leaders who want to make car ownership effortless for millions of Indians.',
-      'Send your résumé to careers@cyntcars.com and we’ll get back to you within a week.',
+      'Send your résumé to careers@myntcars.com and we’ll get back to you within a week.',
     ],
   },
   rewards: {
     kind: 'info',
     badge: 'Loyalty club',
-    title: 'Cynt Rewards',
+    title: 'Mynt Rewards',
     paragraphs: [
-      'Earn Cynt points on every purchase, sale, loan and service — then redeem them for free maintenance, accessories and price-drop early access.',
-      'Members also get priority booking at Cynt hubs and members-only offers every month.',
+      'Earn Mynt points on every purchase, sale, loan and service — then redeem them for free maintenance, accessories and price-drop early access.',
+      'Members also get priority booking at Mynt hubs and members-only offers every month.',
     ],
   },
   press: {
@@ -205,7 +205,7 @@ export const SERVICE_ACTIONS = {
     badge: 'Newsroom',
     title: 'Press & media',
     paragraphs: [
-      'For press enquiries, brand assets or interview requests, write to press@cyntcars.com.',
+      'For press enquiries, brand assets or interview requests, write to press@myntcars.com.',
       'Our media team responds to all queries within one business day.',
     ],
   },
@@ -214,8 +214,8 @@ export const SERVICE_ACTIONS = {
     badge: 'Investor relations',
     title: 'Investor relations',
     paragraphs: [
-      'Cynt Cars is focused on profitable growth, disciplined capital allocation and transparent reporting.',
-      'For institutional enquiries, reach out to ir@cyntcars.com.',
+      'Mynt Cars is focused on profitable growth, disciplined capital allocation and transparent reporting.',
+      'For institutional enquiries, reach out to ir@myntcars.com.',
     ],
   },
   partner: {
@@ -224,7 +224,7 @@ export const SERVICE_ACTIONS = {
     title: 'Partner with us',
     paragraphs: [
       'We work with dealers, NBFCs, insurers and service networks to bring transparent pricing and dependable service to every car owner.',
-      'Write to partners@cyntcars.com with a short description of your business and we’ll set up an intro call.',
+      'Write to partners@myntcars.com with a short description of your business and we’ll set up an intro call.',
     ],
   },
   help: {
@@ -233,7 +233,7 @@ export const SERVICE_ACTIONS = {
     title: 'Help centre',
     paragraphs: [
       'Need help with a booking, a car check report, an EMI application or a service appointment? Our support team is available 24×7.',
-      'Call 1800-267-1111 (toll-free) or email hello@cyntcars.com.',
+      'Call 1800-267-1111 (toll-free) or email hello@myntcars.com.',
     ],
   },
   contact: {
@@ -241,8 +241,8 @@ export const SERVICE_ACTIONS = {
     badge: 'We’re listening',
     title: 'Contact us',
     paragraphs: [
-      'Call us 24×7 on 1800-267-1111 (toll-free) or email hello@cyntcars.com.',
-      'Cynt Cars Services Private Limited, Cynt Tower, 4th Floor, Andheri East, Mumbai, Maharashtra 400069.',
+      'Call us 24×7 on 1800-267-1111 (toll-free) or email hello@myntcars.com.',
+      'Mynt Cars Services Private Limited, Mynt Tower, 4th Floor, Andheri East, Mumbai, Maharashtra 400069.',
     ],
   },
   grievance: {
@@ -250,8 +250,8 @@ export const SERVICE_ACTIONS = {
     badge: 'Grievance redressal',
     title: 'Grievance redressal',
     paragraphs: [
-      'If something didn’t go right, tell us. Email grievances@cyntcars.com with your booking or order reference and we’ll respond within 48 hours.',
-      'Unresolved matters may be escalated to our Nodal Officer at nodal@cyntcars.com.',
+      'If something didn’t go right, tell us. Email grievances@myntcars.com with your booking or order reference and we’ll respond within 48 hours.',
+      'Unresolved matters may be escalated to our Nodal Officer at nodal@myntcars.com.',
     ],
   },
   terms: {
@@ -259,7 +259,7 @@ export const SERVICE_ACTIONS = {
     badge: 'Legal',
     title: 'Terms of use & privacy',
     paragraphs: [
-      'By using Cynt Cars you agree to use our marketplace, finance tools and services lawfully and provide accurate information.',
+      'By using Mynt Cars you agree to use our marketplace, finance tools and services lawfully and provide accurate information.',
       'We collect only the data needed to deliver our services, encrypt it in transit and never sell your personal information to third parties.',
     ],
     cta: 'Got it',
@@ -270,7 +270,7 @@ export const SERVICE_ACTIONS = {
     title: 'Privacy policy',
     paragraphs: [
       'Your privacy matters. We collect the details you share (such as mobile number, city and vehicle details) only to fulfil bookings, inspections and loan applications.',
-      'You can request deletion of your data anytime by writing to privacy@cyntcars.com.',
+      'You can request deletion of your data anytime by writing to privacy@myntcars.com.',
     ],
     cta: 'Got it',
   },
@@ -279,7 +279,7 @@ export const SERVICE_ACTIONS = {
     badge: 'Navigate',
     title: 'Sitemap',
     paragraphs: [
-      'Buy cars · Sell your car · Car loans · Car check services · Manage your vehicle · Trending new cars · CrashFree India · Download the Cynt Cars app.',
+      'Buy cars · Sell your car · Car loans · Car check services · Manage your vehicle · Trending new cars · CrashFree India · Download the Mynt Cars app.',
       'Use the header navigation or any section link on this page to jump straight to what you need.',
     ],
     cta: 'Got it',
@@ -287,9 +287,9 @@ export const SERVICE_ACTIONS = {
 };
 
 export const FOOTER_ACTION_MAP = {
-  'About Cynt Cars': { to: '/about' },
+  'About Mynt Cars': { to: '/about' },
   Careers: { to: '/contact' },
-  'Cynt Rewards': { action: 'rewards' },
+  'Mynt Rewards': { action: 'rewards' },
   'Press & media': { action: 'press' },
   'Investor relations': { action: 'investors' },
   'Partner with us': { action: 'partner' },
@@ -303,7 +303,7 @@ export const FOOTER_ACTION_MAP = {
   'Contact us': { to: '/contact' },
   'RC transfer status': { to: '/rc-transfer' },
   'EMI calculator': { to: '/loans#emi' },
-  'Find a Cynt hub': { action: 'city' },
+  'Find a Mynt hub': { action: 'city' },
   'Grievance redressal': { to: '/contact#grievance' },
   'Privacy policy': { to: '/privacy-policy' },
   'Terms & conditions': { to: '/terms' },
