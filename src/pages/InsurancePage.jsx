@@ -185,7 +185,7 @@ export default function InsurancePage() {
 
       {/* Registration form */}
       <section className="bg-white py-10 sm:py-12">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <Reveal>
             <div className="grid gap-6 rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5 sm:p-7 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div>
@@ -298,7 +298,7 @@ export default function InsurancePage() {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="bg-white pb-14"
           >
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+            <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
               {purchase ? (
                 /* Policy issued state */
                 <div className="mx-auto max-w-2xl rounded-3xl border border-lime-500/40 bg-white p-6 text-center shadow-card sm:p-8">
@@ -581,7 +581,7 @@ export default function InsurancePage() {
             exit={{ opacity: 0 }}
             className="bg-white pb-14"
           >
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+            <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
               <div className="grid gap-4 sm:grid-cols-3">
                 {[
                   [ShieldCheck, 'Comprehensive cover', 'Own damage + third-party liability + personal accident. Best for cars under 8 years old.', '10,000+ garages in the cashless network'],

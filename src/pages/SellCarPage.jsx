@@ -267,7 +267,7 @@ export default function SellCarPage() {
       </PageHero>
 
       <section id="sell-wizard" className="scroll-mt-32 bg-[#F7F7FF] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-6 lg:grid-cols-[1.45fr_0.55fr]">
             {/* Wizard card */}
             <Reveal>

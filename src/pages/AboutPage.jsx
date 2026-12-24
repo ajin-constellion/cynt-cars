@@ -80,7 +80,7 @@ export default function AboutPage() {
 
       {/* Story + stats */}
       <section className="bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
             <Reveal>
               <span className="eyebrow">Our story</span>
@@ -161,7 +161,7 @@ export default function AboutPage() {
 
       {/* Values */}
       <section className="bg-[#F7F7FF] py-14 sm:py-16">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <Reveal className="max-w-2xl">
             <span className="eyebrow bg-white">What we stand for</span>
             <h2 className="section-title mt-3">
@@ -193,7 +193,7 @@ export default function AboutPage() {
         <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-300/50 blur-3xl" aria-hidden="true" />
         <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-lime/20 blur-3xl" aria-hidden="true" />
 
-        <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="relative mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
             <Reveal>
               <span className="inline-flex items-center gap-2 rounded-full bg-lime/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-lime ring-1 ring-inset ring-lime/30">
@@ -289,7 +289,7 @@ export default function AboutPage() {
 
       {/* Milestones */}
       <section className="bg-white py-14 sm:py-16">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <Reveal className="max-w-2xl">
             <span className="eyebrow">Our journey</span>
             <h2 className="section-title mt-3">
@@ -328,7 +328,7 @@ export default function AboutPage() {
 
       {/* CTA */}
       <section className="bg-[#F7F7FF] pb-16">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-4 rounded-[32px] bg-brand-300 p-7 text-white sm:grid-cols-[1.2fr_0.8fr] sm:items-center sm:p-10">
             <div>
               <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-lime">Join the Cynt family</p>

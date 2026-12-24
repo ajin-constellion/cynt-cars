@@ -220,7 +220,7 @@ export default function ChallanPage() {
       </PageHero>
 
       <section className="bg-[#F7F7FF] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-6 lg:grid-cols-[1.05fr_0.95fr]">
             {/* Form card */}
             <Reveal>

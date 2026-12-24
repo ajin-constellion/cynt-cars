@@ -23,7 +23,7 @@ export default function PageHero({ eyebrow, title, highlight, description, bread
         aria-hidden="true"
       />
 
-      <div className="relative mx-auto max-w-[1320px] px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-9">
+      <div className="relative mx-auto max-w-[1180px] px-4 pb-12 pt-7 sm:px-6 sm:pb-16 sm:pt-9">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-[12px] font-medium text-white/70">
           <Link to="/" className="inline-flex items-center gap-1 transition hover:text-lime">
             <Home className="h-3.5 w-3.5" />

@@ -9,9 +9,11 @@ import {
   ShieldCheck,
   Wrench,
 } from 'lucide-react';
-import SafeImage from './SafeImage';
 import Reveal from './Reveal';
+import { StudioCar } from './StudioArt';
 import { TRENDING_NEW_CARS } from '../data/cyntCarsData';
+
+const SECTION_HEADING = 'font-sans text-[22px] font-bold tracking-tight text-slate-900 sm:text-[26px]';
 
 const MANAGE_CARDS = [
   {
@@ -58,6 +60,24 @@ const MANAGE_CARDS = [
   },
 ];
 
+const TRENDING_ART = {
+  curvv: { body: 'coupe', palette: 'blue' },
+  sierra: { body: 'suv', palette: 'white' },
+  defender: { body: 'suv', palette: 'orange' },
+  harrier: { body: 'suv', palette: 'dark' },
+  'range-rover': { body: 'suv', palette: 'silver' },
+  'xev-9s': { body: 'coupe', palette: 'teal' },
+};
+
+const FALLBACK_ART = [
+  { body: 'sedan', palette: 'blue' },
+  { body: 'hatch', palette: 'orange' },
+  { body: 'suv', palette: 'teal' },
+  { body: 'coupe', palette: 'violet' },
+  { body: 'suv', palette: 'dark' },
+  { body: 'sedan', palette: 'red' },
+];
+
 /* -------------------------------------------------------------------------- */
 /* Manage your vehicle — full-bleed #4736FE, 6 white cards in one row          */
 /* -------------------------------------------------------------------------- */
@@ -73,15 +93,15 @@ export function ManageVehicleSection({ onOpenAction }) {
   };
 
   return (
-    <section id="manage" className="relative scroll-mt-32 overflow-hidden bg-brand-300 py-14 text-white sm:py-16">
-      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6">
+    <section id="manage" className="relative scroll-mt-32 overflow-hidden bg-brand-300 py-6 text-white sm:py-8">
+      <div className="relative mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal>
-          <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-white sm:text-[38px]">
+          <h2 className="font-sans text-[22px] font-bold tracking-tight text-white sm:text-[26px]">
             Manage your vehicle
           </h2>
         </Reveal>
 
-        <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6">
           {MANAGE_CARDS.map((item, i) => {
             const Icon = item.icon;
             return (
@@ -90,9 +110,9 @@ export function ManageVehicleSection({ onOpenAction }) {
                   type="button"
                   onClick={() => activate(item)}
                   aria-label={item.label}
-                  whileHover={{ y: -6 }}
+                  whileHover={{ y: -4 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  className="relative flex aspect-[3/2] w-full flex-col rounded-2xl bg-white p-3.5 text-left sm:p-4"
+                  className="relative flex aspect-[1.25/1] w-full flex-col rounded-2xl bg-white p-3.5 text-left sm:aspect-[3/2] sm:p-4"
                 >
                   <span className="block max-w-[82%] text-[13px] font-bold leading-snug text-slate-900 sm:text-[14px]">
                     {item.label}
@@ -117,52 +137,57 @@ export function ManageVehicleSection({ onOpenAction }) {
 /* -------------------------------------------------------------------------- */
 export function TrendingNewCarsSection({ onOpenCar }) {
   return (
-    <section id="trending" className="scroll-mt-32 bg-white py-14 sm:py-16">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+    <section id="trending" className="scroll-mt-32 bg-white py-6 sm:py-8">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal className="flex items-center justify-between gap-4">
-          <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
-            Trending new cars
-          </h2>
+          <h2 className={SECTION_HEADING}>Trending new cars</h2>
           <Link
             to="/new-cars"
-            className="inline-flex shrink-0 items-center gap-1 text-[14px] font-semibold text-brand-300 transition hover:text-brand-400"
+            className="inline-flex shrink-0 items-center gap-1 text-[13.5px] font-semibold text-brand-300 transition hover:text-brand-400"
           >
             View all
             <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
 
-        <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-5">
-          {TRENDING_NEW_CARS.slice(0, 6).map((car, i) => (
-            <Reveal key={car.id} delay={(i % 6) * 0.05} className="h-full">
-              <button
-                type="button"
-                onClick={() => onOpenCar?.(car, 'new')}
-                aria-label={`View offers for ${car.name}`}
-                className="group relative flex aspect-[5/6] w-full flex-col items-start justify-between overflow-hidden rounded-2xl bg-[#F5F7FA] text-left transition-transform duration-300 hover:-translate-y-1"
-              >
-                {/* Giant faint watermark rank */}
-                <span
-                  className="pointer-events-none absolute -top-2 right-1 z-0 select-none font-sans text-[92px] font-bold leading-none text-slate-900/[0.06] transition-colors duration-300 group-hover:text-slate-900/[0.09] sm:text-[104px]"
-                  aria-hidden="true"
+        <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-6 lg:gap-4">
+          {TRENDING_NEW_CARS.slice(0, 6).map((car, i) => {
+            const art = TRENDING_ART[car.id] ?? FALLBACK_ART[i % FALLBACK_ART.length];
+            return (
+              <Reveal key={car.id} delay={(i % 6) * 0.05} className="h-full">
+                <button
+                  type="button"
+                  onClick={() => onOpenCar?.(car, 'new')}
+                  aria-label={`View offers for ${car.name}`}
+                  className="studio-card group relative flex aspect-[5/6] w-full flex-col items-start justify-between overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1"
                 >
-                  {car.rank}
-                </span>
+                  {/* Giant faint watermark rank */}
+                  <span
+                    className="pointer-events-none absolute -top-2 right-1 z-0 select-none font-sans text-[88px] font-bold leading-none text-slate-900/[0.06] transition-colors duration-300 group-hover:text-slate-900/[0.09] sm:text-[96px]"
+                    aria-hidden="true"
+                  >
+                    {car.rank}
+                  </span>
 
-                <span className="relative z-20 block max-w-[82%] p-4 pr-12 text-left text-[15px] font-bold leading-tight text-slate-900 sm:text-[16px]">
-                  {car.name}
-                </span>
+                  <span className="relative z-20 block w-full p-4 pb-0 text-left">
+                    <span className="block max-w-[82%] text-[14.5px] font-bold leading-tight text-slate-900 sm:text-[15.5px]">
+                      {car.name}
+                    </span>
+                    <span className="mt-1 block text-[11px] font-semibold text-slate-500">{car.price}</span>
+                  </span>
 
-                <SafeImage
-                  src={car.image}
-                  alt={car.name}
-                  className="absolute bottom-0 left-1/2 z-10 h-[58%] w-[116%] -translate-x-1/2"
-                  imgClassName="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  fallback="linear-gradient(135deg, #E7EAF5 0%, #F5F7FA 100%)"
-                />
-              </button>
-            </Reveal>
-          ))}
+                  <span
+                    className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center transition-transform duration-500 group-hover:scale-105"
+                    aria-hidden="true"
+                  >
+                    <span className="aspect-[2/1] w-[132%] max-w-none">
+                      <StudioCar body={art.body} palette={art.palette} label={`${car.name} studio illustration`} className="h-full w-full" />
+                    </span>
+                  </span>
+                </button>
+              </Reveal>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -1,103 +1,78 @@
 import { useNavigate } from 'react-router-dom';
-import SafeImage from './SafeImage';
+import {
+  ArrowLeftRight,
+  Car,
+  ClipboardCheck,
+  FileCheck,
+  Gauge,
+  History,
+  IndianRupee,
+  Landmark,
+  Recycle,
+  ShieldCheck,
+  Tag,
+} from 'lucide-react';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
+import { ServiceBadge, StudioCar } from './StudioArt';
 
 const CARD_BASE =
-  'snap-start-item group relative shrink-0 overflow-hidden rounded-2xl bg-[#F5F7FA] text-left transition-transform duration-300 hover:-translate-y-1';
+  'snap-start-item studio-card group relative shrink-0 overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1';
+
+const SECTION_HEADING = 'font-sans text-[22px] font-bold tracking-tight text-slate-900 sm:text-[26px]';
 
 const BUY_CATEGORIES = [
   {
     id: 'all-used',
     title: 'All used cars',
     to: '/buy-used-car',
-    image: 'https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=720&q=80',
+    body: 'sedan',
+    palette: 'blue',
   },
   {
     id: 'budget-used',
     title: 'Budget used cars',
     to: '/buy-used-car?budget=1-7',
-    image: 'https://images.unsplash.com/photo-1625727298707-32f507d0a3b1?auto=format&fit=crop&w=720&q=80',
+    body: 'hatch',
+    palette: 'orange',
   },
   {
     id: 'premium-used',
     title: 'Premium used cars',
     to: '/buy-used-car?budget=15-50',
-    image: 'https://images.unsplash.com/photo-1506469717960-433cebe3f181?auto=format&fit=crop&w=720&q=80',
+    body: 'coupe',
+    palette: 'dark',
     isNew: true,
   },
   {
     id: 'new-cars',
     title: 'New cars',
     to: '/new-cars',
-    image: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=720&q=80',
+    body: 'suv',
+    palette: 'teal',
   },
   {
     id: 'new-bikes',
     title: 'New bikes',
     to: '/new-cars',
-    image: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=720&q=80',
+    body: 'bike',
+    palette: 'red',
   },
 ];
 
 const SELL_CARDS = [
-  {
-    id: 'sell',
-    title: 'Sell your car',
-    to: '/sell-used-cars',
-    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'valuation',
-    title: 'Check car valuation',
-    to: '/used-car-valuation',
-    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'scrap',
-    title: 'Scrap your car',
-    to: '/scrap-cars',
-    image: 'https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'exchange',
-    title: 'Exchange car',
-    to: '/sell-used-cars',
-    image: 'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=720&q=80',
-  },
+  { id: 'sell', title: 'Sell your car', to: '/sell-used-cars', icon: Tag, theme: 'blue' },
+  { id: 'valuation', title: 'Check car valuation', to: '/used-car-valuation', icon: Gauge, theme: 'emerald' },
+  { id: 'scrap', title: 'Scrap your car', to: '/scrap-cars', icon: Recycle, theme: 'amber' },
+  { id: 'exchange', title: 'Exchange car', to: '/sell-used-cars', icon: ArrowLeftRight, theme: 'violet' },
 ];
 
 const CHECK_CARDS = [
-  {
-    id: 'pdi',
-    title: 'Pre-delivery inspection',
-    to: '/car-check?tab=pdi',
-    image: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'history',
-    title: 'Vehicle history',
-    to: '/car-check?tab=history',
-    image: 'https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'rto',
-    title: 'RTO check',
-    to: '/car-check?tab=rto',
-    image: 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'odometer',
-    title: 'Odometer tampering',
-    to: '/car-check?tab=odometer',
-    image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=720&q=80',
-  },
-  {
-    id: 'insurance',
-    title: 'Check car insurance',
-    to: '/vehicle-insurance',
-    image: 'https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=720&q=80',
-  },
+  { id: 'pdi', title: 'Pre-delivery inspection', to: '/car-check?tab=pdi', icon: ClipboardCheck, theme: 'blue' },
+  { id: 'history', title: 'Vehicle history', to: '/car-check?tab=history', icon: History, theme: 'violet' },
+  { id: 'rto', title: 'RTO check', to: '/car-check?tab=rto', icon: FileCheck, theme: 'cyan' },
+  { id: 'odometer', title: 'Odometer tampering', to: '/car-check?tab=odometer', icon: Gauge, theme: 'amber' },
+  { id: 'insurance', title: 'Check car insurance', to: '/vehicle-insurance', icon: ShieldCheck, theme: 'emerald' },
 ];
 
 const WIDE_CARD_WIDTH =
@@ -110,8 +85,8 @@ function BuyCarSection() {
   const navigate = useNavigate();
 
   return (
-    <section id="buy" className="relative scroll-mt-32 bg-white pb-10 pt-20 sm:pb-12 sm:pt-24">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+    <section id="buy" className="relative scroll-mt-32 bg-white pb-6 pt-[86px] sm:pb-8 sm:pt-[96px]">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal>
           <SnapCarousel
             ariaLabel="buy cars"
@@ -119,10 +94,8 @@ function BuyCarSection() {
             trackClassName="!gap-6"
             header={
               <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-                <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
-                  Buy car!!
-                </h2>
-                <span className="inline-flex items-center rounded-full bg-red-500 px-3 py-1.5 text-[11.5px] font-bold text-white">
+                <h2 className={SECTION_HEADING}>Buy car!!</h2>
+                <span className="inline-flex items-center rounded-full bg-red-500 px-2.5 py-1 text-[11px] font-bold text-white">
                   Up to ₹2.5 lakh off
                 </span>
               </div>
@@ -135,7 +108,11 @@ function BuyCarSection() {
                 onClick={() => navigate(item.to)}
                 className={`${CARD_BASE} ${WIDE_CARD_WIDTH} aspect-[3/2]`}
               >
-                <span className="absolute left-5 top-4 z-10 block max-w-[60%] text-[17px] font-bold leading-tight text-slate-900 sm:text-[18px]">
+                <span
+                  className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_95%_at_82%_8%,#ffffff_0%,rgba(255,255,255,0)_58%)]"
+                  aria-hidden="true"
+                />
+                <span className="absolute left-5 top-4 z-10 block max-w-[60%] text-[16px] font-bold leading-tight text-slate-900 sm:text-[17px]">
                   {item.title}
                 </span>
                 {item.isNew && (
@@ -143,13 +120,12 @@ function BuyCarSection() {
                     New
                   </span>
                 )}
-                <SafeImage
-                  src={item.image}
-                  alt={item.title}
-                  className="absolute bottom-0 right-0 h-[76%] w-[72%] [mask-image:linear-gradient(to_left,#000_62%,transparent_100%)]"
-                  imgClassName="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  fallback="linear-gradient(135deg, #E7EAF5 0%, #F5F7FA 100%)"
-                />
+                <span
+                  className="pointer-events-none absolute bottom-1 -right-2 z-0 aspect-[2/1] w-[78%] max-w-[240px] transition-transform duration-500 group-hover:scale-105"
+                  aria-hidden="true"
+                >
+                  <StudioCar body={item.body} palette={item.palette} label={`${item.title} studio illustration`} className="h-full w-full" />
+                </span>
               </button>
             ))}
           </SnapCarousel>
@@ -166,32 +142,38 @@ function SellCarSection() {
   const navigate = useNavigate();
 
   return (
-    <section id="sell" className="relative scroll-mt-32 bg-white py-10 sm:py-12">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+    <section id="sell" className="relative scroll-mt-32 bg-white py-6 sm:py-8">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal>
-          <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
-            Sell your car
-          </h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {SELL_CARDS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => navigate(item.to)}
-                className="group flex aspect-[1.73/1] flex-col overflow-hidden rounded-2xl bg-[#F5F7FA] p-3 text-center transition-transform duration-300 hover:-translate-y-1"
-              >
-                <SafeImage
-                  src={item.image}
-                  alt={item.title}
-                  className="min-h-0 w-full flex-1 rounded-xl"
-                  imgClassName="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  fallback="linear-gradient(135deg, #E7EAF5 0%, #F5F7FA 100%)"
-                />
-                <span className="mt-2.5 block text-[13.5px] font-bold leading-tight text-slate-900">
-                  {item.title}
-                </span>
-              </button>
-            ))}
+          <h2 className={SECTION_HEADING}>Sell your car</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {SELL_CARDS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigate(item.to)}
+                  className="studio-card group flex min-h-[136px] flex-col items-center overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1 sm:aspect-[1.73/1] sm:min-h-0"
+                >
+                  <span className="relative flex min-h-0 w-full flex-1 items-center justify-center">
+                    <span
+                      className="pointer-events-none absolute h-14 w-24 rounded-full bg-white/80 blur-lg"
+                      aria-hidden="true"
+                    />
+                    <ServiceBadge
+                      icon={Icon}
+                      theme={item.theme}
+                      size="md"
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
+                    />
+                  </span>
+                  <span className="mt-2 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                    {item.title}
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </Reveal>
       </div>
@@ -209,56 +191,61 @@ function LoansSection({ onOpenEmi }) {
     {
       id: 'used',
       title: 'Used car loan',
-      image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=720&q=80',
+      icon: Car,
+      theme: 'blue',
       onClick: () => navigate('/loans?tab=used'),
     },
     {
       id: 'against',
       title: 'Loan against car',
-      image: 'https://images.unsplash.com/photo-1560253787-9c3babc1fab2?auto=format&fit=crop&w=720&q=80',
+      icon: Landmark,
+      theme: 'violet',
       onClick: () => navigate('/loans?tab=against'),
     },
     {
       id: 'personal',
       title: 'Personal loan',
-      image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=720&q=80',
+      icon: IndianRupee,
+      theme: 'emerald',
       onClick: () => onOpenEmi?.({ amount: 500000, rate: 11.5, years: 5, loanTitle: 'Personal loan' }),
     },
     {
       id: 'credit',
       title: 'Check credit score',
-      image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=720&q=80',
+      icon: Gauge,
+      theme: 'amber',
       onClick: () => navigate('/loans#eligibility'),
     },
   ];
 
   return (
-    <section id="loans" className="scroll-mt-32 bg-white py-10 sm:py-12">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+    <section id="loans" className="scroll-mt-32 bg-white py-6 sm:py-8">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal>
-          <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
-            Get loans
-          </h2>
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:gap-6 lg:grid-cols-4">
-            {loanCards.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={item.onClick}
-                className="group relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#F5F7FA] text-left transition-transform duration-300 hover:-translate-y-1"
-              >
-                <span className="absolute left-5 top-4 z-10 block max-w-[62%] text-[16px] font-bold leading-tight text-slate-900 sm:text-[17px]">
-                  {item.title}
-                </span>
-                <SafeImage
-                  src={item.image}
-                  alt={item.title}
-                  className="absolute bottom-0 right-0 h-[72%] w-[68%] [mask-image:linear-gradient(to_left,#000_58%,transparent_100%)]"
-                  imgClassName="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  fallback="linear-gradient(135deg, #E7EAF5 0%, #F5F7FA 100%)"
-                />
-              </button>
-            ))}
+          <h2 className={SECTION_HEADING}>Get loans</h2>
+          <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+            {loanCards.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={item.onClick}
+                  className="studio-card group relative aspect-[1.1/1] overflow-hidden rounded-2xl text-left transition-transform duration-300 hover:-translate-y-1 sm:aspect-[3/2]"
+                >
+                  <span
+                    className="pointer-events-none absolute -bottom-8 -right-8 h-32 w-32 rounded-full bg-white/70"
+                    aria-hidden="true"
+                  />
+                  <span className="absolute left-4 top-4 z-10 block max-w-[68%] text-[14.5px] font-bold leading-tight text-slate-900 sm:left-5 sm:top-4 sm:text-[16px]">
+                    {item.title}
+                  </span>
+                  <span className="absolute bottom-3 right-4 z-10 origin-bottom-right scale-[0.8] transition-transform duration-300 group-hover:scale-[0.85] sm:bottom-3.5 sm:right-5 sm:scale-100 sm:group-hover:scale-105">
+                    <ServiceBadge icon={Icon} theme={item.theme} size="lg" />
+                  </span>
+                </button>
+              );
+            })}
           </div>
         </Reveal>
       </div>
@@ -273,37 +260,41 @@ function CarCheckSection() {
   const navigate = useNavigate();
 
   return (
-    <section id="car-check" className="scroll-mt-32 bg-white py-10 sm:py-12">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+    <section id="car-check" className="scroll-mt-32 bg-white py-6 sm:py-8">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal>
           <SnapCarousel
             ariaLabel="car check services"
             trackClassName="!gap-6"
-            header={
-              <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
-                Car check services
-              </h2>
-            }
+            header={<h2 className={SECTION_HEADING}>Car check services</h2>}
           >
-            {CHECK_CARDS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => navigate(item.to)}
-                className={`snap-start-item group relative flex aspect-[1.73/1] ${WIDE_CARD_WIDTH} shrink-0 flex-col overflow-hidden rounded-2xl bg-[#F5F7FA] p-3 text-center transition-transform duration-300 hover:-translate-y-1`}
-              >
-                <SafeImage
-                  src={item.image}
-                  alt={item.title}
-                  className="min-h-0 w-full flex-1 rounded-xl"
-                  imgClassName="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  fallback="linear-gradient(135deg, #E7EAF5 0%, #F5F7FA 100%)"
-                />
-                <span className="mt-2.5 block text-[13.5px] font-bold leading-tight text-slate-900">
-                  {item.title}
-                </span>
-              </button>
-            ))}
+            {CHECK_CARDS.map((item) => {
+              const Icon = item.icon;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => navigate(item.to)}
+                  className={`snap-start-item studio-card group relative flex aspect-[1.73/1] ${WIDE_CARD_WIDTH} shrink-0 flex-col items-center overflow-hidden rounded-2xl p-3 text-center transition-transform duration-300 hover:-translate-y-1`}
+                >
+                  <span className="relative flex min-h-0 w-full flex-1 items-center justify-center">
+                    <span
+                      className="pointer-events-none absolute h-14 w-24 rounded-full bg-white/80 blur-lg"
+                      aria-hidden="true"
+                    />
+                    <ServiceBadge
+                      icon={Icon}
+                      theme={item.theme}
+                      size="md"
+                      className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-105"
+                    />
+                  </span>
+                  <span className="mt-2 block text-[12.5px] font-bold leading-tight text-slate-900 sm:text-[13.5px]">
+                    {item.title}
+                  </span>
+                </button>
+              );
+            })}
           </SnapCarousel>
         </Reveal>
       </div>

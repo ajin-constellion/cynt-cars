@@ -41,19 +41,19 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
 
   return (
     <footer id="footer" className="scroll-mt-24 bg-slate-100">
-      <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1.5fr_repeat(3,0.8fr)]">
+      <div className="mx-auto max-w-[1180px] px-4 py-10 sm:px-6 sm:py-12">
+        <div className="grid gap-8 lg:grid-cols-[1.5fr_repeat(3,0.8fr)]">
           {/* Brand + corporate */}
           <div>
             <Link to="/" aria-label="Cynt Cars home" className="inline-block">
               <CyntLogo variant="brand" />
             </Link>
 
-            <p className="mt-5 max-w-[390px] font-sans text-[34px] font-bold leading-[1.02] tracking-[-0.035em] text-slate-900 sm:text-[40px]">
+            <p className="mt-4 max-w-[390px] font-sans text-[28px] font-bold leading-[1.04] tracking-[-0.035em] text-slate-900 sm:text-[32px]">
               Better drives, better lives
             </p>
 
-            <div className="mt-5 space-y-2.5 text-[12.5px] leading-relaxed text-slate-500">
+            <div className="mt-4 space-y-2.5 text-[12.5px] leading-relaxed text-slate-500">
               <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-slate-700">Corporate office</p>
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
@@ -160,7 +160,7 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
         </div>
 
         {/* Bottom legal bar + regions */}
-        <div className="mt-12 border-t border-slate-200 pt-6">
+        <div className="mt-9 border-t border-slate-200 pt-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] text-slate-500">
               {FOOTER_LEGAL_LINKS.map((legal) => (

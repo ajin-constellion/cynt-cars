@@ -93,7 +93,7 @@ function FaqView() {
 
   return (
     <section className="bg-[#F7F7FF] py-10 sm:py-14">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-[1.35fr_0.65fr]">
           <div>
             <Reveal>
@@ -347,7 +347,7 @@ function RcTransferView() {
 
   return (
     <section className="bg-[#F7F7FF] py-10 sm:py-14">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <Reveal>
           <div className="rounded-3xl border border-brand-100 bg-white p-5 shadow-card sm:p-7">
             <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
@@ -630,7 +630,7 @@ function ContactView() {
 
   return (
     <section className="bg-[#F7F7FF] py-10 sm:py-14">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+      <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
         <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
           {/* Form */}
           <Reveal>
@@ -869,7 +869,7 @@ export default function SupportPage() {
 
       {/* Sub navigation */}
       <div className="border-b border-brand-100 bg-white">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <nav aria-label="Support sections" className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 py-3">
             {SUB_NAV.map((item) => {
               const Icon = item.icon;

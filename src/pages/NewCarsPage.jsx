@@ -329,7 +329,7 @@ export default function NewCarsPage() {
       </PageHero>
 
       <section className="bg-white py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           {/* Filter bar */}
           <Reveal>
             <div className="rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5 sm:p-6">

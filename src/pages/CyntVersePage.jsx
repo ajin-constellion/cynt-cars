@@ -100,7 +100,7 @@ export default function CyntVersePage() {
       </PageHero>
 
       <section className="bg-[#F7F7FF] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           {/* Category pills */}
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Article categories">

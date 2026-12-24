@@ -283,7 +283,7 @@ export default function CarCheckPage() {
       </PageHero>
 
       <section className="bg-white py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           {/* Tabs */}
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="tablist" aria-label="Car check services">
             {CHECK_TABS.map((item) => {

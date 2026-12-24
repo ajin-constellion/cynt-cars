@@ -60,7 +60,7 @@ export default function SnapCarousel({
 
   const isDark = arrowTheme === 'dark';
 
-  const arrowBase = `inline-flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-35 ${
+  const arrowBase = `inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-35 ${
     isDark
       ? 'border-white/25 bg-white/10 text-white enabled:hover:border-lime enabled:hover:bg-lime enabled:hover:text-brand-900'
       : 'border-slate-200 bg-white text-brand-900 shadow-sm enabled:hover:border-brand-300 enabled:hover:bg-brand-300 enabled:hover:text-white enabled:active:scale-95'
@@ -69,15 +69,15 @@ export default function SnapCarousel({
   return (
     <div className={`relative ${className}`}>
       {(header || showArrows) && (
-        <div className="mb-6 flex items-end justify-between gap-4">
+        <div className="mb-4 flex items-end justify-between gap-4">
           <div className="min-w-0">{header}</div>
           {showArrows && (
             <div className="flex shrink-0 items-center gap-2">
               <button type="button" onClick={() => scrollByPage(-1)} disabled={!canPrev} aria-label={`Previous ${ariaLabel}`} className={arrowBase}>
-                <ArrowLeft className="h-[18px] w-[18px]" />
+                <ArrowLeft className="h-4 w-4" />
               </button>
               <button type="button" onClick={() => scrollByPage(1)} disabled={!canNext} aria-label={`Next ${ariaLabel}`} className={arrowBase}>
-                <ArrowRight className="h-[18px] w-[18px]" />
+                <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           )}
@@ -91,7 +91,7 @@ export default function SnapCarousel({
         role="region"
         aria-label={ariaLabel}
         tabIndex={0}
-        className={`scrollbar-none snap-x-mandatory flex gap-5 overflow-x-auto pb-3 ${trackClassName}`}
+        className={`scrollbar-none snap-x-mandatory flex gap-5 overflow-x-auto pb-2 ${trackClassName}`}
       >
         {children}
       </div>

@@ -281,7 +281,7 @@ export default function LegalPage() {
 
       {/* Sub navigation */}
       <div className="border-b border-brand-100 bg-white">
-        <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
+        <div className="mx-auto flex max-w-[1180px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <nav aria-label="Legal documents" className="flex gap-2">
             {LEGAL_TABS.map((tab) => {
               const TabIcon = tab.icon;
@@ -310,7 +310,7 @@ export default function LegalPage() {
       </div>
 
       <section className="bg-[#F7F7FF] py-10 sm:py-14">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-6 lg:grid-cols-[0.32fr_0.68fr]">
             {/* TOC */}
             <Reveal>

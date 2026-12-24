@@ -108,6 +108,11 @@
     @apply transition-all duration-300 hover:-translate-y-1.5 hover:shadow-card-hover;
   }
 
+  .studio-card {
+    background-color: #f4f6fa;
+    background-image: radial-gradient(120% 95% at 82% 8%, #ffffff 0%, rgba(255, 255, 255, 0) 58%);
+  }
+
   .nav-link {
     @apply relative whitespace-nowrap py-2 text-[14px] font-medium text-brand-900/80 transition-colors duration-200 hover:text-brand-300;
   }

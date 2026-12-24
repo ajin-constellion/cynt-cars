@@ -182,7 +182,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       {/* Tier 1 — Country / city utility strip (solid brand blue)          */}
       {/* ---------------------------------------------------------------- */}
       <div className="border-b border-white/20 bg-brand-300 text-white">
-        <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between gap-4 px-4 text-[11.5px] sm:px-6">
+        <div className="mx-auto flex h-9 max-w-[1180px] items-center justify-between gap-4 px-4 text-[11.5px] sm:px-6">
           <div className="flex items-center gap-3">
             <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
               <IndiaFlag />
@@ -219,7 +219,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       {/* Tier 2 — Primary brand & search bar                              */}
       {/* ---------------------------------------------------------------- */}
       <div className="bg-brand-300">
-        <div className="mx-auto flex h-[68px] max-w-[1320px] items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:h-[76px]">
+        <div className="mx-auto flex h-[68px] max-w-[1180px] items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:h-[76px]">
           <Link
             to="/"
             className="shrink-0 transition-transform duration-300 hover:scale-[1.02]"
@@ -417,7 +417,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-12 max-w-[1320px] items-center justify-center gap-7 px-6"
+          className="mx-auto flex h-12 max-w-[1180px] items-center justify-center gap-7 px-6"
         >
           {desktopNav.map((item) => {
             const isActive = activeNav === item.id;
@@ -473,7 +473,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
               transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
               className="absolute inset-x-0 top-full z-40"
             >
-              <div className="mx-auto max-w-[1320px] px-6">
+              <div className="mx-auto max-w-[1180px] px-6">
                 <div className="grid grid-cols-12 gap-6 overflow-hidden rounded-b-3xl border border-t-0 border-brand-100 bg-white p-6 shadow-mega">
                   {/* Link columns */}
                   <div className="col-span-8 grid grid-cols-3 gap-6">

@@ -149,7 +149,7 @@ export default function LoansPage() {
 
       {/* Tabs */}
       <section className="bg-white pt-10">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
           <div className="grid gap-3 sm:grid-cols-3" role="tablist" aria-label="Loan products">
             {LOAN_PRODUCTS.map((p) => {
               const Icon = TAB_ICONS[p.tab] ?? Wallet;
@@ -204,7 +204,7 @@ export default function LoansPage() {
         >
           {/* Product highlights */}
           <section className="bg-white pt-8">
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+            <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
               <div className="grid gap-3 rounded-3xl border border-brand-100 bg-brand-25/60 p-5 sm:grid-cols-2 lg:grid-cols-4 lg:p-6">
                 {product.highlights.map((item) => (
                   <div key={item} className="flex items-start gap-2.5 rounded-2xl bg-white px-4 py-3.5 shadow-sm">
@@ -220,7 +220,7 @@ export default function LoansPage() {
 
           {/* EMI calculator + charges */}
           <section id="emi" className="scroll-mt-32 bg-white py-10 sm:py-12">
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+            <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
               <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
                 {/* Calculator */}
                 <Reveal>
@@ -419,7 +419,7 @@ export default function LoansPage() {
 
           {/* Eligibility + Application */}
           <section id="eligibility" className="scroll-mt-32 bg-[#F7F7FF] py-10 sm:py-12">
-            <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+            <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
               <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
                 <Reveal>
                   <div className="rounded-3xl border border-brand-100 bg-white p-5 shadow-card sm:p-7">
