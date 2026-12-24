@@ -2,7 +2,6 @@ import { useNavigate } from 'react-router-dom';
 import SafeImage from './SafeImage';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
-import { BUY_CARS, TRENDING_NEW_CARS } from '../data/cyntCarsData';
 
 const CARD_BASE =
   'snap-start-item group relative shrink-0 overflow-hidden rounded-2xl bg-[#F5F7FA] text-left transition-transform duration-300 hover:-translate-y-1';
@@ -12,26 +11,26 @@ const BUY_CATEGORIES = [
     id: 'all-used',
     title: 'All used cars',
     to: '/buy-used-car',
-    image: BUY_CARS[0].image,
+    image: 'https://images.unsplash.com/photo-1541443131876-44b03de101c5?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'budget-used',
     title: 'Budget used cars',
     to: '/buy-used-car?budget=1-7',
-    image: BUY_CARS[7].image,
+    image: 'https://images.unsplash.com/photo-1625727298707-32f507d0a3b1?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'premium-used',
     title: 'Premium used cars',
     to: '/buy-used-car?budget=15-50',
-    image: BUY_CARS[5].image,
+    image: 'https://images.unsplash.com/photo-1506469717960-433cebe3f181?auto=format&fit=crop&w=720&q=80',
     isNew: true,
   },
   {
     id: 'new-cars',
     title: 'New cars',
     to: '/new-cars',
-    image: TRENDING_NEW_CARS[0].image,
+    image: 'https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'new-bikes',
@@ -46,19 +45,19 @@ const SELL_CARDS = [
     id: 'sell',
     title: 'Sell your car',
     to: '/sell-used-cars',
-    image: 'https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=720&q=80',
+    image: 'https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'valuation',
     title: 'Check car valuation',
     to: '/used-car-valuation',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=720&q=80',
+    image: 'https://images.unsplash.com/photo-1450101499163-c8848c66ca85?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'scrap',
     title: 'Scrap your car',
     to: '/scrap-cars',
-    image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=720&q=80',
+    image: 'https://images.unsplash.com/photo-1542281286-9e0a16bb7366?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'exchange',
@@ -71,7 +70,7 @@ const SELL_CARDS = [
 const CHECK_CARDS = [
   {
     id: 'pdi',
-    title: 'Pre - delivery inspection',
+    title: 'Pre-delivery inspection',
     to: '/car-check?tab=pdi',
     image: 'https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=720&q=80',
   },
@@ -79,25 +78,25 @@ const CHECK_CARDS = [
     id: 'history',
     title: 'Vehicle history',
     to: '/car-check?tab=history',
-    image: BUY_CARS[3].image,
+    image: 'https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'rto',
     title: 'RTO check',
     to: '/car-check?tab=rto',
-    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=720&q=80',
+    image: 'https://images.unsplash.com/photo-1606152421802-db97b9c7a11b?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'odometer',
     title: 'Odometer tampering',
     to: '/car-check?tab=odometer',
-    image: BUY_CARS[2].image,
+    image: 'https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=720&q=80',
   },
   {
     id: 'insurance',
     title: 'Check car insurance',
     to: '/vehicle-insurance',
-    image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=720&q=80',
+    image: 'https://images.unsplash.com/photo-1583267746897-2cf415887172?auto=format&fit=crop&w=720&q=80',
   },
 ];
 
@@ -210,25 +209,25 @@ function LoansSection({ onOpenEmi }) {
     {
       id: 'used',
       title: 'Used car loan',
-      image: BUY_CARS[0].image,
+      image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=720&q=80',
       onClick: () => navigate('/loans?tab=used'),
     },
     {
       id: 'against',
       title: 'Loan against car',
-      image: BUY_CARS[1].image,
+      image: 'https://images.unsplash.com/photo-1560253787-9c3babc1fab2?auto=format&fit=crop&w=720&q=80',
       onClick: () => navigate('/loans?tab=against'),
     },
     {
       id: 'personal',
       title: 'Personal loan',
-      image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=720&q=80',
+      image: 'https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=720&q=80',
       onClick: () => onOpenEmi?.({ amount: 500000, rate: 11.5, years: 5, loanTitle: 'Personal loan' }),
     },
     {
       id: 'credit',
       title: 'Check credit score',
-      image: 'https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=720&q=80',
+      image: 'https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=720&q=80',
       onClick: () => navigate('/loans#eligibility'),
     },
   ];

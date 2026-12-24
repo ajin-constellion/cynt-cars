@@ -37,7 +37,7 @@ const MANAGE_CARDS = [
   },
   {
     id: 'roadside',
-    label: 'Road side assistance',
+    label: 'Roadside assistance',
     icon: Wrench,
     badge: 'bg-rose-100 text-rose-500',
     action: 'manage-service',
@@ -139,7 +139,7 @@ export function TrendingNewCarsSection({ onOpenCar }) {
                 type="button"
                 onClick={() => onOpenCar?.(car, 'new')}
                 aria-label={`View offers for ${car.name}`}
-                className="group relative block aspect-[5/6] w-full overflow-hidden rounded-2xl bg-[#F5F7FA] text-left transition-transform duration-300 hover:-translate-y-1"
+                className="group relative flex aspect-[5/6] w-full flex-col items-start justify-between overflow-hidden rounded-2xl bg-[#F5F7FA] text-left transition-transform duration-300 hover:-translate-y-1"
               >
                 {/* Giant faint watermark rank */}
                 <span
@@ -149,7 +149,7 @@ export function TrendingNewCarsSection({ onOpenCar }) {
                   {car.rank}
                 </span>
 
-                <span className="relative z-10 block max-w-[88%] p-4 text-[15px] font-bold leading-tight text-slate-900 sm:text-[16px]">
+                <span className="relative z-20 block max-w-[82%] p-4 pr-12 text-left text-[15px] font-bold leading-tight text-slate-900 sm:text-[16px]">
                   {car.name}
                 </span>
 

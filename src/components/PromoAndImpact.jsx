@@ -162,38 +162,40 @@ export function PromoCarousel({ onOpenAction }) {
               );
             })}
 
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-4">
             <button
               type="button"
               onClick={() => go(-1)}
               aria-label="Previous offer"
-              className="absolute left-1 top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-brand-300 hover:text-white sm:left-4"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-brand-300 hover:text-white"
             >
               <ArrowLeft className="h-[18px] w-[18px]" />
             </button>
+            <div className="flex items-center justify-center gap-2" role="tablist" aria-label="Offer slides">
+              {slides.map((banner, i) => (
+                <button
+                  key={banner.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active === i}
+                  aria-label={`Go to offer ${i + 1}: ${banner.eyebrow}`}
+                  onClick={() => setActive(i)}
+                  className={`h-2 rounded-full transition-all duration-300 ${
+                    active === i ? 'w-8 bg-brand-300' : 'w-2 bg-brand-200 hover:bg-brand-300/60'
+                  }`}
+                />
+              ))}
+            </div>
             <button
               type="button"
               onClick={() => go(1)}
               aria-label="Next offer"
-              className="absolute right-1 top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-brand-300 hover:text-white sm:right-4"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-brand-300 hover:text-white"
             >
               <ArrowRight className="h-[18px] w-[18px]" />
             </button>
-          </div>
-
-          <div className="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Offer slides">
-            {slides.map((banner, i) => (
-              <button
-                key={banner.id}
-                type="button"
-                role="tab"
-                aria-selected={active === i}
-                aria-label={`Go to offer ${i + 1}: ${banner.eyebrow}`}
-                onClick={() => setActive(i)}
-                className={`h-2 rounded-full transition-all duration-300 ${
-                  active === i ? 'w-8 bg-brand-300' : 'w-2 bg-brand-200 hover:bg-brand-300/60'
-                }`}
-              />
-            ))}
           </div>
         </Reveal>
       </div>
@@ -643,19 +645,19 @@ export function AppDownloadBanner({ onNotify }) {
 
                       <div className="overflow-hidden rounded-2xl bg-white p-2 shadow-sm">
                         <SafeImage
-                          src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=420&q=80"
+                          src="https://images.unsplash.com/photo-1550355291-bbee04a92027?auto=format&fit=crop&w=420&q=80"
                           alt="Maruti Suzuki Swift on the Cynt Cars app"
                           className="h-[78px] w-full rounded-xl"
                           fallback="linear-gradient(135deg, #4736FE, #2417B0)"
                         />
-                        <div className="mt-2 flex items-end justify-between px-0.5">
-                          <div>
+                        <div className="mt-2 flex items-end justify-between gap-1.5 px-0.5">
+                          <div className="min-w-0">
                             <p className="text-[10px] font-bold leading-tight text-slate-900">
                               Maruti Suzuki Swift VXi
                             </p>
                             <p className="text-[8.5px] font-medium text-slate-400">2021 · 32,450 km · Petrol</p>
                           </div>
-                          <p className="font-display text-[17px] font-bold leading-none text-brand-400">₹5.84 L</p>
+                          <p className="shrink-0 whitespace-nowrap font-display text-[17px] font-bold leading-none text-brand-400">₹5.84 L</p>
                         </div>
                         <div className="mt-2 flex gap-1.5">
                           <span className="flex-1 rounded-full bg-brand-25 py-1.5 text-center text-[8.5px] font-bold text-brand-400">

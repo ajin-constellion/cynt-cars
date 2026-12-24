@@ -401,7 +401,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹10.00 lakh',
     meta: 'SUV Coupe · Petrol / Diesel / EV',
     badge: 'Just launched',
-    image: U('photo-1503376780353-7e6692767b70', 640),
+    image: U('photo-1617469767053-d3b523a0b982', 640),
   },
   {
     id: 'sierra',
@@ -410,7 +410,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹11.00 lakh',
     meta: 'Lifestyle SUV · 2026',
     badge: 'Most awaited',
-    image: U('photo-1533473359331-0135ef1b58bf', 640),
+    image: U('photo-1484976063837-eab657a7aca7', 640),
   },
   {
     id: 'defender',
@@ -419,7 +419,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹105 lakh',
     meta: 'Luxury off-roader · 4x4',
     badge: 'Top rated',
-    image: U('photo-1519641471654-76ce0107ad1b', 640),
+    image: U('photo-1415226605610-f53c5c1ea8e9', 640),
   },
   {
     id: 'harrier',
@@ -428,7 +428,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹15.49 lakh',
     meta: 'SUV · Petrol / Diesel',
     badge: 'Best seller',
-    image: U('photo-1618843479313-40f8afb4b4d8', 640),
+    image: U('photo-1533473359331-0135ef1b58bf', 640),
   },
   {
     id: 'range-rover',
@@ -437,7 +437,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹236 lakh',
     meta: 'Luxury SUV · 4x4',
     badge: 'Flagship',
-    image: U('photo-1606664515524-ed2f786a0bd6', 640),
+    image: U('photo-1519641471654-76ce0107ad1b', 640),
   },
   {
     id: 'xev-9s',
@@ -446,7 +446,7 @@ export const TRENDING_NEW_CARS = [
     price: '₹21.90 lakh',
     meta: 'Electric SUV · 650 km range',
     badge: 'Trending EV',
-    image: U('photo-1619767886558-efdc259cde1a', 640),
+    image: U('photo-1771284848859-12f150fa1637', 640),
   },
 ];
 

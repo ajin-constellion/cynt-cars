@@ -90,10 +90,6 @@ export default function HeroSection() {
             imgClassName="object-cover object-center"
             fallback="linear-gradient(135deg, #2417B0 0%, #4736FE 55%, #0D0A3A 100%)"
           />
-          <div
-            className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#4736FE]/45 via-transparent to-transparent"
-            aria-hidden="true"
-          />
           {/* Blue convex curve sweeping into the photo */}
           <svg
             viewBox="0 0 100 100"
@@ -103,6 +99,11 @@ export default function HeroSection() {
           >
             <path d="M0 0 H34 C 88 26, 88 74, 34 100 H0 Z" fill="currentColor" />
           </svg>
+          {/* Soft blue wash fading into the photo so the curve has no harsh seam */}
+          <div
+            className="pointer-events-none absolute inset-y-0 left-0 w-[62%] bg-gradient-to-r from-brand-300 via-brand-300/80 to-transparent"
+            aria-hidden="true"
+          />
         </div>
 
         {/* Left copy */}
