@@ -99,11 +99,6 @@ export default function HeroSection() {
           >
             <path d="M0 0 H34 C 88 24, 88 76, 34 100 H0 Z" fill="currentColor" />
           </svg>
-          {/* Soft blue wash fading into the photo so the curve has no harsh seam */}
-          <div
-            className="pointer-events-none absolute inset-y-0 left-0 w-[54%] bg-gradient-to-r from-[#4736FE] via-[#4736FE]/75 to-transparent"
-            aria-hidden="true"
-          />
         </div>
 
         {/* Left copy */}
