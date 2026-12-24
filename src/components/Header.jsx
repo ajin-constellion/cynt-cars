@@ -22,6 +22,8 @@ import {
 
 const SEARCH_INDEX = buildSearchIndex();
 
+const DESKTOP_NAV_IDS = ['buy', 'sell', 'loans', 'challan', 'check', 'insurance', 'new'];
+
 function navIdForPath(pathname) {
   if (pathname === '/') return 'home';
   if (pathname.startsWith('/buy-used-car')) return 'buy';
@@ -38,14 +40,26 @@ function navIdForPath(pathname) {
   return '';
 }
 
+function IndiaFlag() {
+  return (
+    <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[2px]" aria-hidden="true">
+      <rect width="24" height="16" fill="#fff" />
+      <rect width="24" height="5.33" fill="#FF9933" />
+      <rect y="10.67" width="24" height="5.33" fill="#138808" />
+      <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" strokeWidth="0.7" />
+      <circle cx="12" cy="8" r="0.5" fill="#000080" />
+    </svg>
+  );
+}
+
 export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, onOpenCar }) {
   const navigate = useNavigate();
   const location = useLocation();
-  const [nudgeOpen, setNudgeOpen] = useState(true);
   const activeNav = useMemo(() => navIdForPath(location.pathname), [location.pathname]);
   const [hoveredNav, setHoveredNav] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [ordersOpen, setOrdersOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   // search state
   const [query, setQuery] = useState('');
@@ -81,7 +95,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
     return () => document.removeEventListener('mousedown', onDown);
   }, []);
 
-  // Close popovers on Escape or page scroll
+  // Track scroll for the white nav tier; close popovers on Escape/scroll
   useEffect(() => {
     const onKey = (e) => {
       if (e.key === 'Escape') {
@@ -91,9 +105,11 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       }
     };
     const onScroll = () => {
+      setScrolled(window.scrollY > 40);
       setSearchOpen(false);
       setOrdersOpen(false);
     };
+    onScroll();
     document.addEventListener('keydown', onKey);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => {
@@ -156,110 +172,42 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
   };
 
   const activeMenu = NAV_ITEMS.find((item) => item.id === hoveredNav && item.columns?.length) || null;
+  const baseNav = NAV_ITEMS.filter((item) => DESKTOP_NAV_IDS.includes(item.id));
+  const homeNav = NAV_ITEMS.find((item) => item.id === 'home');
+  const desktopNav = scrolled && homeNav ? [homeNav, ...baseNav] : baseNav;
 
   return (
     <header className="sticky top-0 z-50 w-full" id="top">
       {/* ---------------------------------------------------------------- */}
-      {/* Tier 1 — Dismissible Location Nudge bar                           */}
+      {/* Tier 1 — Country / city utility strip (solid brand blue)          */}
       {/* ---------------------------------------------------------------- */}
-      <AnimatePresence initial={false}>
-        {nudgeOpen && (
-          <motion.div
-            key="location-nudge"
-            initial={{ height: 'auto', opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.38, ease: [0.4, 0, 0.2, 1] }}
-            className="overflow-hidden bg-brand-25"
-          >
-            <div className="relative mx-auto flex max-w-[1320px] flex-wrap items-center justify-center gap-x-3 gap-y-1.5 px-9 py-2.5 sm:flex-nowrap sm:px-12">
-              <svg
-                viewBox="0 0 28 16"
-                className="absolute -bottom-[9px] left-[86px] hidden h-3 w-5 drop-shadow-[0_2px_1px_rgba(71,54,254,0.08)] sm:block"
-                aria-hidden="true"
-              >
-                <path d="M2 0h24L14 15 2 0z" fill="#EEF0FF" />
-                <path d="M3 1h22L14 14 3 1z" fill="#EEF0FF" />
-              </svg>
-
-              <span className="relative flex h-2 w-2 shrink-0">
-                <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-lime-600" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-lime-600" />
-              </span>
-              <p className="min-w-0 text-center text-[12px] font-medium leading-snug text-brand-900 sm:text-[13px]">
-                <span className="hidden sm:inline">Namaste! </span>
-                Your city is set to <span className="font-bold text-brand-400">{city}</span>
-                <span className="hidden md:inline">
-                  {' '}
-                  — unlock{' '}
-                  <span className="font-semibold text-brand-400">local price drops &amp; free doorstep inspection</span>.
-                </span>
-              </p>
-              <div className="flex shrink-0 items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setNudgeOpen(false);
-                    onOpenCity?.();
-                  }}
-                  className="inline-flex shrink-0 items-center rounded-full border border-brand-300/30 bg-white px-3 py-1 text-[11.5px] font-semibold text-brand-400 transition hover:bg-brand-300 hover:text-white"
-                >
-                  Change location
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setNudgeOpen(false)}
-                  className="inline-flex shrink-0 items-center rounded-full bg-brand-300 px-3 py-1 text-[11.5px] font-semibold text-white transition hover:bg-brand-400"
-                >
-                  Continue
-                </button>
-              </div>
-              <button
-                type="button"
-                aria-label="Dismiss location nudge"
-                onClick={() => setNudgeOpen(false)}
-                className="absolute right-2 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-brand-400/70 transition hover:bg-white hover:text-brand-400 sm:right-4"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* ---------------------------------------------------------------- */}
-      {/* Tier 2 — Country / City utility strip                            */}
-      {/* ---------------------------------------------------------------- */}
-      <div className="bg-brand-900 text-white">
+      <div className="border-b border-white/20 bg-brand-300 text-white">
         <div className="mx-auto flex h-9 max-w-[1320px] items-center justify-between gap-4 px-4 text-[11.5px] sm:px-6">
-          <p className="hidden items-center gap-2 text-white/60 md:flex">
-            <span>Better drives, better lives</span>
-            <span className="h-1 w-1 rounded-full bg-lime" />
-            <span>India’s trusted car marketplace</span>
-          </p>
+          <div className="flex items-center gap-3">
+            <span className="inline-flex items-center gap-1.5 font-medium text-white/85">
+              <IndiaFlag />
+              India (EN)
+            </span>
+            <span className="hidden h-3 w-px bg-white/25 sm:block" />
+            <span className="hidden items-center gap-1.5 text-white/65 md:flex">
+              <Globe className="h-3.5 w-3.5" />
+              Better drives, better lives
+            </span>
+          </div>
 
-          <div className="flex flex-1 items-center justify-between gap-3 md:flex-none md:justify-end">
+          <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={onOpenCity}
-              className="group inline-flex items-center gap-1.5 rounded-full px-1 py-0.5 text-white/85 transition hover:text-lime"
+              className="group inline-flex items-center gap-1.5 rounded-full px-1 py-0.5 text-white transition hover:text-lime"
               aria-label={`Change city, currently ${city}`}
             >
-              <MapPin className="h-3.5 w-3.5 text-lime transition group-hover:scale-110" />
-              <span className="font-medium text-white">{city}</span>
-              <span className="text-white/40">·</span>
-              <span className="text-white/60">Change city</span>
+              <MapPin className="h-3.5 w-3.5 text-white/80 transition group-hover:scale-110" />
+              <span className="font-semibold">{city}</span>
+              <span className="hidden text-white/60 sm:inline">· Change city</span>
             </button>
-
-            <span className="hidden h-3 w-px bg-white/15 sm:block" />
-
-            <span className="inline-flex items-center gap-1.5 text-white/65">
-              <Globe className="h-3.5 w-3.5" />
-              India (EN)
-            </span>
-
-            <span className="hidden h-3 w-px bg-white/15 sm:block" />
-
-            <Link to="/contact" className="hidden items-center gap-1 text-white/65 transition hover:text-lime sm:inline-flex">
+            <span className="hidden h-3 w-px bg-white/25 sm:block" />
+            <Link to="/contact" className="hidden items-center gap-1 text-white/70 transition hover:text-lime sm:inline-flex">
               Find a Cynt hub
               <ChevronRight className="h-3 w-3" />
             </Link>
@@ -268,7 +216,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       </div>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Tier 3 — Primary brand & search bar                              */}
+      {/* Tier 2 — Primary brand & search bar                              */}
       {/* ---------------------------------------------------------------- */}
       <div className="bg-brand-300">
         <div className="mx-auto flex h-[68px] max-w-[1320px] items-center gap-3 px-4 sm:gap-5 sm:px-6 lg:h-[76px]">
@@ -301,7 +249,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 onFocus={() => setSearchOpen(true)}
                 placeholder="Search by car brand, model or budget…"
                 aria-label="Search cars"
-                className="h-11 w-full rounded-full border-2 border-transparent bg-white pl-11 pr-24 text-sm font-medium text-brand-900 placeholder:text-slate-400 shadow-[0_10px_30px_-12px_rgba(13,10,58,0.45)] outline-none transition focus:border-lime"
+                className="h-11 w-full rounded-full border-2 border-transparent bg-white pl-11 pr-24 text-sm font-medium text-brand-900 placeholder:text-slate-400 outline-none transition focus:border-lime"
               />
               <button
                 type="submit"
@@ -403,7 +351,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 onClick={() => setOrdersOpen((v) => !v)}
                 aria-label="Your orders"
                 aria-expanded={ordersOpen}
-                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20"
+                className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20"
               >
                 <Package className="h-[18px] w-[18px]" />
                 <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-lime ring-2 ring-brand-300" />
@@ -433,11 +381,11 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
               </AnimatePresence>
             </div>
 
-            {/* Login pill */}
+            {/* Login pill — white on blue, like cars24 */}
             <button
               type="button"
               onClick={onOpenLogin}
-              className="inline-flex h-10 items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 text-[13px] font-semibold text-white transition hover:bg-white hover:text-brand-400"
+              className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-brand-400 transition hover:bg-slate-900 hover:text-white"
             >
               <User className="h-[17px] w-[17px]" />
               <span className="hidden sm:inline">Login</span>
@@ -448,7 +396,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
               type="button"
               aria-label="Open menu"
               onClick={() => setMobileOpen((v) => !v)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/25 bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20 lg:hidden"
             >
               {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -457,17 +405,21 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       </div>
 
       {/* ---------------------------------------------------------------- */}
-      {/* Tier 4 — Secondary nav + mega menus (desktop)                    */}
+      {/* Tier 3 — Secondary nav: blue at top, white once scrolled          */}
       {/* ---------------------------------------------------------------- */}
       <div
-        className="relative hidden border-b border-slate-200/80 bg-white lg:block"
+        className={`relative hidden transition-colors duration-500 lg:block ${
+          scrolled
+            ? 'border-b border-slate-200 bg-white text-slate-900 shadow-sm'
+            : 'border-b border-white/30 bg-brand-300 text-white'
+        }`}
         onMouseLeave={() => setHoveredNav(null)}
       >
         <nav
           aria-label="Primary"
-          className="mx-auto flex h-12 max-w-[1320px] items-center justify-between gap-2 px-6"
+          className="mx-auto flex h-12 max-w-[1320px] items-center justify-center gap-7 px-6"
         >
-          {NAV_ITEMS.map((item) => {
+          {desktopNav.map((item) => {
             const isActive = activeNav === item.id;
             const isLit = underlineId === item.id;
             return (
@@ -480,8 +432,14 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 aria-expanded={item.columns?.length ? activeMenu?.id === item.id : undefined}
                 aria-haspopup={item.columns?.length ? 'true' : undefined}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative flex h-12 items-center gap-1 px-1 text-[14px] font-medium transition-colors duration-200 ${
-                  isLit ? 'text-brand-400' : 'text-brand-900/80 hover:text-brand-400'
+                className={`relative flex h-12 items-center gap-1 whitespace-nowrap px-0.5 text-[14px] font-medium transition-colors duration-200 ${
+                  scrolled
+                    ? isLit
+                      ? 'text-brand-300'
+                      : 'text-slate-700 hover:text-brand-300'
+                    : isLit
+                      ? 'text-white'
+                      : 'text-white/85 hover:text-white'
                 }`}
               >
                 {item.label}
@@ -493,7 +451,9 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 {isLit && (
                   <motion.span
                     layoutId="nav-underline"
-                    className="absolute inset-x-0 bottom-0 h-[4px] rounded-t-full bg-brand-300"
+                    className={`absolute inset-x-0 bottom-0 h-[3px] rounded-t-full ${
+                      scrolled ? 'bg-brand-300' : 'bg-white'
+                    }`}
                     transition={{ type: 'spring', stiffness: 520, damping: 38 }}
                   />
                 )}

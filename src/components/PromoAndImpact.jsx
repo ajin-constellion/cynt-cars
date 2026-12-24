@@ -1,31 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { animate, motion, useInView } from 'framer-motion';
 import {
+  ArrowLeft,
   ArrowRight,
   BadgeCheck,
   HeartPulse,
+  MapPin,
   Play,
   QrCode,
   ShieldCheck,
   Smartphone,
   Star,
-  Users,
-  Wrench,
 } from 'lucide-react';
 import SafeImage from './SafeImage';
 import SnapCarousel from './SnapCarousel';
 import Reveal from './Reveal';
-import {
-  CSR_PILLARS,
-  CSR_STATS,
-  FOOTER_STATS,
-  PROMO_BANNERS,
-  TESTIMONIALS,
-} from '../data/cyntCarsData';
+import { PROMO_BANNERS, TESTIMONIALS } from '../data/cyntCarsData';
 
 /* -------------------------------------------------------------------------- */
-/* Promo carousel — 3-card peek with dot pagination & lime accents             */
+/* Promo carousel — 3-slide centered peek with active scale + arrows + dots    */
 /* -------------------------------------------------------------------------- */
 const PROMO_THEMES = {
   blue: {
@@ -34,7 +27,7 @@ const PROMO_THEMES = {
     text: 'text-white/80',
     stat: 'bg-lime text-brand-900',
     cta: 'bg-white text-brand-400 hover:bg-lime hover:text-brand-900',
-    fade: 'linear-gradient(90deg, #4433FE 0%, rgba(68,51,254,0.75) 55%, rgba(36,23,176,0.1) 100%)',
+    fade: 'linear-gradient(90deg, #4433FE 0%, rgba(68,51,254,0.78) 55%, rgba(36,23,176,0.1) 100%)',
   },
   dark: {
     card: 'bg-gradient-to-br from-brand-900 via-[#15104f] to-brand-600 text-white',
@@ -64,9 +57,9 @@ const PROMO_THEMES = {
 
 export function PromoCarousel({ onOpenAction }) {
   const navigate = useNavigate();
-  const trackRef = useRef(null);
+  const slides = PROMO_BANNERS.slice(0, 3);
   const [active, setActive] = useState(0);
-  const count = PROMO_BANNERS.length;
+  const count = slides.length;
 
   const handleBannerCta = (bannerId) => {
     if (bannerId === 'assured') {
@@ -80,43 +73,21 @@ export function PromoCarousel({ onOpenAction }) {
     }
   };
 
-  const handleScroll = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll <= 4) {
-      setActive(0);
-      return;
-    }
-    // Map scroll progress evenly across the dots so every banner is reachable
-    // even though the cards are wider than a third of the viewport.
-    const progress = el.scrollLeft / maxScroll;
-    setActive(Math.max(0, Math.min(count - 1, Math.round(progress * (count - 1)))));
+  const offsetFor = (i) => {
+    let diff = (i - active + count) % count;
+    if (diff > count / 2) diff -= count;
+    return diff;
   };
 
-  useEffect(() => {
-    handleScroll();
-    window.addEventListener('resize', handleScroll);
-    return () => window.removeEventListener('resize', handleScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
-
-  const goTo = (index) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-    const target = count > 1 ? (maxScroll * index) / (count - 1) : 0;
-    el.scrollTo({ left: target, behavior: 'smooth' });
-    setActive(index);
-  };
+  const go = (direction) => setActive((prev) => (prev + direction + count) % count);
 
   return (
-    <section id="offers" className="scroll-mt-32 bg-white py-16 sm:py-20">
+    <section id="offers" className="scroll-mt-32 bg-white py-14 sm:py-16">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
-        <Reveal className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <span className="eyebrow">Offers &amp; highlights</span>
-            <h2 className="section-title mt-3">
+            <h2 className="mt-3 font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
               More reasons to <span className="text-brand-300">choose Cynt</span>
             </h2>
           </div>
@@ -126,22 +97,27 @@ export function PromoCarousel({ onOpenAction }) {
         </Reveal>
 
         <Reveal delay={0.08} className="mt-8">
-          <div
-            ref={trackRef}
-            onScroll={handleScroll}
-            role="region"
-            aria-label="Cynt Cars offers and highlights"
-            tabIndex={0}
-            className="scrollbar-none -mx-4 flex gap-5 overflow-x-auto px-4 pb-4 sm:mx-0 sm:px-0"
-          >
-            {PROMO_BANNERS.map((banner) => {
+          <div className="relative flex h-[360px] items-center justify-center overflow-hidden sm:h-[340px]">
+            {slides.map((banner, i) => {
               const theme = PROMO_THEMES[banner.theme] ?? PROMO_THEMES.blue;
+              const offset = offsetFor(i);
+              const isActive = offset === 0;
               return (
                 <article
                   key={banner.id}
-                  className={`snap-start-item relative flex h-[330px] w-[86%] shrink-0 flex-col justify-between overflow-hidden rounded-[30px] p-6 shadow-card sm:h-[300px] sm:w-[62%] sm:p-7 lg:w-[43%] ${theme.card}`}
+                  onClick={() => {
+                    if (!isActive) setActive(i);
+                  }}
+                  style={{
+                    transform: `translateX(${offset * 64}%) scale(${isActive ? 1 : 0.88})`,
+                    opacity: isActive ? 1 : 0.55,
+                    zIndex: isActive ? 20 : 10,
+                  }}
+                  aria-hidden={!isActive}
+                  className={`absolute h-[320px] w-[86%] shrink-0 overflow-hidden rounded-[28px] p-6 transition-all duration-500 ease-out sm:h-[300px] sm:w-[64%] sm:p-7 lg:w-[56%] ${
+                    isActive ? 'cursor-default' : 'cursor-pointer'
+                  } ${theme.card}`}
                 >
-                  {/* Photo side */}
                   <SafeImage
                     src={banner.image}
                     alt={banner.title}
@@ -151,7 +127,6 @@ export function PromoCarousel({ onOpenAction }) {
                   />
                   <div className="absolute inset-0" style={{ background: theme.fade }} aria-hidden="true" />
 
-                  {/* Decorative lime ring */}
                   <span
                     className="pointer-events-none absolute -right-12 -top-12 h-32 w-32 rounded-full border-[14px] border-lime/50"
                     aria-hidden="true"
@@ -166,12 +141,17 @@ export function PromoCarousel({ onOpenAction }) {
                     </span>
                   </div>
 
-                  <div className="relative max-w-[78%] sm:max-w-[60%]">
-                    <h3 className="font-display text-[32px] font-bold leading-[0.95] sm:text-[36px]">{banner.title}</h3>
+                  <div className="relative mt-10 max-w-[78%] sm:mt-9 sm:max-w-[62%]">
+                    <h3 className="font-sans text-[26px] font-bold leading-[1.08] tracking-tight sm:text-[32px]">
+                      {banner.title}
+                    </h3>
                     <p className={`mt-2.5 hidden text-[12.5px] leading-relaxed sm:block ${theme.text}`}>{banner.text}</p>
                     <button
                       type="button"
-                      onClick={() => handleBannerCta(banner.id)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        handleBannerCta(banner.id);
+                      }}
                       className={`mt-4 inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-[12.5px] font-bold transition-colors ${theme.cta}`}
                     >
                       {banner.cta}
@@ -181,18 +161,34 @@ export function PromoCarousel({ onOpenAction }) {
                 </article>
               );
             })}
+
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Previous offer"
+              className="absolute left-1 top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-brand-300 hover:text-white sm:left-4"
+            >
+              <ArrowLeft className="h-[18px] w-[18px]" />
+            </button>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Next offer"
+              className="absolute right-1 top-1/2 z-30 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 shadow-sm transition hover:bg-brand-300 hover:text-white sm:right-4"
+            >
+              <ArrowRight className="h-[18px] w-[18px]" />
+            </button>
           </div>
 
-          {/* Dot pagination */}
-          <div className="mt-3 flex items-center justify-center gap-2" role="tablist" aria-label="Offer slides">
-            {PROMO_BANNERS.map((banner, i) => (
+          <div className="mt-4 flex items-center justify-center gap-2" role="tablist" aria-label="Offer slides">
+            {slides.map((banner, i) => (
               <button
                 key={banner.id}
                 type="button"
                 role="tab"
                 aria-selected={active === i}
                 aria-label={`Go to offer ${i + 1}: ${banner.eyebrow}`}
-                onClick={() => goTo(i)}
+                onClick={() => setActive(i)}
                 className={`h-2 rounded-full transition-all duration-300 ${
                   active === i ? 'w-8 bg-brand-300' : 'w-2 bg-brand-200 hover:bg-brand-300/60'
                 }`}
@@ -206,189 +202,113 @@ export function PromoCarousel({ onOpenAction }) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* CrashFree India CSR banner with animated odometer counters                  */
+/* CrashFree India by Cynt Cars — rounded banner                               */
 /* -------------------------------------------------------------------------- */
-const PILLAR_ICONS = [Wrench, Users, HeartPulse];
-
-function Odometer({ value, decimals = 0, prefix = '', suffix = '', start }) {
-  const [display, setDisplay] = useState(0);
-
-  useEffect(() => {
-    if (!start) return undefined;
-    const controls = animate(0, value, {
-      duration: 2.2,
-      ease: [0.16, 1, 0.3, 1],
-      onUpdate: (v) => setDisplay(v),
-    });
-    return () => controls.stop();
-  }, [start, value]);
-
-  const formatted =
-    decimals > 0 ? display.toFixed(decimals) : Math.round(display).toLocaleString('en-IN');
-
-  return (
-    <span className="tabular-nums">
-      {prefix}
-      {formatted}
-      {suffix}
-    </span>
-  );
-}
+const CRASHFREE_STATS = [
+  { value: '200', label: 'Free car health camps every month' },
+  { value: '10L', label: 'Safer kilometres driven' },
+  { value: '1Cr+', label: 'Road-safety pledges taken' },
+  { value: '0', label: 'Our goal: zero road deaths' },
+];
 
 export function CrashFreeBanner({ onOpenAction }) {
-  const statsRef = useRef(null);
-  const statsInView = useInView(statsRef, { once: true, amount: 0.3 });
-
   return (
-    <section id="crashfree" className="relative scroll-mt-32 overflow-hidden bg-brand-900 py-16 text-white sm:py-20">
-      <div className="pointer-events-none absolute inset-0 bg-grid-soft opacity-20" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-brand-300/50 blur-3xl"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-lime/20 blur-3xl"
-        aria-hidden="true"
-      />
+    <section id="crashfree" className="relative scroll-mt-32 bg-white py-10 sm:py-12">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
+        <Reveal>
+          <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-brand-500 via-brand-300 to-brand-400 px-6 py-10 text-white sm:px-10 sm:py-12">
+            <div className="pointer-events-none absolute inset-0 bg-grid-soft opacity-20" aria-hidden="true" />
+            <div
+              className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-[#6A5CFF] opacity-60 blur-3xl"
+              aria-hidden="true"
+            />
+            <div
+              className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-lime/20 blur-3xl"
+              aria-hidden="true"
+            />
 
-      <div className="relative mx-auto max-w-[1320px] px-4 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
-          {/* Copy + pillars */}
-          <Reveal>
-            <span className="inline-flex items-center gap-2 rounded-full bg-lime/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-lime ring-1 ring-inset ring-lime/30">
-              <HeartPulse className="h-3.5 w-3.5" />
-              CrashFree India · CSR initiative
-            </span>
-            <h2 className="mt-4 font-display text-4xl font-bold leading-[0.95] sm:text-5xl lg:text-[54px]">
-              Safer roads start
-              <br />
-              in your <span className="text-lime">driveway.</span>
-            </h2>
-            <p className="mt-4 max-w-xl text-[14.5px] leading-relaxed text-white/70">
-              CrashFree India is Cynt Cars’ promise to make every journey safer. We inspect cars for free, train
-              drivers and equip highway communities — because a better drive should always mean a safer one.
-            </p>
-
-            <div className="mt-7 space-y-3">
-              {CSR_PILLARS.map((pillar, i) => {
-                const Icon = PILLAR_ICONS[i] ?? ShieldCheck;
-                return (
-                  <motion.div
-                    key={pillar.id}
-                    initial={{ opacity: 0, x: -16 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true, amount: 0.4 }}
-                    transition={{ delay: i * 0.08, duration: 0.45 }}
-                    className="flex items-start gap-3 rounded-2xl border border-white/10 bg-white/[0.06] px-4 py-3 backdrop-blur-sm"
-                  >
-                    <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-lime text-brand-900">
-                      <Icon className="h-[18px] w-[18px]" />
-                    </span>
-                    <p className="text-[13px] leading-relaxed text-white/75">
-                      <span className="block text-[14px] font-semibold text-white">{pillar.title}</span>
-                      {pillar.text}
-                    </p>
-                  </motion.div>
-                );
-              })}
-            </div>
-
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <motion.button
-                type="button"
-                onClick={() => onOpenAction?.('pledge')}
-                whileHover={{ scale: 1.04, y: -2 }}
-                whileTap={{ scale: 0.97 }}
-                className="btn-lime !px-7 !py-3.5"
-              >
-                Take the safety pledge
-                <ArrowRight className="h-4 w-4" />
-              </motion.button>
-              <Link
-                to="/about#crashfree"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-white/15"
-              >
-                Our CrashFree story
-                <ArrowRight className="h-4 w-4" />
-              </Link>
-            </div>
-          </Reveal>
-
-          {/* Stats */}
-          <Reveal delay={0.12} className="flex flex-col justify-center">
-            <div className="relative overflow-hidden rounded-[32px] border border-white/10 bg-white/[0.05] p-6 backdrop-blur-sm sm:p-8">
-              <div
-                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full bg-lime/20 blur-3xl"
-                aria-hidden="true"
-              />
-              <div className="relative flex items-center justify-between gap-3">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-white/50">
-                  CrashFree impact so far
-                </p>
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-lime/15 px-2.5 py-1 text-[10.5px] font-bold text-lime">
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-pulse-ring rounded-full bg-lime" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-lime" />
-                  </span>
-                  Live
+            <div className="relative grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-center">
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-lime/15 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-lime ring-1 ring-inset ring-lime/30">
+                  <HeartPulse className="h-3.5 w-3.5" />
+                  CSR initiative
                 </span>
+                <h2 className="mt-4 font-sans text-[32px] font-bold leading-[1.05] tracking-tight sm:text-[42px]">
+                  CrashFree India by Cynt Cars
+                </h2>
+                <p className="mt-4 max-w-xl text-[14px] leading-relaxed text-white/80">
+                  CrashFree India is Cynt Cars’ promise to make every journey safer — free car health camps, safe-driver
+                  training and first-responder kits for highway communities.
+                </p>
+                <div className="mt-7 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => onOpenAction?.('pledge')}
+                    className="inline-flex items-center gap-2 rounded-xl bg-lime px-6 py-3 text-[13.5px] font-bold text-brand-900 transition hover:bg-white"
+                  >
+                    Take the safety pledge
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                  <Link
+                    to="/about#crashfree"
+                    className="inline-flex items-center gap-2 rounded-xl border border-white/30 bg-white/5 px-6 py-3 text-[13.5px] font-semibold text-white transition hover:bg-white/15"
+                  >
+                    Our CrashFree story
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                </div>
               </div>
 
-              <div ref={statsRef} className="relative mt-6 grid gap-x-6 gap-y-7 sm:grid-cols-2">
-                {CSR_STATS.map((stat) => (
-                  <div key={stat.id} className="border-l-2 border-lime/60 pl-4">
-                    <p className="font-display text-[46px] font-bold leading-none text-lime sm:text-[54px]">
-                      <Odometer
-                        value={stat.value}
-                        decimals={stat.decimals}
-                        prefix={stat.prefix}
-                        suffix={stat.suffix}
-                        start={statsInView}
-                      />
+              <div className="grid grid-cols-2 gap-x-6 gap-y-7 sm:grid-cols-4 sm:gap-x-4">
+                {CRASHFREE_STATS.map((stat) => (
+                  <div key={stat.label} className="border-l-2 border-lime/60 pl-4">
+                    <p className="font-sans text-[40px] font-bold leading-none text-lime sm:text-[46px]">
+                      {stat.value}
                     </p>
-                    <p className="mt-2 max-w-[220px] text-[12.5px] leading-snug text-white/65">{stat.label}</p>
+                    <p className="mt-2 max-w-[160px] text-[12px] leading-snug text-white/70">{stat.label}</p>
                   </div>
                 ))}
               </div>
-
-              <p className="relative mt-7 flex items-start gap-2 border-t border-white/10 pt-5 text-[11.5px] leading-relaxed text-white/50">
-                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-lime" />
-                CrashFree India is funded by Cynt Cars as part of its CSR commitment. Camps are free and open to every
-                car owner, whatever you drive.
-              </p>
             </div>
-          </Reveal>
-        </div>
+          </div>
+        </Reveal>
       </div>
     </section>
   );
 }
 
 /* -------------------------------------------------------------------------- */
-/* Testimonials — 7-card horizontal scroll                                     */
+/* What motivates us — 7 horizontal review cards with monogram avatar          */
 /* -------------------------------------------------------------------------- */
+const initialsOf = (name) =>
+  name
+    .split(' ')
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('');
+
 export function Testimonials() {
   return (
-    <section id="testimonials" className="scroll-mt-32 bg-[#F7F7FF] py-16 sm:py-20">
+    <section id="testimonials" className="scroll-mt-32 bg-white py-10 sm:py-12">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
         <Reveal>
           <SnapCarousel
             ariaLabel="customer testimonials"
-            trackClassName="-mx-1 px-1"
+            trackClassName="!gap-5"
             header={
               <div>
-                <span className="eyebrow">Real owners, real stories</span>
-                <h2 className="section-title mt-3">
-                  Loved by <span className="text-brand-300">18,000+</span> car owners
+                <h2 className="font-sans text-[30px] font-bold leading-tight tracking-tight text-slate-900 sm:text-[36px]">
+                  What motivates us
                 </h2>
-                <p className="mt-3 flex flex-wrap items-center gap-2 text-[13px] font-medium text-slate-500">
+                <p className="mt-2 flex flex-wrap items-center gap-2 text-[13px] font-medium text-slate-500">
                   <span className="inline-flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
                       <Star key={i} className="h-4 w-4 fill-lime-500 text-lime-500" />
                     ))}
                   </span>
-                  <span className="font-bold text-brand-900">4.6 / 5</span>
-                  from 12,400+ verified reviews across India
+                  <span className="font-bold text-slate-900">4.6 / 5</span>
+                  from 42,000+ verified reviews across India
                 </p>
               </div>
             }
@@ -396,36 +316,38 @@ export function Testimonials() {
             {TESTIMONIALS.map((t) => (
               <article
                 key={t.id}
-                className="snap-start-item flex w-[290px] shrink-0 flex-col rounded-3xl border border-brand-100/70 bg-white p-5 shadow-[0_14px_36px_-24px_rgba(13,10,58,0.35)] transition-shadow duration-300 hover:shadow-card sm:w-[340px]"
+                className="snap-start-item flex w-[292px] shrink-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 sm:w-[336px]"
               >
-                <div className="flex items-center gap-3">
-                  <SafeImage
-                    src={t.avatar}
-                    alt={t.name}
-                    className="h-12 w-12 shrink-0 rounded-full ring-2 ring-brand-25"
-                    fallback="linear-gradient(135deg, #4736FE, #9EF01A)"
-                  />
+                <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="truncate text-[14px] font-bold text-brand-900">{t.name}</p>
-                    <p className="truncate text-[11.5px] font-medium text-slate-500">
+                    <p className="truncate text-[14px] font-bold text-slate-900">{t.name}</p>
+                    <p className="mt-0.5 truncate text-[11.5px] font-medium text-slate-500">
                       {t.city} · {t.car}
                     </p>
+                    <span className="mt-2 inline-flex items-center gap-0.5">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star
+                          key={i}
+                          className={`h-3 w-3 ${
+                            i < t.rating ? 'fill-lime-500 text-lime-500' : 'fill-slate-200 text-slate-200'
+                          }`}
+                        />
+                      ))}
+                    </span>
                   </div>
-                  <span className="ml-auto inline-flex shrink-0 items-center gap-0.5 rounded-full bg-brand-25 px-2.5 py-1 text-[11px] font-bold text-brand-400">
-                    {t.rating}.0
-                    <Star className="h-3 w-3 fill-lime-500 text-lime-500" />
+                  <span
+                    className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-900 text-[13px] font-bold text-white"
+                    aria-hidden="true"
+                  >
+                    {initialsOf(t.name)}
                   </span>
                 </div>
 
-                <span className="mt-4 inline-flex w-fit items-center rounded-full bg-[#F3FCE4] px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-wide text-lime-600">
-                  {t.tag}
-                </span>
+                <p className="mt-4 flex-1 text-[13px] leading-relaxed text-slate-600">“{t.quote}”</p>
 
-                <p className="mt-3 flex-1 text-[13px] leading-relaxed text-slate-600">“{t.quote}”</p>
-
-                <div className="mt-4 flex items-center gap-1.5 border-t border-dashed border-slate-200 pt-3.5 text-[11px] font-semibold text-slate-400">
+                <div className="mt-4 flex items-center gap-1.5 border-t border-slate-100 pt-3.5 text-[11px] font-semibold text-slate-400">
                   <BadgeCheck className="h-3.5 w-3.5 text-brand-300" />
-                  Verified Cynt customer
+                  {t.tag} · Verified Cynt customer
                 </div>
               </article>
             ))}
@@ -437,47 +359,83 @@ export function Testimonials() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Trust & Scale — 4.6★ banner                                                 */
+/* Trust banner — laurel 4.6 + 42K+ ratings, pin codes, 3 stats                */
 /* -------------------------------------------------------------------------- */
+function Laurel({ flip = false }) {
+  const leaves = [
+    [17, 10, 34],
+    [12, 17, -34],
+    [16, 25, 34],
+    [11, 33, -34],
+    [15, 41, 34],
+    [12, 48, -34],
+  ];
+  return (
+    <svg
+      viewBox="0 0 28 58"
+      className={`h-12 w-6 shrink-0 text-slate-400 ${flip ? '-scale-x-100' : ''}`}
+      aria-hidden="true"
+    >
+      <path d="M22 5C9 15 9 43 22 53" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      {leaves.map(([cx, cy, rot], i) => (
+        <ellipse
+          key={i}
+          cx={cx}
+          cy={cy}
+          rx="4.2"
+          ry="1.9"
+          transform={`rotate(${rot} ${cx} ${cy})`}
+          fill="currentColor"
+          opacity="0.8"
+        />
+      ))}
+    </svg>
+  );
+}
+
+const TRUST_STATS = [
+  { value: '1.2 Lakh+', label: 'Cars sold' },
+  { value: '140+', label: 'Cynt hubs' },
+  { value: '38', label: 'Cities' },
+];
+
 export function TrustBanner() {
   return (
-    <section className="bg-white pt-16 sm:pt-20">
+    <section className="bg-white pb-10 pt-2 sm:pb-12">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[32px] border border-brand-100 bg-gradient-to-r from-brand-25 via-white to-brand-25 px-5 py-7 sm:px-8 sm:py-8">
-            <div
-              className="pointer-events-none absolute -right-16 -top-20 h-56 w-56 rounded-full bg-lime/30 blur-3xl"
-              aria-hidden="true"
-            />
-            <div className="relative grid items-center gap-6 lg:grid-cols-[1.05fr_repeat(4,1fr)]">
-              <div>
-                <span className="eyebrow bg-white">Trust &amp; scale</span>
-                <p className="mt-3 font-display text-[34px] font-bold leading-[0.95] text-brand-900 sm:text-[38px]">
-                  India trusts Cynt
-                  <br />
-                  with its car moments
-                </p>
-              </div>
-
-              <div className="flex items-center gap-4">
-                <p className="font-display text-[54px] font-bold leading-none text-brand-300">4.6★</p>
-                <div>
-                  <span className="inline-flex items-center gap-0.5">
+          <div className="rounded-3xl bg-[#F5F7FA] px-5 py-6 sm:px-8 sm:py-7">
+            <div className="grid items-center gap-6 sm:grid-cols-2 lg:grid-cols-[1.35fr_1fr_repeat(3,0.8fr)]">
+              <div className="flex items-center gap-2 sm:gap-3">
+                <Laurel />
+                <div className="text-center">
+                  <p className="font-sans text-[34px] font-bold leading-none text-slate-900">4.6</p>
+                  <span className="mt-1 inline-flex items-center gap-0.5">
                     {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className="h-3.5 w-3.5 fill-lime-500 text-lime-500" />
+                      <Star key={i} className="h-3 w-3 fill-lime-500 text-lime-500" />
                     ))}
                   </span>
-                  <p className="mt-1 text-[12px] font-medium leading-snug text-slate-500">
-                    12,400+ verified
-                    <br />
-                    customer reviews
-                  </p>
+                </div>
+                <Laurel flip />
+                <div>
+                  <p className="text-[15px] font-bold leading-tight text-slate-900">42K+ Ratings</p>
+                  <p className="mt-0.5 text-[12px] leading-snug text-slate-500">on Google &amp; App Store</p>
                 </div>
               </div>
 
-              {FOOTER_STATS.filter((s) => s.value !== '4.6★').map((stat, i) => (
-                <div key={stat.label} className={i > 0 ? 'lg:border-l lg:border-brand-100 lg:pl-6' : ''}>
-                  <p className="font-display text-[40px] font-bold leading-none text-brand-900">{stat.value}</p>
+              <div className="flex items-center gap-2.5">
+                <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-brand-300">
+                  <MapPin className="h-5 w-5" />
+                </span>
+                <div>
+                  <p className="text-[18px] font-bold leading-none text-slate-900">10,000+</p>
+                  <p className="mt-1 text-[12px] text-slate-500">pin codes served</p>
+                </div>
+              </div>
+
+              {TRUST_STATS.map((stat) => (
+                <div key={stat.label} className="lg:border-l lg:border-slate-200 lg:pl-5">
+                  <p className="font-sans text-[24px] font-bold leading-none text-slate-900">{stat.value}</p>
                   <p className="mt-1.5 text-[12px] font-medium text-slate-500">{stat.label}</p>
                 </div>
               ))}
@@ -490,7 +448,7 @@ export function TrustBanner() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* Download Cynt Cars app — curved road SVG + QR + phone mockup                */
+/* Download Cynt Cars app — light #F5F6FF card, blue road curve + QR + phone   */
 /* -------------------------------------------------------------------------- */
 const QR_SIZE = 21;
 const QR_CELLS = (() => {
@@ -545,39 +503,28 @@ function QrArt({ className = '' }) {
 
 export function AppDownloadBanner({ onNotify }) {
   return (
-    <section id="app" className="scroll-mt-32 bg-white py-16 sm:py-20">
+    <section id="app" className="scroll-mt-32 bg-white py-12 sm:py-16">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-6">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-brand-300 via-[#4030FE] to-brand-500 px-6 py-10 text-white sm:px-10 sm:py-12 lg:px-14">
-            {/* Decorations */}
-            <div className="pointer-events-none absolute inset-0 bg-grid-soft opacity-25" aria-hidden="true" />
-            <div
-              className="pointer-events-none absolute -left-20 -top-24 h-72 w-72 rounded-full bg-[#6A5CFF] opacity-60 blur-3xl"
-              aria-hidden="true"
-            />
-            <div
-              className="pointer-events-none absolute -bottom-16 right-1/3 h-56 w-56 rounded-full bg-lime/25 blur-3xl"
-              aria-hidden="true"
-            />
-
-            {/* Curved road */}
+          <div className="relative overflow-hidden rounded-3xl bg-[#F5F6FF] px-6 py-10 sm:px-10 sm:py-12 lg:px-14">
+            {/* Sweeping blue road curve */}
             <svg
               viewBox="0 0 640 380"
               preserveAspectRatio="none"
-              className="pointer-events-none absolute bottom-0 right-0 h-[85%] w-[62%] opacity-90 [mask-image:linear-gradient(to_right,transparent_0%,#000_28%)] sm:w-[52%]"
+              className="pointer-events-none absolute bottom-0 right-0 h-[90%] w-[78%] sm:w-[58%]"
               aria-hidden="true"
             >
               <path
                 d="M-20 330 C 140 250, 300 350, 660 190"
                 fill="none"
-                stroke="rgba(255,255,255,0.13)"
-                strokeWidth="92"
+                stroke="rgba(71,54,254,0.10)"
+                strokeWidth="96"
                 strokeLinecap="round"
               />
               <path
                 d="M-20 330 C 140 250, 300 350, 660 190"
                 fill="none"
-                stroke="rgba(255,255,255,0.28)"
+                stroke="rgba(71,54,254,0.35)"
                 strokeWidth="4"
               />
               <path
@@ -594,16 +541,14 @@ export function AppDownloadBanner({ onNotify }) {
             <div className="relative grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
               {/* Copy */}
               <div>
-                <span className="inline-flex items-center gap-2 rounded-full bg-lime px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-brand-900">
+                <span className="inline-flex items-center gap-2 rounded-full bg-brand-300 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-white">
                   <Smartphone className="h-3.5 w-3.5" />
                   Cynt Cars app
                 </span>
-                <h2 className="mt-4 font-display text-[44px] font-bold leading-[0.92] sm:text-[56px] lg:text-[62px]">
-                  Download Cynt Cars
-                  <br />
-                  app now
+                <h2 className="mt-4 font-sans text-[36px] font-bold leading-[1.02] tracking-tight text-slate-900 sm:text-[46px] lg:text-[52px]">
+                  Download Cynt Cars app now
                 </h2>
-                <p className="mt-4 max-w-[460px] text-[14.5px] leading-relaxed text-white/80">
+                <p className="mt-4 max-w-[460px] text-[14.5px] leading-relaxed text-slate-600">
                   Track your order live, unlock app-only price drops, pay challans and book doorstep service — all from
                   your pocket.
                 </p>
@@ -614,7 +559,7 @@ export function AppDownloadBanner({ onNotify }) {
                     onClick={() =>
                       onNotify?.('Google Play link is ready — scan the QR code or visit cyntcars.com/app to download.')
                     }
-                    className="inline-flex items-center gap-2.5 rounded-2xl bg-brand-900 px-5 py-3 text-white transition hover:bg-white hover:text-brand-400"
+                    className="inline-flex items-center gap-2.5 rounded-2xl bg-slate-900 px-5 py-3 text-white transition hover:bg-brand-300"
                   >
                     <Play className="h-5 w-5 fill-current" />
                     <span className="text-left leading-tight">
@@ -629,11 +574,11 @@ export function AppDownloadBanner({ onNotify }) {
                     onClick={() =>
                       onNotify?.('App Store link is ready — scan the QR code or visit cyntcars.com/app to download.')
                     }
-                    className="inline-flex items-center gap-2.5 rounded-2xl border border-white/30 bg-white/10 px-5 py-3 text-white backdrop-blur-sm transition hover:bg-white hover:text-brand-400"
+                    className="inline-flex items-center gap-2.5 rounded-2xl border border-slate-200 bg-white px-5 py-3 text-slate-900 transition hover:border-brand-300 hover:text-brand-300"
                   >
                     <Smartphone className="h-5 w-5" />
                     <span className="text-left leading-tight">
-                      <span className="block text-[9.5px] font-medium uppercase tracking-[0.12em] opacity-70">
+                      <span className="block text-[9.5px] font-medium uppercase tracking-[0.12em] text-slate-500">
                         Download on the
                       </span>
                       <span className="block text-[14px] font-bold">App Store</span>
@@ -641,50 +586,38 @@ export function AppDownloadBanner({ onNotify }) {
                   </button>
                 </div>
 
-                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-white/80">
+                <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-[12.5px] font-medium text-slate-600">
                   <span className="inline-flex items-center gap-1.5">
-                    <Star className="h-4 w-4 fill-lime text-lime" />
-                    <span className="font-bold text-white">4.8</span> on Play Store
+                    <Star className="h-4 w-4 fill-lime-500 text-lime-500" />
+                    <span className="font-bold text-slate-900">4.8</span> on Play Store
                   </span>
-                  <span className="hidden h-4 w-px bg-white/25 sm:block" />
+                  <span className="hidden h-4 w-px bg-slate-300 sm:block" />
                   <span className="inline-flex items-center gap-1.5">
-                    <ShieldCheck className="h-4 w-4 text-lime" />
+                    <ShieldCheck className="h-4 w-4 text-brand-300" />
                     100% secure payments
                   </span>
-                  <span className="hidden h-4 w-px bg-white/25 sm:block" />
+                  <span className="hidden h-4 w-px bg-slate-300 sm:block" />
                   <span>12 Lakh+ downloads</span>
                 </div>
               </div>
 
               {/* Phone + QR mockup */}
               <div className="relative mx-auto flex w-full max-w-[420px] items-center justify-center gap-4 sm:gap-6 lg:justify-end">
-                {/* QR card */}
-                <motion.div
-                  animate={{ y: [0, -8, 0] }}
-                  transition={{ duration: 5.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative z-20 hidden shrink-0 rounded-3xl bg-white p-3.5 text-brand-900 shadow-[0_24px_50px_-18px_rgba(13,10,58,0.6)] sm:block"
-                >
+                <div className="relative z-20 hidden shrink-0 rounded-3xl bg-white p-3.5 text-brand-900 shadow-[0_24px_50px_-24px_rgba(13,10,58,0.45)] sm:block">
                   <div className="rounded-2xl border-2 border-dashed border-brand-100 p-2">
                     <QrArt className="h-[104px] w-[104px]" />
                   </div>
-                  <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] font-bold text-brand-900">
+                  <p className="mt-2.5 flex items-center justify-center gap-1.5 text-center text-[11px] font-bold text-slate-900">
                     <QrCode className="h-3.5 w-3.5 text-brand-300" />
                     Scan to download
                   </p>
                   <p className="mt-0.5 text-center text-[10px] font-medium text-slate-400">cyntcars.com/app</p>
-                </motion.div>
+                </div>
 
-                {/* Phone */}
-                <motion.div
-                  animate={{ y: [0, 10, 0], rotate: [-3.5, -2, -3.5] }}
-                  transition={{ duration: 6.5, repeat: Infinity, ease: 'easeInOut' }}
-                  className="relative z-10 w-[196px] shrink-0 rounded-[2.5rem] border-[7px] border-brand-900 bg-brand-900 shadow-[0_30px_60px_-18px_rgba(13,10,58,0.7)] sm:w-[212px]"
-                >
+                <div className="relative z-10 w-[196px] shrink-0 rounded-[2.5rem] border-[7px] border-slate-900 bg-slate-900 shadow-[0_30px_60px_-24px_rgba(13,10,58,0.5)] sm:w-[212px]">
                   <div className="relative overflow-hidden rounded-[2rem] bg-[#F7F7FF]">
-                    {/* Notch */}
-                    <div className="absolute left-1/2 top-1.5 z-20 h-4 w-20 -translate-x-1/2 rounded-full bg-brand-900" />
+                    <div className="absolute left-1/2 top-1.5 z-20 h-4 w-20 -translate-x-1/2 rounded-full bg-slate-900" />
 
-                    {/* App header */}
                     <div className="bg-brand-300 px-3.5 pb-4 pt-7 text-white">
                       <div className="flex items-center justify-between">
                         <span className="font-display text-[19px] font-bold leading-none">
@@ -700,10 +633,9 @@ export function AppDownloadBanner({ onNotify }) {
                       </div>
                     </div>
 
-                    {/* App body */}
                     <div className="-mt-2 space-y-2.5 rounded-t-2xl bg-[#F7F7FF] px-3.5 pb-4 pt-4">
                       <div className="flex items-center justify-between">
-                        <p className="text-[11px] font-bold text-brand-900">Cars for you</p>
+                        <p className="text-[11px] font-bold text-slate-900">Cars for you</p>
                         <span className="rounded-full bg-lime px-2 py-0.5 text-[8.5px] font-extrabold uppercase tracking-wide text-brand-900">
                           ₹2.5 L off
                         </span>
@@ -718,7 +650,7 @@ export function AppDownloadBanner({ onNotify }) {
                         />
                         <div className="mt-2 flex items-end justify-between px-0.5">
                           <div>
-                            <p className="text-[10px] font-bold leading-tight text-brand-900">
+                            <p className="text-[10px] font-bold leading-tight text-slate-900">
                               Maruti Suzuki Swift VXi
                             </p>
                             <p className="text-[8.5px] font-medium text-slate-400">2021 · 32,450 km · Petrol</p>
@@ -740,7 +672,7 @@ export function AppDownloadBanner({ onNotify }) {
                           <div
                             key={label}
                             className={`rounded-xl px-1 py-2 text-center text-[8.5px] font-bold ${
-                              i === 0 ? 'bg-brand-300 text-white' : 'bg-white text-brand-900'
+                              i === 0 ? 'bg-brand-300 text-white' : 'bg-white text-slate-900'
                             }`}
                           >
                             <span
@@ -753,7 +685,7 @@ export function AppDownloadBanner({ onNotify }) {
                         ))}
                       </div>
 
-                      <div className="flex items-center justify-between rounded-xl bg-brand-900 px-2.5 py-2 text-white">
+                      <div className="flex items-center justify-between rounded-xl bg-slate-900 px-2.5 py-2 text-white">
                         <span className="text-[8.5px] font-semibold">Order tracking · Live</span>
                         <span className="rounded-full bg-lime px-1.5 py-0.5 text-[8px] font-bold text-brand-900">
                           On the way
@@ -761,7 +693,7 @@ export function AppDownloadBanner({ onNotify }) {
                       </div>
                     </div>
                   </div>
-                </motion.div>
+                </div>
               </div>
             </div>
           </div>
@@ -771,7 +703,7 @@ export function AppDownloadBanner({ onNotify }) {
   );
 }
 
-export default function PromoAndImpact({ onOpenAction, onOpenEmi, onNotify }) {
+export default function PromoAndImpact({ onOpenAction, onNotify }) {
   return (
     <>
       <PromoCarousel onOpenAction={onOpenAction} />

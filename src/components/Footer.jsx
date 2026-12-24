@@ -1,5 +1,17 @@
 import { Link } from 'react-router-dom';
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, Twitter, Youtube } from 'lucide-react';
+import {
+  Facebook,
+  Instagram,
+  Linkedin,
+  Mail,
+  MapPin,
+  Phone,
+  Play,
+  ShieldCheck,
+  Smartphone,
+  Twitter,
+  Youtube,
+} from 'lucide-react';
 import CyntLogo from './CyntLogo';
 import { FOOTER_COLUMNS, SOCIAL_LINKS } from '../data/cyntCarsData';
 import { FOOTER_ACTION_MAP, FOOTER_LEGAL_LINKS } from '../data/serviceActions';
@@ -12,60 +24,9 @@ const SOCIAL_ICONS = {
   twitter: Twitter,
 };
 
-/* Tiny crisp SVG flags (emoji flags don't render on Windows) */
-function Flag({ code }) {
-  if (code === 'IN') {
-    return (
-      <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[3px]" aria-hidden="true">
-        <rect width="24" height="16" fill="#fff" />
-        <rect width="24" height="5.33" fill="#FF9933" />
-        <rect y="10.67" width="24" height="5.33" fill="#138808" />
-        <circle cx="12" cy="8" r="1.9" fill="none" stroke="#000080" strokeWidth="0.7" />
-        <circle cx="12" cy="8" r="0.5" fill="#000080" />
-      </svg>
-    );
-  }
-  if (code === 'AE') {
-    return (
-      <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[3px]" aria-hidden="true">
-        <rect width="24" height="16" fill="#fff" />
-        <rect width="24" height="5.33" fill="#00732F" />
-        <rect y="10.67" width="24" height="5.33" fill="#000" />
-        <rect width="7" height="16" fill="#FF0000" />
-      </svg>
-    );
-  }
-  if (code === 'SG') {
-    return (
-      <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[3px]" aria-hidden="true">
-        <rect width="24" height="16" fill="#fff" />
-        <rect width="24" height="8" fill="#EF3340" />
-        <circle cx="6.5" cy="4" r="2.3" fill="#fff" />
-        <circle cx="7.6" cy="4" r="2" fill="#EF3340" />
-      </svg>
-    );
-  }
-  return (
-    <svg viewBox="0 0 24 16" className="h-3.5 w-5 shrink-0 rounded-[3px]" aria-hidden="true">
-      <rect width="24" height="16" fill="#012169" />
-      <path d="M0 0l24 16M24 0L0 16" stroke="#fff" strokeWidth="3.2" />
-      <path d="M0 0l24 16M24 0L0 16" stroke="#C8102E" strokeWidth="1.4" />
-      <path d="M12 0v16M0 8h24" stroke="#fff" strokeWidth="5" />
-      <path d="M12 0v16M0 8h24" stroke="#C8102E" strokeWidth="2.8" />
-    </svg>
-  );
-}
-
-const GLOBAL_FLAGS = [
-  { code: 'IN', label: 'India', active: true },
-  { code: 'AE', label: 'UAE', active: false },
-  { code: 'SG', label: 'Singapore', active: false },
-  { code: 'GB', label: 'United Kingdom', active: false },
-];
-
 export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
   const linkClass =
-    'group inline-flex items-center gap-1.5 text-left text-[13px] font-medium text-slate-600 transition hover:text-brand-400';
+    'inline-flex items-center gap-1.5 text-left text-[13px] font-medium text-slate-600 transition hover:text-brand-400';
 
   const handleFooterLink = (label) => {
     const target = FOOTER_ACTION_MAP[label] ?? { action: 'help' };
@@ -79,25 +40,25 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
   };
 
   return (
-    <footer id="footer" className="scroll-mt-24 border-t border-slate-200 bg-slate-100">
+    <footer id="footer" className="scroll-mt-24 bg-slate-100">
       <div className="mx-auto max-w-[1320px] px-4 py-14 sm:px-6">
-        <div className="grid gap-10 lg:grid-cols-[1.35fr_repeat(3,0.85fr)]">
+        <div className="grid gap-10 lg:grid-cols-[1.5fr_repeat(3,0.8fr)]">
           {/* Brand + corporate */}
           <div>
             <Link to="/" aria-label="Cynt Cars home" className="inline-block">
               <CyntLogo variant="brand" />
             </Link>
-            <p className="mt-5 font-display text-[34px] font-bold leading-[0.95] text-brand-900">
-              Better drives,
-              <br />
-              <span className="text-brand-300">better lives.</span>
+
+            <p className="mt-5 max-w-[390px] font-sans text-[34px] font-bold leading-[1.02] tracking-[-0.035em] text-slate-900 sm:text-[40px]">
+              Better drives, better lives
             </p>
 
             <div className="mt-5 space-y-2.5 text-[12.5px] leading-relaxed text-slate-500">
+              <p className="text-[12px] font-bold uppercase tracking-[0.12em] text-slate-700">Corporate office</p>
               <p className="flex items-start gap-2">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
                 <span>
-                  <span className="font-semibold text-brand-900">Cynt Cars Services Private Limited</span>
+                  <span className="font-semibold text-slate-800">Cynt Cars Services Private Limited</span>
                   <br />
                   Cynt Tower, 4th Floor, Andheri East, Mumbai, Maharashtra 400069
                 </span>
@@ -109,7 +70,7 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
                 </a>
               </p>
               <p className="flex items-center gap-2">
-                <Mail className="h-4 w-4 shrink-0 text-brand-400" />
+                <Mail className="h-4 w-4 shrink-0 text-brand-300" />
                 <a href="mailto:hello@cyntcars.com" className="transition hover:text-brand-400">
                   hello@cyntcars.com
                 </a>
@@ -119,7 +80,12 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
               </p>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-2">
+            <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-[11px] font-semibold text-slate-700">
+              <ShieldCheck className="h-3.5 w-3.5 text-brand-300" />
+              RBI Registered NBFC
+            </span>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2">
               {SOCIAL_LINKS.map((social) => {
                 const Icon = SOCIAL_ICONS[social.id] ?? Instagram;
                 return (
@@ -129,39 +95,60 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label={`${social.label} (opens in a new tab)`}
-                    className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-brand-900 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-300 hover:text-white"
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-300"
                   >
                     <Icon className="h-[17px] w-[17px]" />
                   </a>
                 );
               })}
             </div>
+
+            <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <Link
+                to="/#app"
+                aria-label="Get Cynt Cars on Google Play"
+                className="inline-flex items-center gap-2.5 rounded-xl bg-slate-900 px-4 py-2 text-white transition hover:bg-brand-300"
+              >
+                <Play className="h-4 w-4 fill-current" />
+                <span className="text-left leading-tight">
+                  <span className="block text-[8.5px] font-medium uppercase tracking-[0.12em] opacity-70">
+                    Get it on
+                  </span>
+                  <span className="block text-[12.5px] font-bold">Google Play</span>
+                </span>
+              </Link>
+              <Link
+                to="/#app"
+                aria-label="Download Cynt Cars on the App Store"
+                className="inline-flex items-center gap-2.5 rounded-xl border border-slate-300 bg-white px-4 py-2 text-slate-900 transition hover:border-brand-300 hover:text-brand-300"
+              >
+                <Smartphone className="h-4 w-4" />
+                <span className="text-left leading-tight">
+                  <span className="block text-[8.5px] font-medium uppercase tracking-[0.12em] text-slate-500">
+                    Download on the
+                  </span>
+                  <span className="block text-[12.5px] font-bold">App Store</span>
+                </span>
+              </Link>
+            </div>
           </div>
 
           {/* Link columns */}
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.title}>
-              <h3 className="font-display text-[19px] font-bold uppercase tracking-[0.06em] text-brand-900">
-                {col.title}
-              </h3>
+              <h3 className="font-sans text-[15px] font-bold tracking-tight text-slate-900">{col.title}</h3>
               <ul className="mt-4 space-y-2.5">
                 {col.links.map((link) => {
                   const target = FOOTER_ACTION_MAP[link];
-                  const inner = (
-                    <>
-                      <span className="h-1 w-1 rounded-full bg-brand-200 transition group-hover:w-3 group-hover:bg-brand-300" />
-                      {link}
-                    </>
-                  );
                   return (
                     <li key={link}>
                       {target?.to ? (
                         <Link to={target.to} className={linkClass}>
-                          {inner}
+                          {link}
                         </Link>
                       ) : (
                         <button type="button" onClick={() => handleFooterLink(link)} className={linkClass}>
-                          {inner}
+                          {link}
                         </button>
                       )}
                     </li>
@@ -172,46 +159,43 @@ export default function Footer({ onOpenEmi, onOpenCity, onOpenAction }) {
           ))}
         </div>
 
-        {/* Global flags + legal */}
-        <div className="mt-12 flex flex-col gap-5 border-t border-slate-200 pt-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-              Cynt globally
-            </span>
-            {GLOBAL_FLAGS.map((flag) => (
-              <span
-                key={flag.code}
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-[11.5px] font-semibold ${
-                  flag.active
-                    ? 'border-brand-300 bg-white text-brand-400 shadow-sm'
-                    : 'border-slate-200 bg-white/60 text-slate-500'
-                }`}
+        {/* Bottom legal bar + regions */}
+        <div className="mt-12 border-t border-slate-200 pt-6">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] text-slate-500">
+              {FOOTER_LEGAL_LINKS.map((legal) => (
+                <Link key={legal.label} to={legal.to} className="transition hover:text-brand-400">
+                  {legal.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] text-slate-500">
+              <span className="font-semibold text-slate-900">India (EN)</span>
+              <span className="h-3 w-px bg-slate-300" />
+              <button
+                type="button"
+                onClick={() => onOpenAction?.('help')}
+                className="transition hover:text-brand-400"
               >
-                <Flag code={flag.code} />
-                {flag.label}
-                {flag.active ? (
-                  <span className="h-1.5 w-1.5 rounded-full bg-lime-500" />
-                ) : (
-                  <span className="text-[10px] font-medium text-slate-400">Soon</span>
-                )}
-              </span>
-            ))}
+                UAE
+              </button>
+              <button
+                type="button"
+                onClick={() => onOpenAction?.('help')}
+                className="transition hover:text-brand-400"
+              >
+                Australia
+              </button>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[11.5px] text-slate-500">
-            {FOOTER_LEGAL_LINKS.map((legal) => (
-              <Link key={legal.label} to={legal.to} className="transition hover:text-brand-400">
-                {legal.label}
-              </Link>
-            ))}
+          <div className="mt-5 flex flex-col gap-2 text-[11.5px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <p>© 2026 Cynt Cars Services Private Limited. All rights reserved.</p>
+            <p>
+              Made with care for Indian roads · <span className="font-semibold text-brand-400">cyntcars.com</span>
+            </p>
           </div>
-        </div>
-
-        <div className="mt-6 flex flex-col gap-2 text-[11.5px] text-slate-400 sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 Cynt Cars Services Private Limited. All rights reserved.</p>
-          <p>
-            Made with care for Indian roads · <span className="font-semibold text-brand-400">cyntcars.com</span>
-          </p>
         </div>
       </div>
     </footer>
