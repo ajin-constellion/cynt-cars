@@ -1,6 +1,8 @@
 // ---------------------------------------------------------------------------
 // Mynt Cars — header navigation + mega menus (routed)
 // ---------------------------------------------------------------------------
+import { INDIAN_STATES } from './indianStates';
+
 const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
 
@@ -173,6 +175,15 @@ export const NAV_ITEMS = [
           { label: 'Help centre', meta: 'FAQs', to: '/faqs' },
         ],
       },
+      {
+        title: 'Challan by state / UT',
+        compact: true,
+        links: INDIAN_STATES.map((stateName) => ({
+          label: stateName,
+          meta: stateName,
+          to: `/vehicle-challan?state=${encodeURIComponent(stateName)}`,
+        })),
+      },
     ],
     featured: {
       badge: 'Instant pay',
@@ -271,6 +282,7 @@ export const NAV_ITEMS = [
           { label: 'Electric cars', meta: '18 cars', to: '/new-cars?fuel=Electric' },
           { label: 'SUVs', meta: 'Side by side', to: '/new-cars?body=SUV' },
           { label: 'Luxury cars', meta: 'Flagships', to: '/new-cars?body=Luxury' },
+          { label: 'New bikes', meta: 'Two-wheelers', to: '/new-cars?type=bikes' },
         ],
       },
       {

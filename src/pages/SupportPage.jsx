@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -598,9 +598,25 @@ const CONTACT_TOPICS = [
 
 function ContactView() {
   const { notify } = useApp();
-  const [form, setForm] = useState({ name: '', email: '', phone: '', topic: 'Buying a car', orderId: '', message: '' });
+  const [searchParams] = useSearchParams();
+  const topicParam = searchParams.get('topic');
+  const defaultTopic = CONTACT_TOPICS.includes(topicParam) ? topicParam : 'Buying a car';
+  const [form, setForm] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    topic: defaultTopic,
+    orderId: '',
+    message: '',
+  });
   const [errors, setErrors] = useState({});
   const [ticket, setTicket] = useState(null);
+
+  useEffect(() => {
+    if (CONTACT_TOPICS.includes(topicParam)) {
+      setForm((prev) => ({ ...prev, topic: topicParam }));
+    }
+  }, [topicParam]);
 
   const setField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -624,7 +640,7 @@ function ContactView() {
 
   const reset = () => {
     setTicket(null);
-    setForm({ name: '', email: '', phone: '', topic: 'Buying a car', orderId: '', message: '' });
+    setForm({ name: '', email: '', phone: '', topic: defaultTopic, orderId: '', message: '' });
     setErrors({});
   };
 

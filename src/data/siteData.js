@@ -1,7 +1,10 @@
 // ---------------------------------------------------------------------------
 // Mynt Cars — page-level mock data (catalog, new cars, content, FAQs, etc.)
 // ---------------------------------------------------------------------------
-import { BUY_CARS, CITIES } from './myntCarsData';
+import { BUY_CARS, CITIES, HOME_STUDIO_IMAGES } from './myntCarsData';
+import { INDIAN_STATES } from './indianStates';
+
+export { INDIAN_STATES };
 
 const U = (id, w = 800) =>
   `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=80`;
@@ -953,6 +956,171 @@ export const NEW_CARS = [
 export const NEW_BODY_TYPES = ['SUV', 'Sedan', 'Hatchback', 'MUV', 'Luxury'];
 export const NEW_BRANDS = [...new Set(NEW_CARS.map((c) => c.brand))].sort();
 
+/* -------------------------------------------------------------------------- */
+/* New bikes (two-wheelers) showroom                                           */
+/* -------------------------------------------------------------------------- */
+export const NEW_BIKES = [
+  {
+    id: 'splendor-plus',
+    name: 'Hero Splendor Plus Xtec',
+    brand: 'Hero',
+    body: 'Commuter',
+    fuel: 'Petrol',
+    price: 0.84,
+    badge: 'Best seller',
+    launch: 'launched',
+    meta: '100cc Commuter · 70 kmpl · i3S',
+    specs: ['100cc engine', '70 kmpl', 'Idle stop-start'],
+    image: HOME_STUDIO_IMAGES.buyBikes,
+  },
+  {
+    id: 'honda-shine',
+    name: 'Honda Shine 125',
+    brand: 'Honda',
+    body: 'Commuter',
+    fuel: 'Petrol',
+    price: 0.86,
+    badge: 'Great value',
+    launch: 'launched',
+    meta: '125cc Commuter · 64 kmpl · CBS',
+    specs: ['125cc engine', '64 kmpl', 'Silent start'],
+    image: U('photo-1558981806-ec527fa84c39', 720),
+  },
+  {
+    id: 'pulsar-n160',
+    name: 'Bajaj Pulsar N160',
+    brand: 'Bajaj',
+    body: 'Sport',
+    fuel: 'Petrol',
+    price: 1.46,
+    badge: 'Sporty pick',
+    launch: 'launched',
+    meta: '160cc Sport · 5-speed · ABS',
+    specs: ['160cc engine', 'Dual-channel ABS', 'LED headlamp'],
+    image: U('photo-1568772585407-9361f9bf3a87', 720),
+  },
+  {
+    id: 'apache-rtr-160',
+    name: 'TVS Apache RTR 160 4V',
+    brand: 'TVS',
+    body: 'Sport',
+    fuel: 'Petrol',
+    price: 1.39,
+    badge: 'Top rated',
+    launch: 'launched',
+    meta: '160cc Sport · Ride modes · ABS',
+    specs: ['160cc 4-valve', '3 ride modes', 'Bluetooth cluster'],
+    image: U('photo-1558981403-c5f9899a28bc', 720),
+  },
+  {
+    id: 'classic-350',
+    name: 'Royal Enfield Classic 350',
+    brand: 'Royal Enfield',
+    body: 'Cruiser',
+    fuel: 'Petrol',
+    price: 2.34,
+    badge: 'Icon',
+    launch: 'launched',
+    meta: '350cc Cruiser · J-series · ABS',
+    specs: ['349cc J-series', 'Tripper nav', 'Dual-channel ABS'],
+    image: U('photo-1609630875171-b1321377ee65', 720),
+  },
+  {
+    id: 'himalayan-450',
+    name: 'Royal Enfield Himalayan 450',
+    brand: 'Royal Enfield',
+    body: 'Adventure',
+    fuel: 'Petrol',
+    price: 3.05,
+    badge: 'Adventure ready',
+    launch: 'upcoming',
+    meta: '450cc Adventure · 5-inch TFT',
+    specs: ['452cc Sherpa', 'Switchable ABS', 'Ride-by-wire'],
+    image: U('photo-1571068316344-75bc76f77890', 720),
+  },
+  {
+    id: 'activa-6g',
+    name: 'Honda Activa 6G',
+    brand: 'Honda',
+    body: 'Scooter',
+    fuel: 'Petrol',
+    price: 0.78,
+    badge: 'Family favourite',
+    launch: 'launched',
+    meta: '110cc Scooter · 60 kmpl · eSP',
+    specs: ['110cc engine', '60 kmpl', 'External fuel fill'],
+    image: U('photo-1591637333184-19aa84b3e01f', 720),
+  },
+  {
+    id: 'tvs-iqube',
+    name: 'TVS iQube',
+    brand: 'TVS',
+    body: 'Scooter',
+    fuel: 'Electric',
+    price: 1.25,
+    badge: 'Trending EV',
+    launch: 'launched',
+    meta: 'Electric scooter · 100 km range',
+    specs: ['2.2 kWh battery', '100 km range', 'SmartXonnect'],
+    image: HOME_STUDIO_IMAGES.buyBikes,
+  },
+  {
+    id: 'ola-s1-pro',
+    name: 'Ola S1 Pro',
+    brand: 'Ola Electric',
+    body: 'Scooter',
+    fuel: 'Electric',
+    price: 1.35,
+    badge: 'Top rated EV',
+    launch: 'launched',
+    meta: 'Electric scooter · 195 km range',
+    specs: ['4 kWh battery', '195 km range', 'Touchscreen dash'],
+    image: U('photo-1558981806-ec527fa84c39', 720),
+  },
+  {
+    id: 'ather-450x',
+    name: 'Ather 450X',
+    brand: 'Ather',
+    body: 'Scooter',
+    fuel: 'Electric',
+    price: 1.45,
+    badge: 'Editor’s pick',
+    launch: 'launched',
+    meta: 'Electric scooter · 150 km range',
+    specs: ['3.7 kWh battery', '150 km range', 'Fast charging'],
+    image: U('photo-1568772585407-9361f9bf3a87', 720),
+  },
+  {
+    id: 'chetak-2',
+    name: 'Bajaj Chetak 3201',
+    brand: 'Bajaj',
+    body: 'Scooter',
+    fuel: 'Electric',
+    price: 1.23,
+    badge: 'Just launched',
+    launch: 'launched',
+    meta: 'Electric scooter · 127 km range',
+    specs: ['3.2 kWh battery', '127 km range', 'Metal body'],
+    image: U('photo-1558981403-c5f9899a28bc', 720),
+  },
+  {
+    id: 'mt-15-v2',
+    name: 'Yamaha MT-15 V2',
+    brand: 'Yamaha',
+    body: 'Sport',
+    fuel: 'Petrol',
+    price: 1.72,
+    badge: 'Street fighter',
+    launch: 'launched',
+    meta: '155cc Sport · VVA · Traction control',
+    specs: ['155cc VVA', 'Traction control', 'USD front fork'],
+    image: U('photo-1609630875171-b1321377ee65', 720),
+  },
+];
+
+export const BIKE_BODY_TYPES = [...new Set(NEW_BIKES.map((b) => b.body))];
+export const BIKE_BRANDS = [...new Set(NEW_BIKES.map((b) => b.brand))].sort();
+
 export const CITY_ONROAD_FACTORS = {
   Mumbai: 1.18,
   'Delhi NCR': 1.16,
@@ -1115,44 +1283,7 @@ export const LOAN_ELIGIBILITY = [
 /* -------------------------------------------------------------------------- */
 /* Challan                                                                     */
 /* -------------------------------------------------------------------------- */
-export const INDIAN_STATES = [
-  'Andhra Pradesh',
-  'Arunachal Pradesh',
-  'Assam',
-  'Bihar',
-  'Chhattisgarh',
-  'Goa',
-  'Gujarat',
-  'Haryana',
-  'Himachal Pradesh',
-  'Jharkhand',
-  'Karnataka',
-  'Kerala',
-  'Madhya Pradesh',
-  'Maharashtra',
-  'Manipur',
-  'Meghalaya',
-  'Mizoram',
-  'Nagaland',
-  'Odisha',
-  'Punjab',
-  'Rajasthan',
-  'Sikkim',
-  'Tamil Nadu',
-  'Telangana',
-  'Tripura',
-  'Uttar Pradesh',
-  'Uttarakhand',
-  'West Bengal',
-  'Andaman and Nicobar Islands',
-  'Chandigarh',
-  'Dadra and Nagar Haveli and Daman and Diu',
-  'Delhi',
-  'Jammu and Kashmir',
-  'Ladakh',
-  'Lakshadweep',
-  'Puducherry',
-];
+/* INDIAN_STATES is imported and re-exported at the top of this file. */
 
 export const CHALLAN_DEMOS = [
   { reg: 'KL 07 CX 2026', state: 'Kerala', label: 'Kerala · 2 pending' },

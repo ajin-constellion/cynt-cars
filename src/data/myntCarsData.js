@@ -672,11 +672,19 @@ export const TESTIMONIALS = [
 export const FOOTER_COLUMNS = [
   {
     title: 'Company',
-    links: ['About Mynt Cars', 'Careers', 'Mynt Rewards', 'Press & media', 'Investor relations', 'Partner with us'],
+    links: [
+      'About Mynt Cars',
+      'Careers',
+      'Mynt Rewards',
+      'Press & media',
+      'Investor relations',
+      'Partner with us',
+      'Sustainability',
+    ],
   },
   {
     title: 'Discover',
-    links: ['Buy used cars', 'Sell your car', 'Used car loans', 'Car check services', 'New cars', 'CrashFree India'],
+    links: ['Buy used cars', 'Sell your car', 'Used car loans', 'Car check services', 'New cars', 'New bikes', 'CrashFree India'],
   },
   {
     title: 'Help & Support',
@@ -686,6 +694,8 @@ export const FOOTER_COLUMNS = [
       'RC transfer status',
       'EMI calculator',
       'Find a Mynt hub',
+      'Lending partners',
+      'Security',
       'Privacy policy',
       'Terms & conditions',
     ],

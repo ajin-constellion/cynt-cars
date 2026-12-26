@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, BadgeCheck, CheckCircle2, Lock, Phone, ShieldCheck, User } from 'lucide-react';
 import Modal from './Modal';
 import MyntLogo from './MyntLogo';
+import { useApp } from '../context/AppContext';
 
 const PERKS = [
   'Track your car orders and service bookings live',
@@ -11,6 +12,7 @@ const PERKS = [
 ];
 
 export default function LoginModal({ open, onClose }) {
+  const { login } = useApp();
   const [mode, setMode] = useState('login'); // 'login' | 'signup'
   const [step, setStep] = useState('phone'); // 'phone' | 'otp' | 'done'
   const [name, setName] = useState('');
@@ -55,6 +57,8 @@ export default function LoginModal({ open, onClose }) {
       return;
     }
     setError('');
+    const displayName = name.trim() || `Mynt Member ${cleanPhone.slice(-4)}`;
+    login?.({ name: displayName, phone: cleanPhone });
     setStep('done');
   };
 
@@ -243,7 +247,7 @@ export default function LoginModal({ open, onClose }) {
                 <CheckCircle2 className="relative h-10 w-10 text-brand-900" />
               </span>
               <h3 id="login-modal-title" className="font-display text-[36px] font-bold leading-none text-brand-900">
-                {mode === 'signup' ? `Welcome to Mynt, ${name.trim().split(' ')[0] || 'friend'}!` : 'You’re logged in!'}
+                {name.trim() ? `Welcome to Mynt, ${name.trim().split(' ')[0]}!` : `You’re logged in as +91 ${cleanPhone}!`}
               </h3>
               <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-slate-500">
                 Your Mynt account is ready. Saved cars, orders and member-only price drops are now just a tap away.

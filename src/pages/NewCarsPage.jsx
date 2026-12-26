@@ -19,8 +19,12 @@ import PageHero from '../components/PageHero';
 import SafeImage from '../components/SafeImage';
 import Reveal from '../components/Reveal';
 import Modal from '../components/Modal';
+import { useApp } from '../context/AppContext';
 import {
+  BIKE_BODY_TYPES,
+  BIKE_BRANDS,
   CITY_ONROAD_FACTORS,
+  NEW_BIKES,
   NEW_BODY_TYPES,
   NEW_BRANDS,
   NEW_CARS,
@@ -45,7 +49,7 @@ const INPUT_CLASS =
   'h-11 w-full rounded-xl border border-slate-200 bg-white px-3.5 text-[13px] font-medium text-brand-900 outline-none transition placeholder:text-slate-400 focus:border-brand-300 focus:ring-2 focus:ring-brand-100';
 const LABEL_CLASS = 'mb-1.5 block text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400';
 
-function EnquiryModal({ enquiry, onClose, city, notify }) {
+function EnquiryModal({ enquiry, onClose, city, notify, addOrder }) {
   const open = Boolean(enquiry);
   const car = enquiry?.car;
   const mode = enquiry?.mode ?? 'price';
@@ -82,6 +86,15 @@ function EnquiryModal({ enquiry, onClose, city, notify }) {
     const bookingRef = `MYNT-${mode === 'drive' ? 'TD' : 'OR'}-${String(car.id).replace(/[^a-z0-9]/gi, '').slice(0, 4).toUpperCase()}-${Math.floor(1000 + Math.random() * 9000)}`;
     setRef(bookingRef);
     setSubmitted(true);
+    addOrder?.({
+      id: bookingRef,
+      type: mode === 'drive' ? 'test-drive' : 'quote',
+      title: mode === 'drive' ? `Test drive · ${car.name}` : `On-road quote · ${car.name}`,
+      subtitle: `${form.city}${mode === 'drive' && form.date ? ` · ${form.date}` : ''} · ${bookingRef}`,
+      amount: 0,
+      status: mode === 'drive' ? 'Requested' : 'Shared',
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    });
     notify?.(
       mode === 'drive'
         ? `Test drive requested for ${car.name} — ref ${bookingRef}. We'll call you within 10 minutes.`
@@ -230,16 +243,19 @@ function EnquiryModal({ enquiry, onClose, city, notify }) {
 
 export default function NewCarsPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const [city, setCity] = useState('Mumbai');
+  const { city, setCity, notify, addOrder } = useApp();
   const [enquiry, setEnquiry] = useState(null);
-  const [notify, setNotify] = useState(null);
-  const [notifyEnabled, setNotifyEnabled] = useState(false);
 
+  const isBikes = searchParams.get('type') === 'bikes';
   const body = searchParams.get('body') || '';
   const brand = searchParams.get('brand') || '';
   const fuel = searchParams.get('fuel') || '';
   const filter = searchParams.get('filter') || '';
   const q = searchParams.get('q') || '';
+
+  const allModels = isBikes ? NEW_BIKES : NEW_CARS;
+  const brandOptions = isBikes ? BIKE_BRANDS : NEW_BRANDS;
+  const bodyOptions = isBikes ? BIKE_BODY_TYPES : NEW_BODY_TYPES;
 
   const updateParam = (key, value) => {
     const next = new URLSearchParams(searchParams);
@@ -248,10 +264,20 @@ export default function NewCarsPage() {
     setSearchParams(next, { replace: true });
   };
 
-  const clearFilters = () => setSearchParams(new URLSearchParams(), { replace: true });
+  const clearFilters = () => {
+    const next = new URLSearchParams();
+    if (isBikes) next.set('type', 'bikes');
+    setSearchParams(next, { replace: true });
+  };
+
+  const switchType = (nextType) => {
+    const next = new URLSearchParams();
+    if (nextType === 'bikes') next.set('type', 'bikes');
+    setSearchParams(next, { replace: true });
+  };
 
   const filteredCars = useMemo(() => {
-    return NEW_CARS.filter((car) => {
+    return allModels.filter((car) => {
       if (body && car.body !== body) return false;
       if (brand && car.brand !== brand) return false;
       if (fuel && car.fuel !== fuel) return false;
@@ -262,36 +288,29 @@ export default function NewCarsPage() {
       }
       return true;
     });
-  }, [body, brand, fuel, filter, q]);
+  }, [allModels, body, brand, fuel, filter, q]);
 
   const activeChips = [
-    filter && { key: 'filter', label: filter === 'upcoming' ? 'Upcoming cars' : 'Just launched' },
+    isBikes && { key: 'type', label: 'Bikes' },
+    filter && { key: 'filter', label: filter === 'upcoming' ? 'Upcoming' : 'Just launched' },
     body && { key: 'body', label: `Body: ${body}` },
     brand && { key: 'brand', label: `Brand: ${brand}` },
     fuel && { key: 'fuel', label: `Fuel: ${fuel}` },
     q && { key: 'q', label: `Search: “${q}”` },
   ].filter(Boolean);
 
-  // Lightweight toast hook-up without pulling in app context just for notify
-  useEffect(() => {
-    if (!notifyEnabled || !notify) return undefined;
-    const timer = setTimeout(() => setNotifyEnabled(false), 3200);
-    return () => clearTimeout(timer);
-  }, [notifyEnabled, notify]);
-
-  const showToast = (message) => {
-    setNotify(message);
-    setNotifyEnabled(true);
-  };
-
   return (
     <>
       <PageHero
-        eyebrow="New car showroom · 2026"
+        eyebrow={isBikes ? 'New bike showroom · 2026' : 'New car showroom · 2026'}
         title="Find your next"
-        highlight="new car"
-        description="Explore the newest launches — Tata Curvv, Sierra, Harrier, Land Rover Defender, Range Rover, Mahindra XEV 9S and more. Compare on-road prices for your city and book a test drive in minutes."
-        breadcrumb={[{ label: 'New cars' }]}
+        highlight={isBikes ? 'new bike' : 'new car'}
+        description={
+          isBikes
+            ? 'Explore the newest two-wheelers — Hero Splendor, Honda Shine, Bajaj Pulsar, TVS Apache, Royal Enfield Classic, electric scooters and more. Compare on-road prices for your city and book a test ride in minutes.'
+            : 'Explore the newest launches — Tata Curvv, Sierra, Harrier, Land Rover Defender, Range Rover, Mahindra XEV 9S and more. Compare on-road prices for your city and book a test drive in minutes.'
+        }
+        breadcrumb={[{ label: isBikes ? 'New bikes' : 'New cars' }]}
         aside={
           <div className="rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur-sm">
             <p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-[0.16em] text-lime">
@@ -304,6 +323,7 @@ export default function NewCarsPage() {
               id="hero-city"
               value={city}
               onChange={(e) => setCity(e.target.value)}
+              aria-label="Your city"
               className="mt-1.5 h-11 w-full rounded-xl border border-white/20 bg-white px-3 text-[13px] font-semibold text-brand-900 outline-none focus:border-lime"
             >
               {NEW_CITIES.map((c) => (
@@ -320,7 +340,7 @@ export default function NewCarsPage() {
       >
         <span className="inline-flex items-center gap-2 rounded-full bg-lime px-4 py-2 text-[12.5px] font-bold text-brand-900">
           <Sparkles className="h-4 w-4" />
-          {NEW_CARS.length} models · on-road prices for {NEW_CITIES.length} cities
+          {allModels.length} models · on-road prices for {NEW_CITIES.length} cities
         </span>
         <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-[12.5px] font-semibold text-white ring-1 ring-inset ring-white/20">
           <BadgeCheck className="h-4 w-4 text-lime" />
@@ -333,6 +353,35 @@ export default function NewCarsPage() {
           {/* Filter bar */}
           <Reveal>
             <div className="rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5 sm:p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3 border-b border-dashed border-slate-200 pb-4">
+                <div className="inline-flex rounded-full bg-white p-1 ring-1 ring-brand-100" role="tablist" aria-label="Vehicle type">
+                  {[
+                    { key: 'cars', label: 'Cars' },
+                    { key: 'bikes', label: 'Bikes' },
+                  ].map((tab) => {
+                    const active = (tab.key === 'bikes') === isBikes;
+                    return (
+                      <button
+                        key={tab.key}
+                        type="button"
+                        role="tab"
+                        aria-selected={active}
+                        onClick={() => switchType(tab.key)}
+                        className={`rounded-full px-5 py-2 text-[12.5px] font-bold transition ${
+                          active ? 'bg-brand-300 text-white shadow-pill' : 'text-brand-400 hover:text-brand-300'
+                        }`}
+                      >
+                        {tab.label}
+                      </button>
+                    );
+                  })}
+                </div>
+                <p className="text-[12px] font-medium text-slate-500">
+                  Showing <span className="font-bold text-brand-900">{allModels.length}</span>{' '}
+                  {isBikes ? 'two-wheelers' : 'cars'} · on-road prices for{' '}
+                  <span className="font-bold text-brand-900">{city}</span>
+                </p>
+              </div>
               <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
                 <div>
                   <p className={LABEL_CLASS}>Browse by</p>
@@ -385,7 +434,7 @@ export default function NewCarsPage() {
                       className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] font-medium text-brand-900 outline-none focus:border-brand-300"
                     >
                       <option value="">All brands</option>
-                      {NEW_BRANDS.map((b) => (
+                      {brandOptions.map((b) => (
                         <option key={b} value={b}>
                           {b}
                         </option>
@@ -403,7 +452,7 @@ export default function NewCarsPage() {
                       className="h-11 w-full rounded-xl border border-slate-200 bg-white px-3 text-[13px] font-medium text-brand-900 outline-none focus:border-brand-300"
                     >
                       <option value="">All body types</option>
-                      {NEW_BODY_TYPES.map((b) => (
+                      {bodyOptions.map((b) => (
                         <option key={b} value={b}>
                           {b}
                         </option>
@@ -435,7 +484,9 @@ export default function NewCarsPage() {
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-[11px] font-bold uppercase tracking-[0.12em] text-slate-400">Active</span>
                   {activeChips.length === 0 ? (
-                    <span className="text-[12px] font-medium text-slate-500">All new cars</span>
+                    <span className="text-[12px] font-medium text-slate-500">
+                      {isBikes ? 'All new bikes' : 'All new cars'}
+                    </span>
                   ) : (
                     activeChips.map((chip) => (
                       <button
@@ -471,10 +522,17 @@ export default function NewCarsPage() {
           <div className="mt-8 flex flex-wrap items-end justify-between gap-3">
             <div>
               <h2 className="section-title !text-[36px] sm:!text-[42px]">
-                {city === 'Mumbai' ? 'New cars showroom' : `New cars in ${city}`}
+                {isBikes
+                  ? city === 'Mumbai'
+                    ? 'New bikes showroom'
+                    : `New bikes in ${city}`
+                  : city === 'Mumbai'
+                    ? 'New cars showroom'
+                    : `New cars in ${city}`}
               </h2>
               <p className="mt-2 text-[13px] font-medium text-slate-500">
-                Showing <span className="font-bold text-brand-900">{filteredCars.length}</span> of {NEW_CARS.length} models · prices are indicative and include estimated RTO &amp; insurance
+                Showing <span className="font-bold text-brand-900">{filteredCars.length}</span> of {allModels.length}{' '}
+                {isBikes ? 'bikes' : 'models'} · prices are indicative and include estimated RTO &amp; insurance
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -501,7 +559,9 @@ export default function NewCarsPage() {
               <span className="mx-auto inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-brand-400">
                 <Car className="h-6 w-6" />
               </span>
-              <h3 className="mt-4 font-display text-[30px] font-bold text-brand-900">No new cars match these filters</h3>
+              <h3 className="mt-4 font-display text-[30px] font-bold text-brand-900">
+                No new {isBikes ? 'bikes' : 'cars'} match these filters
+              </h3>
               <p className="mx-auto mt-2 max-w-md text-[13.5px] text-slate-500">
                 Try clearing the brand or fuel filter — new launches are added to the showroom every month.
               </p>
@@ -674,21 +734,9 @@ export default function NewCarsPage() {
         enquiry={enquiry}
         onClose={() => setEnquiry(null)}
         city={city}
-        notify={showToast}
+        notify={notify}
+        addOrder={addOrder}
       />
-
-      {notifyEnabled && notify && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-5 left-1/2 z-[130] flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 items-center gap-2.5 rounded-2xl bg-brand-900 px-4 py-3 text-[12.5px] font-medium text-white shadow-mega"
-        >
-          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-lime text-brand-900">
-            <CheckCircle2 className="h-4 w-4" />
-          </span>
-          {notify}
-        </div>
-      )}
     </>
   );
 }

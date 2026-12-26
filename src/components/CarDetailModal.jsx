@@ -6,6 +6,7 @@ import {
   CheckCircle2,
   Fuel,
   Gauge,
+  Heart,
   MapPin,
   Phone,
   Settings2,
@@ -15,6 +16,7 @@ import {
 } from 'lucide-react';
 import Modal from './Modal';
 import SafeImage from './SafeImage';
+import { useApp } from '../context/AppContext';
 
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 });
 
@@ -29,6 +31,7 @@ const parseLakhPrice = (price) => {
  * `detail` is { car, kind: 'used' | 'new' } or null when closed.
  */
 export default function CarDetailModal({ detail, onClose, onOpenEmi, onNotify }) {
+  const { addOrder, shortlist, toggleShortlist } = useApp();
   const [booked, setBooked] = useState(false);
   const car = detail?.car;
   const kind = detail?.kind ?? 'used';
@@ -57,8 +60,21 @@ export default function CarDetailModal({ detail, onClose, onOpenEmi, onNotify })
     });
   };
 
+  const isShortlisted = shortlist.includes(car.id);
+
   const handleBook = () => {
     setBooked(true);
+    addOrder?.({
+      id: bookingRef,
+      type: isNew ? 'enquiry' : 'booking',
+      title: isNew ? `Best offer request · ${car.name}` : `Test drive booking · ${car.name}`,
+      subtitle: isNew
+        ? `${bookingRef} · New car enquiry`
+        : `${bookingRef} · ${car.year} · ${car.km} · ${car.city}`,
+      amount: 0,
+      status: isNew ? 'Requested' : 'Confirmed',
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    });
     onNotify?.(
       isNew
         ? `Best offer requested for ${car.name} — our team will call you within 10 minutes.`
@@ -83,6 +99,19 @@ export default function CarDetailModal({ detail, onClose, onOpenEmi, onNotify })
             <BadgeCheck className="h-3.5 w-3.5 text-brand-300" />
             {car.badge}
           </span>
+          <button
+            type="button"
+            onClick={() => toggleShortlist?.(car.id)}
+            aria-label={isShortlisted ? `Remove ${car.name} from shortlist` : `Save ${car.name} to shortlist`}
+            aria-pressed={isShortlisted}
+            className={`absolute right-14 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full shadow-sm backdrop-blur transition ${
+              isShortlisted
+                ? 'bg-red-500 text-white'
+                : 'bg-white/95 text-slate-500 hover:bg-white hover:text-red-500'
+            }`}
+          >
+            <Heart className={`h-4 w-4 ${isShortlisted ? 'fill-white' : ''}`} />
+          </button>
           <span className="absolute bottom-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-lime px-2.5 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-brand-900">
             {isNew ? 'New car' : car.tag}
           </span>

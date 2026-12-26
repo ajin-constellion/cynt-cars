@@ -45,7 +45,7 @@ const BUY_CATEGORIES = [
   {
     id: 'new-bikes',
     title: 'New bikes',
-    to: '/new-cars',
+    to: '/new-cars?type=bikes',
     image: HOME_STUDIO_IMAGES.buyBikes,
     alt: 'Black and blue sports commuter motorcycle in a studio',
   },

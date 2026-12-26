@@ -41,7 +41,7 @@ function validTillDate() {
 
 export default function InsurancePage() {
   const [searchParams] = useSearchParams();
-  const { notify } = useApp();
+  const { notify, addOrder } = useApp();
 
   const renew = searchParams.get('renew') === '1';
   const initialPlan = searchParams.get('tab') === 'third-party' ? 'third-party' : 'comprehensive';
@@ -119,13 +119,25 @@ export default function InsurancePage() {
 
   const handleBuy = () => {
     const policyNo = `MYNT-INS-2026-${Math.floor(10000 + Math.random() * 89999)}`;
+    const validTill = validTillDate();
     setPurchase({
       policyNo,
       reg: quotedReg,
       plan: selectedPlan,
       addons: selectedAddons,
       pricing,
-      validTill: validTillDate(),
+      validTill,
+    });
+    addOrder?.({
+      id: policyNo,
+      type: 'insurance',
+      title: `${selectedPlan.name} car insurance · ${quotedReg}`,
+      subtitle: `${policyNo} · valid till ${validTill}${
+        selectedAddons.length ? ` · ${selectedAddons.map((a) => a.label).join(', ')}` : ''
+      }`,
+      amount: pricing.total,
+      status: 'Active',
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
     });
     notify?.(`Policy ${policyNo} issued for ${quotedReg} — ${selectedPlan.name} cover at ${formatINR(pricing.total)}.`);
   };
@@ -588,7 +600,11 @@ export default function InsurancePage() {
                   [FileText, 'Third-party cover', 'The legal minimum required to drive on Indian roads. Covers injury and property damage to others.', 'Instant digital policy, no inspection'],
                   [Wrench, 'Add-on protection', 'Zero Depreciation, Roadside Assistance and Engine Protect — pick only what your car needs.', 'Live pricing, switch on or off anytime'],
                 ].map(([Icon, title, text, foot]) => (
-                  <div key={title} className="rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5">
+                  <div
+                    key={title}
+                    id={title === 'Add-on protection' ? 'addons' : undefined}
+                    className="scroll-mt-32 rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5"
+                  >
                     <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-brand-400 shadow-sm">
                       <Icon className="h-5 w-5" />
                     </span>

@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
   AlertTriangle,
@@ -107,9 +108,12 @@ function formatNow() {
 }
 
 export default function ChallanPage() {
-  const { notify } = useApp();
+  const { notify, addOrder } = useApp();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const stateParam = searchParams.get('state') || '';
+  const initialUrlState = INDIAN_STATES.includes(stateParam) ? stateParam : '';
   const [reg, setReg] = useState('');
-  const [state, setState] = useState('');
+  const [state, setState] = useState(initialUrlState);
   const [errors, setErrors] = useState({});
   const [phase, setPhase] = useState('idle'); // idle | loading | result
   const [result, setResult] = useState(null);
@@ -127,13 +131,31 @@ export default function ChallanPage() {
     [],
   );
 
+  // Sync ?state= deep links from the Challan mega-menu
+  useEffect(() => {
+    const nextState = searchParams.get('state') || '';
+    if (INDIAN_STATES.includes(nextState)) {
+      setState(nextState);
+      setErrors((prev) => ({ ...prev, state: '' }));
+    }
+  }, [searchParams]);
+
+  const updateStateParam = (nextState) => {
+    setState(nextState);
+    setErrors((prev) => ({ ...prev, state: '' }));
+    const next = new URLSearchParams(searchParams);
+    if (nextState) next.set('state', nextState);
+    else next.delete('state');
+    setSearchParams(next, { replace: true });
+  };
+
   const pendingChallans = useMemo(() => (result ? result.challans.filter((c) => c.status === 'pending') : []), [result]);
   const paidChallans = useMemo(() => (result ? result.challans.filter((c) => c.status === 'paid') : []), [result]);
   const pendingTotal = pendingChallans.reduce((sum, c) => sum + c.amount, 0);
 
   const pickDemo = (demo) => {
     setReg(demo.reg);
-    setState(demo.state);
+    updateStateParam(demo.state);
     setErrors({});
   };
 
@@ -178,6 +200,15 @@ export default function ChallanPage() {
       });
       setReceipt({ ...challan, status: 'paid', txnId, paidAt });
       setPayingId(null);
+      addOrder?.({
+        id: txnId,
+        type: 'challan',
+        title: `Challan paid · ${challan.offence}`,
+        subtitle: `${challan.id} · ${reg.toUpperCase().replace(/\s+/g, ' ').trim()} · ${state}`,
+        amount: challan.amount,
+        status: 'Paid',
+        date: paidAt,
+      });
       notify?.(`Payment of ${formatINR(challan.amount)} successful — challan ${challan.id} is now settled.`);
     }, 850);
   };
@@ -270,10 +301,7 @@ export default function ChallanPage() {
                         <select
                           id="challan-state"
                           value={state}
-                          onChange={(e) => {
-                            setState(e.target.value);
-                            setErrors((prev) => ({ ...prev, state: '' }));
-                          }}
+                          onChange={(e) => updateStateParam(e.target.value)}
                           className={`${INPUT_CLASS} !pl-10`}
                         >
                           <option value="">Select state / UT</option>

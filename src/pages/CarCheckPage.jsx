@@ -188,7 +188,7 @@ function SampleReport({ tabId }) {
 
 export default function CarCheckPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { notify } = useApp();
+  const { notify, addOrder } = useApp();
 
   const tabParam = searchParams.get('tab');
   const activeTab = CHECK_TABS.find((item) => item.id === tabParam) || CHECK_TABS[0];
@@ -233,7 +233,17 @@ export default function CarCheckPage() {
     if (Object.keys(nextErrors).length > 0) return;
 
     const ref = `MYNT-CHK-${Math.floor(10000 + Math.random() * 89999)}`;
+    const priceDigits = selectedService.price.replace(/[^\d]/g, '');
     setBooking({ ref, service: selectedService, reg: form.reg.toUpperCase(), name: form.name, city: form.city });
+    addOrder?.({
+      id: ref,
+      type: 'car-check',
+      title: `${selectedService.label} · ${form.reg.toUpperCase()}`,
+      subtitle: `${form.city}${form.date ? ` · ${form.date}` : ''} · ${selectedService.duration}`,
+      amount: priceDigits ? Number(priceDigits) : 0,
+      status: 'Booked',
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    });
     notify?.(`${selectedService.label} requested for ${form.reg.toUpperCase()} — reference ${ref}.`);
   };
 

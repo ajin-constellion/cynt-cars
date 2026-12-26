@@ -220,6 +220,7 @@ export default function LoansPage() {
 
           {/* EMI calculator + charges */}
           <section id="emi" className="scroll-mt-32 bg-white py-10 sm:py-12">
+            <span id="calculator" className="block scroll-mt-32" aria-hidden="true" />
             <div className="mx-auto max-w-[1180px] px-4 sm:px-6">
               <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
                 {/* Calculator */}
@@ -382,7 +383,10 @@ export default function LoansPage() {
 
                 {/* Rates & charges */}
                 <Reveal delay={0.08}>
-                  <div className="flex h-full flex-col rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5 sm:p-7">
+                  <div
+                    id="partners"
+                    className="flex h-full scroll-mt-32 flex-col rounded-3xl border border-brand-100 bg-[#F7F7FF] p-5 sm:p-7"
+                  >
                     <div className="flex items-center gap-3">
                       <span className="inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-brand-400 shadow-sm">
                         <FileText className="h-5 w-5" />

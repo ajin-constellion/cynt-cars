@@ -6,6 +6,8 @@ import {
   ChevronDown,
   ChevronRight,
   Globe,
+  Heart,
+  LogOut,
   MapPin,
   Menu,
   Package,
@@ -15,15 +17,29 @@ import {
 } from 'lucide-react';
 import MyntLogo from './MyntLogo';
 import SafeImage from './SafeImage';
+import { useApp } from '../context/AppContext';
 import {
   NAV_ITEMS,
   SEARCH_TRENDING,
   buildSearchIndex,
 } from '../data/myntCarsData';
+import { NEW_CARS, USED_CARS } from '../data/siteData';
 
 const SEARCH_INDEX = buildSearchIndex();
 
 const DESKTOP_NAV_IDS = ['buy', 'sell', 'loans', 'challan', 'check', 'insurance', 'new'];
+
+const formatOrderAmount = (amount) =>
+  amount > 0 ? `₹${Number(amount).toLocaleString('en-IN')}` : 'No payment';
+
+const statusTone = (status) => {
+  const s = String(status || '').toLowerCase();
+  if (['paid', 'active', 'confirmed', 'completed', 'booked'].includes(s)) {
+    return 'bg-[#F3FCE4] text-lime-600';
+  }
+  if (['requested', 'pending'].includes(s)) return 'bg-amber-50 text-amber-600';
+  return 'bg-brand-25 text-brand-400';
+};
 
 function navIdForPath(pathname) {
   if (pathname === '/') return 'home';
@@ -56,10 +72,12 @@ function IndiaFlag() {
 export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, onOpenCar }) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { user, logout, orders, clearOrders, shortlist, toggleShortlist } = useApp();
   const activeNav = useMemo(() => navIdForPath(location.pathname), [location.pathname]);
   const [hoveredNav, setHoveredNav] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [ordersOpen, setOrdersOpen] = useState(false);
+  const [userOpen, setUserOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
   // search state
@@ -68,8 +86,37 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
   const searchWrapRef = useRef(null);
   const searchInputRef = useRef(null);
   const ordersRef = useRef(null);
+  const userRef = useRef(null);
 
   const underlineId = hoveredNav ?? activeNav;
+
+  const savedCars = useMemo(
+    () =>
+      shortlist
+        .map((id) => {
+          const used = USED_CARS.find((car) => car.id === id);
+          if (used) {
+            return { ...used, group: 'used', priceLabel: `₹${used.price.toFixed(2)} L` };
+          }
+          const fresh = NEW_CARS.find((car) => car.id === id);
+          if (fresh) {
+            return { ...fresh, group: 'new', priceLabel: `₹${fresh.price.toFixed(2)} L` };
+          }
+          return null;
+        })
+        .filter(Boolean),
+    [shortlist],
+  );
+
+  const userInitials = user
+    ? user.name
+        .split(' ')
+        .filter(Boolean)
+        .slice(0, 2)
+        .map((part) => part[0])
+        .join('')
+        .toUpperCase()
+    : '';
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -91,6 +138,9 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       if (ordersRef.current && !ordersRef.current.contains(e.target)) {
         setOrdersOpen(false);
       }
+      if (userRef.current && !userRef.current.contains(e.target)) {
+        setUserOpen(false);
+      }
     };
     document.addEventListener('mousedown', onDown);
     return () => document.removeEventListener('mousedown', onDown);
@@ -102,6 +152,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       if (e.key === 'Escape') {
         setSearchOpen(false);
         setOrdersOpen(false);
+        setUserOpen(false);
         setMobileOpen(false);
       }
     };
@@ -109,6 +160,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
       setScrolled(window.scrollY > 40);
       setSearchOpen(false);
       setOrdersOpen(false);
+      setUserOpen(false);
     };
     onScroll();
     document.addEventListener('keydown', onKey);
@@ -125,6 +177,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
     setMobileOpen(false);
     setSearchOpen(false);
     setOrdersOpen(false);
+    setUserOpen(false);
   }, [location.pathname, location.search, location.hash]);
 
   const goTo = (to) => {
@@ -132,6 +185,7 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
     setMobileOpen(false);
     setSearchOpen(false);
     setOrdersOpen(false);
+    setUserOpen(false);
     navigate(to ?? '/');
   };
 
@@ -345,17 +399,24 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
           </div>
 
           <div className="ml-auto flex items-center gap-2 sm:gap-3 lg:ml-0">
-            {/* Orders */}
+            {/* Orders & Saved */}
             <div ref={ordersRef} className="relative">
               <button
                 type="button"
-                onClick={() => setOrdersOpen((v) => !v)}
-                aria-label="Your orders"
+                onClick={() => {
+                  setOrdersOpen((v) => !v);
+                  setUserOpen(false);
+                }}
+                aria-label="Your orders and saved cars"
                 aria-expanded={ordersOpen}
                 className="relative inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-white/10 text-white transition hover:bg-white/20"
               >
                 <Package className="h-[18px] w-[18px]" />
-                <span className="absolute right-2 top-2 h-2 w-2 rounded-full bg-lime ring-2 ring-brand-300" />
+                {(orders.length > 0 || shortlist.length > 0) && (
+                  <span className="absolute -right-1 -top-1 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-lime px-1 text-[9px] font-extrabold leading-none text-brand-900 ring-2 ring-brand-300">
+                    {orders.length + shortlist.length}
+                  </span>
+                )}
               </button>
               <AnimatePresence>
                 {ordersOpen && (
@@ -364,33 +425,184 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, y: 6, scale: 0.96 }}
                     transition={{ duration: 0.18, ease: 'easeOut' }}
-                    className="absolute right-0 top-[calc(100%+12px)] z-50 w-72 origin-top-right rounded-2xl border border-brand-100 bg-white p-4 shadow-mega"
+                    className="absolute right-0 top-[calc(100%+12px)] z-50 w-[340px] max-w-[calc(100vw-2rem)] origin-top-right rounded-2xl border border-brand-100 bg-white p-4 shadow-mega"
                   >
-                    <p className="text-[13px] font-bold text-brand-900">Your orders</p>
-                    <p className="mt-1 text-xs leading-relaxed text-slate-500">
-                      No active orders yet. Book a car, inspection or service and track it right here.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => goTo('/buy-used-car')}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-400 hover:text-brand-300"
-                    >
-                      Explore cars <ArrowRight className="h-3.5 w-3.5" />
-                    </button>
+                    <div className="flex items-center justify-between gap-2">
+                      <p className="text-[13px] font-bold text-brand-900">
+                        Your orders {orders.length > 0 && <span className="text-brand-300">({orders.length})</span>}
+                      </p>
+                      {orders.length > 0 && (
+                        <button
+                          type="button"
+                          onClick={clearOrders}
+                          className="text-[11px] font-semibold text-slate-400 transition hover:text-red-500"
+                        >
+                          Clear all
+                        </button>
+                      )}
+                    </div>
+
+                    {orders.length === 0 ? (
+                      <p className="mt-1 text-xs leading-relaxed text-slate-500">
+                        No active orders yet. Book a car, inspection or service and track it right here.
+                      </p>
+                    ) : (
+                      <div className="mt-2.5 max-h-[230px] space-y-2 overflow-y-auto pr-0.5">
+                        {orders.map((order) => (
+                          <div key={order.id} className="rounded-xl border border-slate-100 bg-slate-50/70 p-2.5">
+                            <div className="flex items-start justify-between gap-2">
+                              <p className="text-[12px] font-bold leading-snug text-brand-900">{order.title}</p>
+                              <span
+                                className={`shrink-0 rounded-full px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide ${statusTone(
+                                  order.status,
+                                )}`}
+                              >
+                                {order.status}
+                              </span>
+                            </div>
+                            {order.subtitle && (
+                              <p className="mt-0.5 text-[10.5px] leading-relaxed text-slate-500">{order.subtitle}</p>
+                            )}
+                            <div className="mt-1.5 flex items-center justify-between gap-2 text-[10.5px] font-semibold text-slate-400">
+                              <span className="text-brand-400">{formatOrderAmount(order.amount)}</span>
+                              <span>{order.date}</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    {savedCars.length > 0 && (
+                      <div className="mt-3 border-t border-slate-100 pt-3">
+                        <p className="text-[12px] font-bold text-brand-900">
+                          Saved cars <span className="text-brand-300">({savedCars.length})</span>
+                        </p>
+                        <div className="mt-2 max-h-[180px] space-y-1 overflow-y-auto pr-0.5">
+                          {savedCars.map((car) => (
+                            <div key={car.id} className="flex items-center gap-2 rounded-xl px-1 py-1.5 hover:bg-brand-25">
+                              <SafeImage
+                                src={car.image}
+                                alt={car.name}
+                                className="h-9 w-12 shrink-0 rounded-lg"
+                                fallback="linear-gradient(135deg, #4736FE, #2417B0)"
+                              />
+                              <Link
+                                to={`/buy-used-car?q=${encodeURIComponent(car.name)}`}
+                                onClick={() => setOrdersOpen(false)}
+                                className="min-w-0 flex-1"
+                              >
+                                <span className="block truncate text-[12px] font-semibold text-brand-900">{car.name}</span>
+                                <span className="block text-[10.5px] text-slate-500">{car.priceLabel}</span>
+                              </Link>
+                              <button
+                                type="button"
+                                onClick={() => toggleShortlist(car.id)}
+                                aria-label={`Remove ${car.name} from shortlist`}
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-red-500 transition hover:bg-red-50"
+                              >
+                                <Heart className="h-3.5 w-3.5 fill-red-500" />
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+
+                    <div className="mt-3 flex items-center justify-between gap-3 border-t border-slate-100 pt-3">
+                      <Link
+                        to="/buy-used-car"
+                        onClick={() => setOrdersOpen(false)}
+                        className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-400 hover:text-brand-300"
+                      >
+                        Explore cars <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                      <Link
+                        to="/rc-transfer"
+                        onClick={() => setOrdersOpen(false)}
+                        className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-brand-400 hover:text-brand-300"
+                      >
+                        Track RC transfer <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
             </div>
 
-            {/* Login pill — white on blue */}
-            <button
-              type="button"
-              onClick={onOpenLogin}
-              className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-brand-400 transition hover:bg-slate-900 hover:text-white"
-            >
-              <User className="h-[17px] w-[17px]" />
-              <span className="hidden sm:inline">Login</span>
-            </button>
+            {/* Account menu / Login pill */}
+            {user ? (
+              <div ref={userRef} className="relative">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setUserOpen((v) => !v);
+                    setOrdersOpen(false);
+                  }}
+                  aria-label={`Account menu for ${user.name}`}
+                  aria-expanded={userOpen}
+                  className="inline-flex h-10 items-center gap-2 rounded-full bg-white pl-1.5 pr-2.5 text-[13px] font-semibold text-brand-400 transition hover:bg-lime hover:text-brand-900 sm:pr-3"
+                >
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-lime text-[11px] font-extrabold text-brand-900">
+                    {userInitials || <User className="h-3.5 w-3.5" />}
+                  </span>
+                  <span className="hidden max-w-[92px] truncate sm:inline">{user.name.split(' ')[0]}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 transition-transform ${userOpen ? 'rotate-180' : ''}`} />
+                </button>
+                <AnimatePresence>
+                  {userOpen && (
+                    <motion.div
+                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                      transition={{ duration: 0.18, ease: 'easeOut' }}
+                      className="absolute right-0 top-[calc(100%+12px)] z-50 w-64 origin-top-right rounded-2xl border border-brand-100 bg-white p-4 shadow-mega"
+                    >
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-lime text-[12px] font-extrabold text-brand-900">
+                          {userInitials || <User className="h-4 w-4" />}
+                        </span>
+                        <div className="min-w-0">
+                          <p className="truncate text-[13px] font-bold text-brand-900">{user.name}</p>
+                          <p className="truncate text-[11.5px] text-slate-500">+91 {user.phone || '—'}</p>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUserOpen(false);
+                          setOrdersOpen(true);
+                        }}
+                        className="mt-3 flex w-full items-center justify-between rounded-xl bg-brand-25/70 px-3 py-2 text-[12px] font-semibold text-brand-400 transition hover:bg-brand-25"
+                      >
+                        Orders &amp; saved cars
+                        <span className="rounded-full bg-white px-1.5 py-0.5 text-[10px] font-bold text-brand-900">
+                          {orders.length + shortlist.length}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUserOpen(false);
+                          logout();
+                        }}
+                        className="mt-2 inline-flex w-full items-center justify-center gap-1.5 rounded-full border border-slate-200 px-4 py-2 text-[12.5px] font-semibold text-slate-600 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                      >
+                        <LogOut className="h-3.5 w-3.5" /> Log out
+                      </button>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={onOpenLogin}
+                className="inline-flex h-10 items-center gap-2 rounded-full bg-white px-4 text-[13px] font-semibold text-brand-400 transition hover:bg-slate-900 hover:text-white"
+              >
+                <User className="h-[17px] w-[17px]" />
+                <span className="hidden sm:inline">Login</span>
+              </button>
+            )}
 
             {/* Mobile menu */}
             <button
@@ -492,30 +704,45 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                         <p className="mb-3 text-[10.5px] font-semibold uppercase tracking-[0.16em] text-slate-400">
                           {col.title}
                         </p>
-                        <ul className="space-y-0.5">
-                          {col.links.map((link, i) => (
-                            <motion.li
-                              key={link.label}
-                              initial={{ opacity: 0, x: -6 }}
-                              animate={{ opacity: 1, x: 0 }}
-                              transition={{ delay: 0.03 + i * 0.025, duration: 0.22 }}
-                            >
+                        {col.compact ? (
+                          <div className="flex flex-wrap gap-1.5">
+                            {col.links.map((link) => (
                               <button
+                                key={link.label}
                                 type="button"
                                 onClick={() => handleMegaLink(link)}
-                                className="group flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-brand-25"
+                                className="rounded-full border border-slate-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-brand-900 transition hover:border-brand-300 hover:bg-brand-25 hover:text-brand-400"
                               >
-                                <span className="text-[13.5px] font-medium text-brand-900 transition group-hover:text-brand-400">
-                                  {link.label}
-                                </span>
-                                <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400 transition group-hover:text-brand-400">
-                                  {link.meta}
-                                  <ChevronRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
-                                </span>
+                                {link.label}
                               </button>
-                            </motion.li>
-                          ))}
-                        </ul>
+                            ))}
+                          </div>
+                        ) : (
+                          <ul className="space-y-0.5">
+                            {col.links.map((link, i) => (
+                              <motion.li
+                                key={link.label}
+                                initial={{ opacity: 0, x: -6 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={{ delay: 0.03 + i * 0.025, duration: 0.22 }}
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => handleMegaLink(link)}
+                                  className="group flex w-full items-center justify-between gap-3 rounded-lg px-2.5 py-2 text-left transition hover:bg-brand-25"
+                                >
+                                  <span className="text-[13.5px] font-medium text-brand-900 transition group-hover:text-brand-400">
+                                    {link.label}
+                                  </span>
+                                  <span className="flex items-center gap-1 text-[11px] font-medium text-slate-400 transition group-hover:text-brand-400">
+                                    {link.meta}
+                                    <ChevronRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all group-hover:translate-x-0 group-hover:opacity-100" />
+                                  </span>
+                                </button>
+                              </motion.li>
+                            ))}
+                          </ul>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -662,16 +889,29 @@ export default function Header({ city, onOpenCity, onOpenLogin, onOpenAction, on
                 >
                   <MapPin className="h-4 w-4" /> {city}
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenLogin?.();
-                  }}
-                  className="btn-primary flex-1 !py-2.5"
-                >
-                  <User className="h-4 w-4" /> Login
-                </button>
+                {user ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      logout();
+                    }}
+                    className="btn-primary flex-1 !py-2.5"
+                  >
+                    <LogOut className="h-4 w-4" /> Logout ({user.name.split(' ')[0]})
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      onOpenLogin?.();
+                    }}
+                    className="btn-primary flex-1 !py-2.5"
+                  >
+                    <User className="h-4 w-4" /> Login
+                  </button>
+                )}
               </div>
             </div>
           </motion.div>

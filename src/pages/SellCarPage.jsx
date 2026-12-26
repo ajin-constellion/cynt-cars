@@ -129,7 +129,7 @@ function OptionButton({ active, onClick, children, className = '' }) {
 export default function SellCarPage() {
   const { pathname } = useLocation();
   const [searchParams] = useSearchParams();
-  const { notify } = useApp();
+  const { notify, addOrder, city: globalCity, setCity: setGlobalCity } = useApp();
 
   const mode = pathname.startsWith('/scrap-cars') ? 'scrap' : pathname.startsWith('/used-car-valuation') ? 'valuation' : 'sell';
   const copy = PAGE_COPY[mode];
@@ -142,10 +142,15 @@ export default function SellCarPage() {
   const [year, setYear] = useState(null);
   const [variant, setVariant] = useState('');
   const [km, setKm] = useState(32000);
-  const [city, setCity] = useState('');
+  const [city, setCity] = useState(globalCity || '');
   const [form, setForm] = useState({ name: '', phone: '', pincode: '', date: '' });
   const [errors, setErrors] = useState({});
   const [bookingRef, setBookingRef] = useState('');
+
+  // Keep the selected city in sync with the Header city
+  useEffect(() => {
+    if (globalCity) setCity(globalCity);
+  }, [globalCity]);
 
   // Reset the wizard when navigating between sell / valuation / scrap or brand deep links
   useEffect(() => {
@@ -155,7 +160,7 @@ export default function SellCarPage() {
     setYear(null);
     setVariant('');
     setKm(32000);
-    setCity('');
+    setCity(globalCity || '');
     setForm({ name: '', phone: '', pincode: '', date: '' });
     setErrors({});
     setBookingRef('');
@@ -197,7 +202,7 @@ export default function SellCarPage() {
     setYear(null);
     setVariant('');
     setKm(32000);
-    setCity('');
+    setCity(globalCity || '');
     setForm({ name: '', phone: '', pincode: '', date: '' });
     setErrors({});
     setBookingRef('');
@@ -219,6 +224,18 @@ export default function SellCarPage() {
 
     const ref = `MYNT-${mode === 'scrap' ? 'SCR' : 'SELL'}-${Math.floor(10000 + Math.random() * 89999)}`;
     setBookingRef(ref);
+    addOrder?.({
+      id: ref,
+      type: mode === 'scrap' ? 'scrap-pickup' : 'inspection',
+      title:
+        mode === 'scrap'
+          ? `Scrap pickup · ${year} ${brand} ${model}`
+          : `Free inspection · ${year} ${brand} ${model}`,
+      subtitle: `${city} · ${Number(km).toLocaleString('en-IN')} km · Pin ${form.pincode}`,
+      amount: 0,
+      status: 'Booked',
+      date: new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    });
     notify?.(`Inspection booked — reference ${ref}. A Mynt expert will call you within 15 minutes.`);
   };
 
@@ -459,7 +476,14 @@ export default function SellCarPage() {
                       {step === 5 && (
                         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
                           {CITIES.map((c) => (
-                            <OptionButton key={c.name} active={city === c.name} onClick={() => setCity(c.name)}>
+                            <OptionButton
+                              key={c.name}
+                              active={city === c.name}
+                              onClick={() => {
+                                setCity(c.name);
+                                setGlobalCity?.(c.name, { silent: true });
+                              }}
+                            >
                               <span className="flex items-center gap-2">
                                 <MapPin className={`h-4 w-4 shrink-0 ${city === c.name ? 'text-white' : 'text-brand-300'}`} />
                                 <span className="text-[13px]">{c.name}</span>

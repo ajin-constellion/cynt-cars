@@ -10,7 +10,8 @@ import LoginModal from './components/LoginModal';
 import EmiModal from './components/EmiModal';
 import CarDetailModal from './components/CarDetailModal';
 import ActionModal from './components/ActionModal';
-import { BUY_CARS, MORE_NEW_CARS, TRENDING_NEW_CARS } from './data/myntCarsData';
+import { MORE_NEW_CARS, TRENDING_NEW_CARS } from './data/myntCarsData';
+import { USED_CARS } from './data/siteData';
 import { SERVICE_ACTIONS } from './data/serviceActions';
 
 import HomePage from './pages/HomePage';
@@ -27,6 +28,51 @@ import SupportPage from './pages/SupportPage';
 import LegalPage from './pages/LegalPage';
 
 const DEFAULT_EMI = { amount: 800000, rate: 10.99, years: 5, loanTitle: '' };
+
+/* -------------------------------------------------------------------------- */
+/* LocalStorage persistence helpers (keys: mynt_user, mynt_city, mynt_orders,  */
+/* mynt_shortlist)                                                             */
+/* -------------------------------------------------------------------------- */
+const STORAGE_KEYS = {
+  user: 'mynt_user',
+  city: 'mynt_city',
+  orders: 'mynt_orders',
+  shortlist: 'mynt_shortlist',
+};
+
+function readJson(key, fallback) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    if (!raw) return fallback;
+    return JSON.parse(raw);
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJson(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* storage unavailable — keep in-memory state */
+  }
+}
+
+function readCity(fallback = 'Mumbai') {
+  try {
+    return window.localStorage.getItem(STORAGE_KEYS.city) || fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function writeCity(city) {
+  try {
+    window.localStorage.setItem(STORAGE_KEYS.city, city);
+  } catch {
+    /* storage unavailable */
+  }
+}
 
 /* -------------------------------------------------------------------------- */
 /* ScrollToTop — resets scroll on navigation, honours #hash deep links         */
@@ -80,7 +126,16 @@ function NotFoundPage() {
 }
 
 function AppShell() {
-  const [city, setCity] = useState('Mumbai');
+  const [city, setCity] = useState(() => readCity('Mumbai'));
+  const [user, setUser] = useState(() => readJson(STORAGE_KEYS.user, null));
+  const [orders, setOrders] = useState(() => {
+    const stored = readJson(STORAGE_KEYS.orders, []);
+    return Array.isArray(stored) ? stored : [];
+  });
+  const [shortlist, setShortlist] = useState(() => {
+    const stored = readJson(STORAGE_KEYS.shortlist, []);
+    return Array.isArray(stored) ? stored : [];
+  });
   const [cityOpen, setCityOpen] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
   const [emiOpen, setEmiOpen] = useState(false);
@@ -90,6 +145,70 @@ function AppShell() {
   const [toast, setToast] = useState('');
 
   const notify = useCallback((message) => setToast(message), []);
+
+  /* Persist global app state to localStorage */
+  useEffect(() => {
+    if (user) writeJson(STORAGE_KEYS.user, user);
+    else {
+      try {
+        window.localStorage.removeItem(STORAGE_KEYS.user);
+      } catch {
+        /* ignore */
+      }
+    }
+  }, [user]);
+
+  useEffect(() => {
+    writeCity(city);
+  }, [city]);
+
+  useEffect(() => {
+    writeJson(STORAGE_KEYS.orders, orders);
+  }, [orders]);
+
+  useEffect(() => {
+    writeJson(STORAGE_KEYS.shortlist, shortlist);
+  }, [shortlist]);
+
+  const login = useCallback((nextUser) => {
+    if (!nextUser) return;
+    const cleanPhone = String(nextUser.phone ?? '').replace(/\D/g, '').slice(-10);
+    const cleanName = String(nextUser.name ?? '').trim() || 'Mynt Member';
+    setUser({ name: cleanName, phone: cleanPhone });
+    setToast(`Welcome, ${cleanName.split(' ')[0]}! You’re logged in.`);
+  }, []);
+
+  const logout = useCallback(() => {
+    setUser(null);
+    setToast('You’ve been logged out.');
+  }, []);
+
+  const addOrder = useCallback((order) => {
+    if (!order) return;
+    const normalized = {
+      id: order.id || `MYNT-ORD-${Date.now().toString().slice(-8)}`,
+      type: order.type || 'order',
+      title: order.title || 'Mynt order',
+      subtitle: order.subtitle || '',
+      amount: Number(order.amount) || 0,
+      status: order.status || 'Confirmed',
+      date:
+        order.date ||
+        new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    };
+    setOrders((prev) => {
+      const exists = prev.some((item) => item.id === normalized.id);
+      if (exists) return prev.map((item) => (item.id === normalized.id ? normalized : item));
+      return [normalized, ...prev];
+    });
+  }, []);
+
+  const clearOrders = useCallback(() => setOrders([]), []);
+
+  const toggleShortlist = useCallback((id) => {
+    if (!id) return;
+    setShortlist((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]));
+  }, []);
 
   const openEmi = useCallback((config = {}) => {
     const next = typeof config === 'number' ? { amount: config } : config;
@@ -114,7 +233,7 @@ function AppShell() {
   const openCarFromSearch = useCallback(
     (item) => {
       if (!item) return;
-      const source = item.group === 'new' ? [...TRENDING_NEW_CARS, ...MORE_NEW_CARS] : BUY_CARS;
+      const source = item.group === 'new' ? [...TRENDING_NEW_CARS, ...MORE_NEW_CARS] : USED_CARS;
       const car = source.find((entry) => entry.id === item.id);
       if (car) openCar(car, item.group === 'new' ? 'new' : 'used');
     },
@@ -128,9 +247,12 @@ function AppShell() {
     setActionId(id);
   }, []);
 
-  const handleCitySelect = useCallback((nextCity) => {
+  const handleCitySelect = useCallback((nextCity, options = {}) => {
+    if (!nextCity) return;
     setCity(nextCity);
-    setToast(`City updated to ${nextCity} — showing cars, prices and offers near you.`);
+    if (!options.silent) {
+      setToast(`City updated to ${nextCity} — showing cars, prices and offers near you.`);
+    }
   }, []);
 
   const closeCity = useCallback(() => setCityOpen(false), []);
@@ -152,14 +274,40 @@ function AppShell() {
   const appValue = useMemo(
     () => ({
       city,
+      setCity: handleCitySelect,
       onOpenCity: openCity,
       onOpenLogin: openLogin,
       onOpenEmi: openEmi,
       onOpenCar: openCar,
       onOpenAction: openAction,
       notify,
+      user,
+      login,
+      logout,
+      orders,
+      addOrder,
+      clearOrders,
+      shortlist,
+      toggleShortlist,
     }),
-    [city, openCity, openLogin, openEmi, openCar, openAction, notify],
+    [
+      city,
+      handleCitySelect,
+      openCity,
+      openLogin,
+      openEmi,
+      openCar,
+      openAction,
+      notify,
+      user,
+      login,
+      logout,
+      orders,
+      addOrder,
+      clearOrders,
+      shortlist,
+      toggleShortlist,
+    ],
   );
 
   return (
